@@ -1,5 +1,16 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface BLocksHero extends Struct.ComponentSchema {
+  collectionName: 'components_b_locks_heroes';
+  info: {
+    displayName: 'Hero';
+  };
+  attributes: {
+    animatedText: Schema.Attribute.Text;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface SharedBanner extends Struct.ComponentSchema {
   collectionName: 'components_shared_banners';
   info: {
@@ -81,6 +92,7 @@ export interface SharedSlider extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'b-locks.hero': BLocksHero;
       'shared.banner': SharedBanner;
       'shared.media': SharedMedia;
       'shared.quote': SharedQuote;

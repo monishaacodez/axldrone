@@ -6,13 +6,13 @@ export const getDeepPopulate = (
   depth = 3,
   visited = new Set()
 ): any => {
-
-  if (visited.has(uid) || depth <= 0) return true;
+  // Use '*' for the final depth to satisfy polymorphic requirements
+  if (visited.has(uid) || depth <= 0) return '*';
 
   visited.add(uid);
 
   const model = strapi.getModel(uid);
-  if (!model) return true;
+  if (!model) return '*';
 
   const populate: any = {};
 
@@ -22,13 +22,14 @@ export const getDeepPopulate = (
     'localizations',
     'createdAt',
     'updatedAt',
-    'publishedAt'
+    'publishedAt',
+    'related', // 👈 ADD THIS: Prevents the "Invalid key related" error
+    'folder'   // 👈 ADD THIS: Prevents issues with media folders
   ];
 
   for (const [key, attr] of Object.entries(model.attributes)) {
     const attribute: any = attr;
 
-    // 🚨 skip system + dangerous fields
     if (ignoreFields.includes(key)) continue;
 
     if (attribute.type === 'relation') {
@@ -45,7 +46,7 @@ export const getDeepPopulate = (
 
     else if (attribute.type === 'dynamiczone') {
       populate[key] = {
-        populate: attribute.components.reduce((acc: any, comp: string) => {
+        on: attribute.components.reduce((acc: any, comp: string) => {
           acc[comp] = {
             populate: getDeepPopulate(comp, strapi, depth - 1, visited),
           };
@@ -55,6 +56,7 @@ export const getDeepPopulate = (
     }
 
     else if (attribute.type === 'media') {
+      // ✅ Use true instead of '*' for media to avoid internal field errors
       populate[key] = true;
     }
   }

@@ -15,6 +15,12 @@
       "type": "component",
       "component": "shared.banner",
       "repeatable": false
+    },
+    "Blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "b-locks.hero"
+      ]
     }
   }
 }
