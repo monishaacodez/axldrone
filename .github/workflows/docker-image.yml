@@ -2,9 +2,11 @@ name: Docker Image
 
 on:
   pull_request:
+    branches:
+      - jamsheer
   push:
     branches:
-      - main
+      - jamsheer
   workflow_dispatch:
 
 env:
