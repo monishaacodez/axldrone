@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_home_banners",
+  "info": {
+    "displayName": "Home Banner",
+    "icon": "picture",
+    "description": "Homepage hero with optional video background, media, and CTAs"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "backgroundVideoUrl": {
+      "type": "string"
+    },
+    "droneImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "required": false
+    },
+    "buttons": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.button"
+    }
+  },
+  "config": {}
+}

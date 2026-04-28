@@ -13,13 +13,13 @@
   "attributes": {
     "banner": {
       "type": "component",
-      "component": "shared.banner",
+      "component": "home.banner",
       "repeatable": false
     },
     "Blocks": {
       "type": "dynamiczone",
       "components": [
-        "b-locks.hero"
+        "blocks.cta-section"
       ]
     }
   }

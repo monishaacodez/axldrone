@@ -1,29 +1,48 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
-export interface BLocksHero extends Struct.ComponentSchema {
-  collectionName: 'components_b_locks_heroes';
+export interface BlocksCtaSection extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_cta_sections';
   info: {
-    displayName: 'Hero';
+    description: 'Call-to-action block with heading, rich text, and buttons';
+    displayName: 'CTA Section';
+    icon: 'bullhorn';
   };
   attributes: {
-    animatedText: Schema.Attribute.Text;
+    buttons: Schema.Attribute.Component<'shared.button', true>;
+    description: Schema.Attribute.RichText;
     title: Schema.Attribute.String;
   };
 }
 
-export interface SharedBanner extends Struct.ComponentSchema {
-  collectionName: 'components_shared_banners';
+export interface HomeBanner extends Struct.ComponentSchema {
+  collectionName: 'components_home_banners';
   info: {
-    displayName: 'Banner';
+    description: 'Homepage hero with optional video background, media, and CTAs';
+    displayName: 'Home Banner';
+    icon: 'picture';
   };
   attributes: {
-    Description: Schema.Attribute.Text;
-    media: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios',
-      true
-    >;
-    Title: Schema.Attribute.String;
-    video: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    backgroundVideoUrl: Schema.Attribute.String;
+    buttons: Schema.Attribute.Component<'shared.button', true>;
+    description: Schema.Attribute.RichText;
+    droneImage: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface SharedButton extends Struct.ComponentSchema {
+  collectionName: 'components_shared_buttons';
+  info: {
+    description: 'Reusable CTA link with primary/secondary styling';
+    displayName: 'Button';
+    icon: 'cursor';
+  };
+  attributes: {
+    link: Schema.Attribute.String;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+    variant: Schema.Attribute.Enumeration<['primary', 'secondary']> &
+      Schema.Attribute.DefaultTo<'primary'>;
   };
 }
 
@@ -92,8 +111,9 @@ export interface SharedSlider extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
-      'b-locks.hero': BLocksHero;
-      'shared.banner': SharedBanner;
+      'blocks.cta-section': BlocksCtaSection;
+      'home.banner': HomeBanner;
+      'shared.button': SharedButton;
       'shared.media': SharedMedia;
       'shared.quote': SharedQuote;
       'shared.rich-text': SharedRichText;

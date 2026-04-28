@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_blocks_cta_sections",
+  "info": {
+    "displayName": "CTA Section",
+    "icon": "bullhorn",
+    "description": "Call-to-action block with heading, rich text, and buttons"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "buttons": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.button"
+    }
+  },
+  "config": {}
+}
