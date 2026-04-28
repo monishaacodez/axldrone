@@ -14,6 +14,38 @@ export interface BlocksCtaSection extends Struct.ComponentSchema {
   };
 }
 
+export interface BlocksDroneCard extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_drone_cards';
+  info: {
+    description: 'Reusable drone card with media, variants, and CTA links';
+    displayName: 'Drone Card';
+    icon: 'apps';
+  };
+  attributes: {
+    description: Schema.Attribute.RichText;
+    image: Schema.Attribute.Media<'images'>;
+    links: Schema.Attribute.Component<'shared.button', true>;
+    theme: Schema.Attribute.Enumeration<['light', 'dark']> &
+      Schema.Attribute.DefaultTo<'light'>;
+    title: Schema.Attribute.String;
+    variant: Schema.Attribute.Enumeration<['large', 'small']> &
+      Schema.Attribute.DefaultTo<'small'>;
+  };
+}
+
+export interface BlocksOurDrones extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_our_drones';
+  info: {
+    description: 'Section block containing a repeatable list of drone cards';
+    displayName: 'Our Drones';
+    icon: 'grid';
+  };
+  attributes: {
+    drones: Schema.Attribute.Component<'blocks.drone-card', true>;
+    sectionTitle: Schema.Attribute.String;
+  };
+}
+
 export interface HomeBanner extends Struct.ComponentSchema {
   collectionName: 'components_home_banners';
   info: {
@@ -112,6 +144,8 @@ declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
       'blocks.cta-section': BlocksCtaSection;
+      'blocks.drone-card': BlocksDroneCard;
+      'blocks.our-drones': BlocksOurDrones;
       'home.banner': HomeBanner;
       'shared.button': SharedButton;
       'shared.media': SharedMedia;

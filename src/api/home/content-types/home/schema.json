@@ -14,12 +14,13 @@
     "banner": {
       "type": "component",
       "component": "home.banner",
-      "repeatable": false
+      "repeatable": true
     },
     "Blocks": {
       "type": "dynamiczone",
       "components": [
-        "blocks.cta-section"
+        "blocks.cta-section",
+        "blocks.our-drones"
       ]
     }
   }

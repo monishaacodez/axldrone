@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_blocks_our_drones",
+  "info": {
+    "displayName": "Our Drones",
+    "icon": "grid",
+    "description": "Section block containing a repeatable list of drone cards"
+  },
+  "options": {},
+  "attributes": {
+    "sectionTitle": {
+      "type": "string"
+    },
+    "drones": {
+      "type": "component",
+      "component": "blocks.drone-card",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

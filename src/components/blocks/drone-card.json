@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_blocks_drone_cards",
+  "info": {
+    "displayName": "Drone Card",
+    "icon": "apps",
+    "description": "Reusable drone card with media, variants, and CTA links"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": [
+        "large",
+        "small"
+      ],
+      "default": "small"
+    },
+    "theme": {
+      "type": "enumeration",
+      "enum": [
+        "light",
+        "dark"
+      ],
+      "default": "light"
+    },
+    "links": {
+      "type": "component",
+      "component": "shared.button",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

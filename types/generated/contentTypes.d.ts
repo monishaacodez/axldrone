@@ -611,8 +611,10 @@ export interface ApiHomeHome extends Struct.SingleTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    banner: Schema.Attribute.Component<'home.banner', false>;
-    Blocks: Schema.Attribute.DynamicZone<['blocks.cta-section']>;
+    banner: Schema.Attribute.Component<'home.banner', true>;
+    Blocks: Schema.Attribute.DynamicZone<
+      ['blocks.cta-section', 'blocks.our-drones']
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

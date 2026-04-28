@@ -14,7 +14,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "x-generation-date": "2026-04-28T06:03:22.208Z"
+    "x-generation-date": "2026-04-28T08:37:12.286Z"
   },
   "x-strapi-config": {
     "plugins": [
@@ -10063,7 +10063,10 @@
             "type": "object",
             "properties": {
               "banner": {
-                "$ref": "#/components/schemas/HomeBannerComponent"
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/HomeBannerComponent"
+                }
               },
               "Blocks": {
                 "type": "array",
@@ -10071,13 +10074,17 @@
                   "anyOf": [
                     {
                       "$ref": "#/components/schemas/BlocksCtaSectionComponent"
+                    },
+                    {
+                      "$ref": "#/components/schemas/BlocksOurDronesComponent"
                     }
                   ]
                 },
                 "discriminator": {
                   "propertyName": "__component",
                   "mapping": {
-                    "blocks.cta-section": "#/components/schemas/BlocksCtaSectionComponent"
+                    "blocks.cta-section": "#/components/schemas/BlocksCtaSectionComponent",
+                    "blocks.our-drones": "#/components/schemas/BlocksOurDronesComponent"
                   }
                 }
               },
@@ -10154,7 +10161,10 @@
             "type": "string"
           },
           "banner": {
-            "$ref": "#/components/schemas/HomeBannerComponent"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeBannerComponent"
+            }
           },
           "Blocks": {
             "type": "array",
@@ -10162,13 +10172,17 @@
               "anyOf": [
                 {
                   "$ref": "#/components/schemas/BlocksCtaSectionComponent"
+                },
+                {
+                  "$ref": "#/components/schemas/BlocksOurDronesComponent"
                 }
               ]
             },
             "discriminator": {
               "propertyName": "__component",
               "mapping": {
-                "blocks.cta-section": "#/components/schemas/BlocksCtaSectionComponent"
+                "blocks.cta-section": "#/components/schemas/BlocksCtaSectionComponent",
+                "blocks.our-drones": "#/components/schemas/BlocksOurDronesComponent"
               }
             }
           },
@@ -10242,7 +10256,10 @@
                   "type": "string"
                 },
                 "banner": {
-                  "$ref": "#/components/schemas/HomeBannerComponent"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HomeBannerComponent"
+                  }
                 },
                 "Blocks": {
                   "type": "array",
@@ -10250,13 +10267,17 @@
                     "anyOf": [
                       {
                         "$ref": "#/components/schemas/BlocksCtaSectionComponent"
+                      },
+                      {
+                        "$ref": "#/components/schemas/BlocksOurDronesComponent"
                       }
                     ]
                   },
                   "discriminator": {
                     "propertyName": "__component",
                     "mapping": {
-                      "blocks.cta-section": "#/components/schemas/BlocksCtaSectionComponent"
+                      "blocks.cta-section": "#/components/schemas/BlocksCtaSectionComponent",
+                      "blocks.our-drones": "#/components/schemas/BlocksOurDronesComponent"
                     }
                   }
                 },
@@ -10610,6 +10631,249 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/SharedButtonComponent"
+            }
+          }
+        }
+      },
+      "BlocksDroneCardComponent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "image": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              "documentId": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "alternativeText": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "focalPoint": {},
+              "width": {
+                "type": "integer"
+              },
+              "height": {
+                "type": "integer"
+              },
+              "formats": {},
+              "hash": {
+                "type": "string"
+              },
+              "ext": {
+                "type": "string"
+              },
+              "mime": {
+                "type": "string"
+              },
+              "size": {
+                "type": "number",
+                "format": "float"
+              },
+              "url": {
+                "type": "string"
+              },
+              "previewUrl": {
+                "type": "string"
+              },
+              "provider": {
+                "type": "string"
+              },
+              "provider_metadata": {},
+              "related": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    },
+                    "documentId": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "folder": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  },
+                  "documentId": {
+                    "type": "string"
+                  }
+                }
+              },
+              "folderPath": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "publishedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "createdBy": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  },
+                  "documentId": {
+                    "type": "string"
+                  }
+                }
+              },
+              "updatedBy": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  },
+                  "documentId": {
+                    "type": "string"
+                  }
+                }
+              },
+              "locale": {
+                "type": "string"
+              },
+              "localizations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    },
+                    "documentId": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "large",
+              "small"
+            ]
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "light",
+              "dark"
+            ]
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SharedButtonComponent"
+            }
+          }
+        }
+      },
+      "BlocksOurDronesComponent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "__component": {
+            "type": "string",
+            "enum": [
+              "blocks.our-drones"
+            ]
+          },
+          "sectionTitle": {
+            "type": "string"
+          },
+          "drones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BlocksDroneCardComponent"
             }
           }
         }
