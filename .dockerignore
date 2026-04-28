@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+npm-debug.log
+Dockerfile
+.dockerignore
+.env
+.env.*
+!.env.example
+coverage
+dist
+.cache
+tmp
+build
