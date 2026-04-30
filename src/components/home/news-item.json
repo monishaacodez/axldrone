@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_home_news_items",
+  "info": {
+    "displayName": "News Item",
+    "icon": "file",
+    "description": "Single news card item"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "desc": {
+      "type": "richtext"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "link": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

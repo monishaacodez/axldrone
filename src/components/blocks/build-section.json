@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_blocks_build_sections",
+  "info": {
+    "displayName": "Build Section",
+    "icon": "layout",
+    "description": "Build your drone section content"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "buttons": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.button"
+    }
+  },
+  "config": {}
+}

@@ -30,6 +30,33 @@
       "type": "component",
       "repeatable": false,
       "component": "shared.seo"
+    },
+    "headerLogo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "headerMenu": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.menu-item"
+    },
+    "headerUtilityButtons": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.button"
+    },
+    "footerLogo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "footerColumns": {
+      "type": "component",
+      "repeatable": true,
+      "component": "navigation.footer-column"
     }
   }
 }

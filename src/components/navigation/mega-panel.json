@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_navigation_mega_panels",
+  "info": {
+    "displayName": "Mega Panel",
+    "icon": "layout",
+    "description": "Mega menu panel: product teasers, link columns, promo"
+  },
+  "options": {},
+  "attributes": {
+    "productTeasers": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.mega-product-teaser"
+    },
+    "linkColumnsLeft": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.navigation-column"
+    },
+    "linkColumnsRight": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.navigation-column"
+    },
+    "promoImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "promoButton": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button"
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_home_drone_component_items",
+  "info": {
+    "displayName": "Drone Component Item",
+    "icon": "grid",
+    "description": "Single drone component slide item"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  },
+  "config": {}
+}

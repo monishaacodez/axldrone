@@ -11,6 +11,10 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Home"
+    },
     "banner": {
       "type": "component",
       "component": "home.banner",
@@ -20,7 +24,18 @@
       "type": "dynamiczone",
       "components": [
         "blocks.cta-section",
-        "blocks.our-drones"
+        "blocks.our-drones",
+        "blocks.split-reveal-section",
+        "blocks.solutions-section",
+        "blocks.build-section",
+        "blocks.drone-components-section",
+        "blocks.software-features-section",
+        "blocks.story-section",
+        "blocks.testimonials-section",
+        "blocks.partner-logos-section",
+        "blocks.news-section",
+        "blocks.faq-section",
+        "blocks.industry-logos-section"
       ]
     }
   }

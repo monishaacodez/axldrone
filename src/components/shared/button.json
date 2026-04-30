@@ -3,7 +3,7 @@
   "info": {
     "displayName": "Button",
     "icon": "cursor",
-    "description": "Reusable CTA link with primary/secondary styling"
+    "description": "Reusable CTA link aligned with frontend ActionButton variants"
   },
   "options": {},
   "attributes": {
@@ -16,8 +16,23 @@
     },
     "variant": {
       "type": "enumeration",
-      "enum": ["primary", "secondary"],
+      "enum": [
+        "primary",
+        "secondary",
+        "orange-border",
+        "white-border",
+        "white-filled",
+        "white-filled-arrow",
+        "arrow-btn-blk",
+        "white-link",
+        "dark-link"
+      ],
       "default": "primary"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["border-btn", "filled-btn", "link"],
+      "default": "link"
     },
     "openInNewTab": {
       "type": "boolean",

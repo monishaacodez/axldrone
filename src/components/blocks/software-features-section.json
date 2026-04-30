@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_blocks_software_features_sections",
+  "info": {
+    "displayName": "Software Features Section",
+    "icon": "monitor",
+    "description": "Software features cards for homepage"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.software-feature-item"
+    }
+  },
+  "config": {}
+}

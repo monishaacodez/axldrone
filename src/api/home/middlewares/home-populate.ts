@@ -10,12 +10,9 @@ export default (config, { strapi }: { strapi: Core.Strapi }) => {
     // Apply only for GET requests (safe)
     if (ctx.request.method === 'GET') {
 
-      // Don't override if user already passed populate
-      if (!ctx.query.populate) {
-        ctx.query.populate = getDeepPopulate('api::home.home', strapi, 3);
-           
-      }
-      
+      // Always enforce a server-side safe populate strategy for home.
+      // This avoids client-side invalid polymorphic populate query shapes.
+      ctx.query.populate = getDeepPopulate('api::home.home', strapi, 3);
     }
 
     await next();

@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_blocks_industry_logos_sections",
+  "info": {
+    "displayName": "Industry Logos Section",
+    "icon": "apps",
+    "description": "Industry logos slider section"
+  },
+  "options": {},
+  "attributes": {
+    "logos": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.logo-item"
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_blocks_testimonials_sections",
+  "info": {
+    "displayName": "Testimonials Section",
+    "icon": "quote",
+    "description": "Testimonials content for homepage"
+  },
+  "options": {},
+  "attributes": {
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.testimonial-item"
+    }
+  },
+  "config": {}
+}

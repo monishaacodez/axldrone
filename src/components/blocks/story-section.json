@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_blocks_story_sections",
+  "info": {
+    "displayName": "Story Section",
+    "icon": "play",
+    "description": "Success stories slider section"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "subHead": {
+      "type": "string"
+    },
+    "ctaText": {
+      "type": "string"
+    },
+    "ctaLink": {
+      "type": "string"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.story-item"
+    }
+  },
+  "config": {}
+}

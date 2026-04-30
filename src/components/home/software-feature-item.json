@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_home_software_feature_items",
+  "info": {
+    "displayName": "Software Feature Item",
+    "icon": "monitor",
+    "description": "Single software feature card"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  },
+  "config": {}
+}

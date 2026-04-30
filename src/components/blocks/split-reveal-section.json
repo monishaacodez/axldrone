@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_blocks_split_reveal_sections",
+  "info": {
+    "displayName": "Split Reveal Section",
+    "icon": "heading",
+    "description": "Intro split reveal content for homepage"
+  },
+  "options": {},
+  "attributes": {
+    "subHead": {
+      "type": "string"
+    },
+    "highlightedTextHtml": {
+      "type": "richtext"
+    }
+  },
+  "config": {}
+}

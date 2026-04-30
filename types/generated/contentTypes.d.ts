@@ -585,6 +585,11 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     defaultSeo: Schema.Attribute.Component<'shared.seo', false>;
     favicon: Schema.Attribute.Media<'images' | 'files' | 'videos'>;
+    footerColumns: Schema.Attribute.Component<'navigation.footer-column', true>;
+    footerLogo: Schema.Attribute.Media<'images'>;
+    headerLogo: Schema.Attribute.Media<'images'>;
+    headerMenu: Schema.Attribute.Component<'shared.menu-item', true>;
+    headerUtilityButtons: Schema.Attribute.Component<'shared.button', true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -613,7 +618,21 @@ export interface ApiHomeHome extends Struct.SingleTypeSchema {
   attributes: {
     banner: Schema.Attribute.Component<'home.banner', true>;
     Blocks: Schema.Attribute.DynamicZone<
-      ['blocks.cta-section', 'blocks.our-drones']
+      [
+        'blocks.cta-section',
+        'blocks.our-drones',
+        'blocks.split-reveal-section',
+        'blocks.solutions-section',
+        'blocks.build-section',
+        'blocks.drone-components-section',
+        'blocks.software-features-section',
+        'blocks.story-section',
+        'blocks.testimonials-section',
+        'blocks.partner-logos-section',
+        'blocks.news-section',
+        'blocks.faq-section',
+        'blocks.industry-logos-section',
+      ]
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -622,6 +641,7 @@ export interface ApiHomeHome extends Struct.SingleTypeSchema {
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::home.home'> &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Home'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

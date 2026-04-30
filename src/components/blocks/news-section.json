@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_blocks_news_sections",
+  "info": {
+    "displayName": "News Section",
+    "icon": "file",
+    "description": "News carousel section for homepage"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "ctaText": {
+      "type": "string"
+    },
+    "ctaLink": {
+      "type": "string"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.news-item"
+    }
+  },
+  "config": {}
+}

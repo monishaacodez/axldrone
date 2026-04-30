@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_shared_mega_product_teasers",
+  "info": {
+    "displayName": "Mega Product Teaser",
+    "icon": "picture",
+    "description": "Featured product card inside mega menu"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "link": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_home_logo_items",
+  "info": {
+    "displayName": "Logo Item",
+    "icon": "picture",
+    "description": "Single logo item with image and alt"
+  },
+  "options": {},
+  "attributes": {
+    "src": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "alt": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

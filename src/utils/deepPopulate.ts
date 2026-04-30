@@ -39,8 +39,9 @@ export const getDeepPopulate = (
     }
 
     else if (attribute.type === 'component') {
+      // Fresh visited set so recursive components (e.g. shared.menu-item) populate at every depth
       populate[key] = {
-        populate: getDeepPopulate(attribute.component, strapi, depth - 1, visited),
+        populate: getDeepPopulate(attribute.component, strapi, depth - 1, new Set()),
       };
     }
 

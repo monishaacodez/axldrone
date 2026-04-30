@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_home_story_items",
+  "info": {
+    "displayName": "Story Item",
+    "icon": "play",
+    "description": "Single story slide with video or image"
+  },
+  "options": {},
+  "attributes": {
+    "desc": {
+      "type": "richtext"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["video", "image"],
+      "default": "video"
+    },
+    "video": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "duration": {
+      "type": "integer"
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_blocks_solutions_sections",
+  "info": {
+    "displayName": "Solutions Section",
+    "icon": "apps",
+    "description": "Solutions slider section for homepage"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.solution-item"
+    }
+  },
+  "config": {}
+}

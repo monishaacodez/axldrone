@@ -1,0 +1,88 @@
+{
+  "data": {
+    "banner": [
+      {
+        "title": "Peregrine",
+        "description": "Sturdy, long-lasting Carbon Fiber Quadcopter Airframe, crafted with precision and passion.",
+        "backgroundVideoUrl": "/images/home/video2.mp4",
+        "buttons": [
+          { "text": "Explore Peregrine", "link": "#", "variant": "secondary" },
+          { "text": "Buy Now", "link": "#", "variant": "primary" }
+        ]
+      }
+    ],
+    "Blocks": [
+      {
+        "__component": "blocks.split-reveal-section",
+        "subHead": "We provide end to end drone solutions for professional and industrial segments.",
+        "highlightedTextHtml": "axldrone is a leader in industrial drone solutions, <span class=\"highlight\">offering purpose-built drones</span>, Powerfill avionics, and advanced ground control software."
+      },
+      {
+        "__component": "blocks.our-drones",
+        "sectionTitle": "Our Drones",
+        "drones": []
+      },
+      {
+        "__component": "blocks.solutions-section",
+        "heading": "Solutions",
+        "description": "AI-powered industrial solutions for defense, agriculture, and mission-critical operations.",
+        "items": []
+      },
+      {
+        "__component": "blocks.build-section",
+        "heading": "Build your Drone",
+        "description": "Transform your vision into flight with industrial-grade components.",
+        "buttons": [{ "text": "Build Your Drone", "link": "/build", "variant": "primary" }]
+      },
+      {
+        "__component": "blocks.drone-components-section",
+        "heading": "Drone Components",
+        "description": "Enterprise-grade drone components and UAV parts.",
+        "buttons": [{ "text": "Buy Drone Components", "link": "/Buy", "variant": "primary" }],
+        "items": []
+      },
+      {
+        "__component": "blocks.software-features-section",
+        "heading": "Software That Powers Every Flight",
+        "description": "Unified software ecosystem combining apps and platform.",
+        "items": []
+      },
+      {
+        "__component": "blocks.story-section",
+        "heading": "Success Stories From the Field",
+        "subHead": "From harsh terrains, axldrone technologies enable reliable global mission success",
+        "ctaText": "View All Case Studies",
+        "ctaLink": "#",
+        "items": []
+      },
+      {
+        "__component": "blocks.testimonials-section",
+        "items": []
+      },
+      {
+        "__component": "blocks.partner-logos-section",
+        "heading": "Don’t Just Take Our Word for It",
+        "description": "See how industry leaders trust our drone solutions.",
+        "logos": []
+      },
+      {
+        "__component": "blocks.news-section",
+        "heading": "News & Insights",
+        "description": "Stay updated with axldrone news and product launches.",
+        "ctaText": "Read All News & Insights",
+        "ctaLink": "/news",
+        "items": []
+      },
+      {
+        "__component": "blocks.faq-section",
+        "heading": "FAQs",
+        "description": "Quick answers to common questions about axldrone solutions",
+        "items": []
+      },
+      {
+        "__component": "blocks.industry-logos-section",
+        "logos": []
+      }
+    ]
+  }
+}

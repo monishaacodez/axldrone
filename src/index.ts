@@ -1,20 +1,338 @@
-// import type { Core } from '@strapi/strapi';
+import type { Core } from "@strapi/strapi";
+
+/** Public sample MP4s (no rights issues for demos). Run `npm run seed:demo` for labeled placeholder images + full header/footer. */
+const SAMPLE_VIDEO_URLS = {
+  heroPrimary:
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+  heroSecondary:
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+  story: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+} as const;
+
+const HOME_SEED: any = {
+  title: "Home",
+  banner: [
+    {
+      title: "Peregrine",
+      description:
+        "Sturdy, long-lasting Carbon Fiber Quadcopter Airframe, crafted with precision and passion.",
+      backgroundVideoUrl: SAMPLE_VIDEO_URLS.heroPrimary,
+      buttons: [
+        { text: "Explore Peregrine", link: "#", variant: "secondary" },
+        { text: "Buy Now", link: "#", variant: "primary" },
+      ],
+    },
+    {
+      title: "F400",
+      description: "Second hero slide — verifies Swiper + background video switching.",
+      backgroundVideoUrl: SAMPLE_VIDEO_URLS.heroSecondary,
+      buttons: [
+        { text: "Compare models", link: "#", variant: "secondary" },
+        { text: "Contact sales", link: "#", variant: "primary" },
+      ],
+    },
+  ],
+  Blocks: [
+    {
+      __component: "blocks.cta-section",
+      title: "Ready for industrial flight?",
+      description: "Add a CTA block in Strapi for campaigns; this line is default seed copy.",
+      buttons: [
+        { text: "Get a quote", link: "#quote", variant: "primary" },
+        { text: "Download brochure", link: "#brochure", variant: "secondary" },
+      ],
+    },
+    {
+      __component: "blocks.split-reveal-section",
+      subHead: "We provide end to end drone solutions for professional and industrial segments.",
+      highlightedTextHtml:
+        'axldrone is a leader in industrial drone solutions, <span class="highlight">offering purpose-built drones</span>, Powerfill avionics, and advanced ground control software.',
+    },
+    {
+      __component: "blocks.our-drones",
+      sectionTitle: "Our Drones",
+      drones: [
+        {
+          title: "Peregrine",
+          description: "Precision-crafted platform for endurance and stable industrial operations",
+          variant: "large",
+          theme: "dark",
+          links: [
+            { text: "Learn More", link: "#", variant: "secondary" },
+            { text: "Buy Now", link: "/products/peregrine", variant: "primary" },
+          ],
+        },
+        {
+          title: "F400",
+          description: "Payload-ready drone optimized for rugged terrain missions",
+          variant: "small",
+          theme: "dark",
+          links: [
+            { text: "Learn More", link: "#", variant: "secondary" },
+            { text: "Buy Now", link: "/products/f400", variant: "primary" },
+          ],
+        },
+      ],
+    },
+    {
+      __component: "blocks.solutions-section",
+      heading: "Solutions",
+      description:
+        "At AXL Drone, we deliver AI-powered, end-to-end industrial solutions tailored for mission-critical operations.",
+      items: [
+        {
+          title: "Aerial Photography",
+          description: "High-quality aerial photography providing clarity, coverage, and actionable visual data",
+        },
+        {
+          title: "Border Patrol & Security",
+          description: "Enhance patrol efficiency using advanced drone monitoring and threat detection",
+        },
+      ],
+    },
+    {
+      __component: "blocks.build-section",
+      heading: "Build your Drone",
+      description:
+        "Transform your vision into flight with industrial-grade systems built for your mission.",
+      buttons: [{ text: "Build Your Drone", link: "/build", variant: "primary" }],
+      image: null,
+    },
+    {
+      __component: "blocks.drone-components-section",
+      heading: "Drone Components",
+      description: "Enterprise-grade drone components and UAV parts.",
+      buttons: [{ text: "Buy Drone Components", link: "/Buy", variant: "primary" }],
+      items: [
+        {
+          title: "axl everfly 8000 mAh 3S",
+          description: "High-quality aerial photography providing clarity, coverage, and actionable visual data",
+        },
+      ],
+    },
+    {
+      __component: "blocks.software-features-section",
+      heading: "Software That Powers Every Flight",
+      description:
+        "Unified software ecosystem combining Viman app and Aakash platform to optimize drone missions.",
+      items: [
+        {
+          title: "aakash Platform",
+          description: "aakash is a powerful, end-to-end drone management platform",
+        },
+        {
+          title: "Viman App",
+          description: "axlviman is a powerful mobile application designed to simplify and enhance drone operations.",
+        },
+      ],
+    },
+    {
+      __component: "blocks.story-section",
+      heading: "Success Stories From the Field",
+      subHead: "From harsh terrains, axldrone technologies enable reliable global mission success",
+      ctaText: "View All Case Studies",
+      ctaLink: "#",
+      items: [
+        {
+          desc: '<span class="highlight">TKM Logistics</span> made their complex journey efficient through advanced tracking.',
+          type: "video",
+          video: SAMPLE_VIDEO_URLS.story,
+          duration: 5000,
+        },
+      ],
+    },
+    {
+      __component: "blocks.testimonials-section",
+      items: [
+        {
+          quote:
+            "Their products are truly world-class and consistently delivered strong operational outcomes.",
+          name: "Lt Col Narendra Tripathi (Retd)",
+          role: "Co-Founder & CEO / Zenerative Minds",
+        },
+      ],
+    },
+    {
+      __component: "blocks.partner-logos-section",
+      heading: "Don’t Just Take Our Word for It",
+      description:
+        "See how industry leaders trust our drone solutions to deliver precision and impact worldwide.",
+      logos: [
+        { alt: "Partner 1" },
+        { alt: "Partner 2" },
+        { alt: "Partner 3" },
+        { alt: "Partner 4" },
+      ],
+    },
+    {
+      __component: "blocks.news-section",
+      heading: "News & Insights",
+      description: "Stay updated with axldrone news, innovations, and product launches.",
+      ctaText: "Read All News & Insights",
+      ctaLink: "/news",
+      items: [
+        {
+          title: "Our axl Peregrine drone showcased in front of the Honorable President of India",
+          desc: "Our drone axl Peregrine was featured prominently during a national-level briefing.",
+          link: "#",
+        },
+        {
+          title: "Software update improves fleet telemetry (demo)",
+          desc: "Second news card for carousel layout — add thumbnails via npm run seed:demo.",
+          link: "#news-2",
+        },
+      ],
+    },
+    {
+      __component: "blocks.faq-section",
+      heading: "FAQs",
+      description: "Quick answers to common questions about axldrone solutions",
+      items: [
+        {
+          question: "What industries can benefit from axldrone solutions?",
+          answer:
+            "Infrastructure, agriculture, mining, energy, and security benefit from automated aerial insights.",
+        },
+        {
+          question: "Where do placeholder images come from?",
+          answer: "Run npm run seed:demo in the Strapi app to upload labeled demo images and fill the header/footer.",
+        },
+      ],
+    },
+    {
+      __component: "blocks.industry-logos-section",
+      logos: [
+        { alt: "Industry 1" },
+        { alt: "Industry 2" },
+        { alt: "Industry 3" },
+        { alt: "Industry 4" },
+      ],
+    },
+  ],
+};
+
+function needsPublicVideoUrl(url: string | null | undefined): boolean {
+  if (!url) return true;
+  if (url.startsWith("/images/")) return true;
+  if (url.startsWith("/") && /\.(mp4|webm|mov)$/i.test(url)) return true;
+  return false;
+}
+
+/** Fix hero/story slides that still point at missing local MP4 paths after older seeds. */
+async function patchLegacyHomeVideos(strapi: Core.Strapi) {
+  const row = (await strapi.db.query("api::home.home").findOne({ where: {} })) as any;
+  if (!row?.documentId) return;
+
+  const updates: Record<string, unknown> = {};
+
+  if (Array.isArray(row.banner) && row.banner.length) {
+    const nextBanner = row.banner.map((slide: any, i: number) => {
+      if (!needsPublicVideoUrl(slide?.backgroundVideoUrl)) return slide;
+      return {
+        ...slide,
+        backgroundVideoUrl:
+          i % 2 === 0 ? SAMPLE_VIDEO_URLS.heroPrimary : SAMPLE_VIDEO_URLS.heroSecondary,
+      };
+    });
+    const dirty = nextBanner.some(
+      (slide: any, i: number) => slide?.backgroundVideoUrl !== row.banner[i]?.backgroundVideoUrl,
+    );
+    if (dirty) updates.banner = nextBanner;
+  }
+
+  const blocks = Array.isArray(row.Blocks) ? row.Blocks : [];
+  let anyStoryFix = false;
+  const nextBlocks = blocks.map((block: any) => {
+    if (block?.__component !== "blocks.story-section" || !Array.isArray(block.items)) return block;
+    let storyDirty = false;
+    const items = block.items.map((item: any) => {
+      if (item?.type !== "video" || !needsPublicVideoUrl(item?.video)) return item;
+      storyDirty = true;
+      return { ...item, video: SAMPLE_VIDEO_URLS.story };
+    });
+    if (storyDirty) anyStoryFix = true;
+    return storyDirty ? { ...block, items } : block;
+  });
+  if (anyStoryFix) updates.Blocks = nextBlocks;
+
+  if (Object.keys(updates).length === 0) return;
+
+  await strapi.documents("api::home.home").update({
+    documentId: row.documentId,
+    data: updates,
+    status: "published",
+  });
+}
+
+async function ensurePublicHomeReadPermission(strapi: Core.Strapi) {
+  const publicRole = await strapi.query("plugin::users-permissions.role").findOne({
+    where: { type: "public" },
+  });
+
+  if (!publicRole) return;
+
+  const actions = ["api::home.home.find", "api::home.home.findOne"];
+
+  for (const action of actions) {
+    const existing = await strapi.query("plugin::users-permissions.permission").findOne({
+      where: { role: publicRole.id, action },
+    });
+
+    if (!existing) {
+      await strapi.query("plugin::users-permissions.permission").create({
+        data: { role: publicRole.id, action },
+      });
+    }
+  }
+}
+
+async function ensureHomeSeedData(strapi: Core.Strapi) {
+  const existing = await strapi.db.query("api::home.home").findOne({ where: {} });
+
+  if (!existing) {
+    await strapi.documents("api::home.home").create({
+      data: { ...HOME_SEED },
+      status: "published",
+    });
+    await patchLegacyHomeVideos(strapi);
+    return;
+  }
+
+  const hasBanner = Array.isArray((existing as any).banner) && (existing as any).banner.length > 0;
+  const hasBlocks = Array.isArray((existing as any).Blocks) && (existing as any).Blocks.length > 0;
+  const hasOurDrones = Array.isArray((existing as any).Blocks)
+    ? (existing as any).Blocks.some((block: any) => block?.__component === "blocks.our-drones")
+    : false;
+
+  if (!hasBanner || !hasBlocks || !hasOurDrones) {
+    await strapi.documents("api::home.home").update({
+      documentId: (existing as any).documentId,
+      data: { ...HOME_SEED },
+      status: "published",
+    });
+  }
+
+  await patchLegacyHomeVideos(strapi);
+}
+
+async function ensureHomeTitle(strapi: Core.Strapi) {
+  const existing = (await strapi.db.query("api::home.home").findOne({ where: {} })) as any;
+  if (!existing?.documentId) return;
+  if (existing.title && String(existing.title).trim()) return;
+
+  await strapi.documents("api::home.home").update({
+    documentId: existing.documentId,
+    data: { title: "Home" },
+    status: "published",
+  });
+}
 
 export default {
-  /**
-   * An asynchronous register function that runs before
-   * your application is initialized.
-   *
-   * This gives you an opportunity to extend code.
-   */
-  register(/* { strapi }: { strapi: Core.Strapi } */) {},
+  register() {},
 
-  /**
-   * An asynchronous bootstrap function that runs before
-   * your application gets started.
-   *
-   * This gives you an opportunity to set up your data model,
-   * run jobs, or perform some special logic.
-   */
-  bootstrap(/* { strapi }: { strapi: Core.Strapi } */) {},
+  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    await ensurePublicHomeReadPermission(strapi);
+    // Intentionally do not auto-seed Home on bootstrap in active environments.
+    // This prevents user-managed CMS content from being overwritten on restart.
+  },
 };
