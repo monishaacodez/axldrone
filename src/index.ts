@@ -332,7 +332,13 @@ export default {
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await ensurePublicHomeReadPermission(strapi);
-    // Intentionally do not auto-seed Home on bootstrap in active environments.
-    // This prevents user-managed CMS content from being overwritten on restart.
+    // Home content is not auto-seeded on boot (avoids overwriting CMS). Use:
+    // npm run seed:demo — demo placeholders + global, or
+    // npm run seed:home:static — copy from frontend defaultHomePayload.js + uploads.
+    // Optional: AXLDRONE_BOOTSTRAP_HOME_SEED=1 to run ensureHomeSeedData on startup.
+    if (process.env.AXLDRONE_BOOTSTRAP_HOME_SEED === "1") {
+      await ensureHomeSeedData(strapi);
+      await ensureHomeTitle(strapi);
+    }
   },
 };
