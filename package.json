@@ -10,7 +10,6 @@
     "dev": "strapi develop",
     "develop": "strapi develop",
     "seed:example": "node ./scripts/seed.js",
-    "seed:demo": "node ./scripts/seed-demo-content.js",
     "seed:home:static": "node ./scripts/seed-home-static-defaults.js",
     "start": "strapi start",
     "strapi": "strapi",

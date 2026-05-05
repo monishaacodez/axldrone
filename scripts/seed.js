@@ -186,7 +186,7 @@ async function importArticles() {
 
 async function importGlobal() {
   const favicon = await checkFileExistsBeforeUpload(['favicon.png']);
-  const shareImage = await checkFileExistsBeforeUpload(['default-image.png']);
+  const metaImage = await checkFileExistsBeforeUpload(['default-image.png']);
   return createEntry({
     model: 'global',
     entry: {
@@ -196,7 +196,7 @@ async function importGlobal() {
       publishedAt: Date.now(),
       defaultSeo: {
         ...global.defaultSeo,
-        shareImage,
+        metaImage,
       },
     },
   });

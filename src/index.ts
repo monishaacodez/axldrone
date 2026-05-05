@@ -1,6 +1,6 @@
 import type { Core } from "@strapi/strapi";
 
-/** Public sample MP4s (no rights issues for demos). Run `npm run seed:demo` for labeled placeholder images + full header/footer. */
+/** Public sample MP4s used when optional bootstrap seeds home from `HOME_SEED`. */
 const SAMPLE_VIDEO_URLS = {
   heroPrimary:
     "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
@@ -178,7 +178,7 @@ const HOME_SEED: any = {
         },
         {
           title: "Software update improves fleet telemetry (demo)",
-          desc: "Second news card for carousel layout — add thumbnails via npm run seed:demo.",
+          desc: "Second news card for carousel layout — add thumbnails in Strapi.",
           link: "#news-2",
         },
       ],
@@ -195,7 +195,7 @@ const HOME_SEED: any = {
         },
         {
           question: "Where do placeholder images come from?",
-          answer: "Run npm run seed:demo in the Strapi app to upload labeled demo images and fill the header/footer.",
+          answer: "Upload assets in Strapi Media Library and assign them to Home / Global in the admin.",
         },
       ],
     },
@@ -333,7 +333,6 @@ export default {
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await ensurePublicHomeReadPermission(strapi);
     // Home content is not auto-seeded on boot (avoids overwriting CMS). Use:
-    // npm run seed:demo — demo placeholders + global, or
     // npm run seed:home:static — copy from frontend defaultHomePayload.js + uploads.
     // Optional: AXLDRONE_BOOTSTRAP_HOME_SEED=1 to run ensureHomeSeedData on startup.
     if (process.env.AXLDRONE_BOOTSTRAP_HOME_SEED === "1") {

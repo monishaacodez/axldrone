@@ -2,25 +2,42 @@
   "collectionName": "components_shared_seos",
   "info": {
     "name": "Seo",
-    "icon": "allergies",
-    "displayName": "Seo",
-    "description": ""
+    "icon": "search",
+    "displayName": "SEO",
+    "description": "Yoast-like meta fields for any page or entry"
   },
   "options": {},
   "attributes": {
     "metaTitle": {
       "type": "string",
-      "required": true
+      "maxLength": 70,
+      "description": "HTML <title> and Open Graph title. Shown in search results if set."
     },
     "metaDescription": {
       "type": "text",
-      "required": true
+      "maxLength": 320,
+      "description": "Meta description for search snippets and social cards."
     },
-    "shareImage": {
+    "metaImage": {
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": ["images"],
+      "description": "Open Graph / Twitter image (recommended 1200×630)."
+    },
+    "canonicalURL": {
+      "type": "string",
+      "description": "Full URL or site-relative path (e.g. /blog/my-post/). Optional."
+    },
+    "noIndex": {
+      "type": "boolean",
+      "default": false,
+      "description": "If enabled, tells crawlers not to index this URL."
+    },
+    "noFollow": {
+      "type": "boolean",
+      "default": false,
+      "description": "If enabled, tells crawlers not to follow links on this URL."
     }
   }
 }

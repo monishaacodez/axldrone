@@ -83,7 +83,7 @@ nbproject
 public/uploads/*
 !public/uploads/.gitkeep
 
-# Downloaded placeholder images (npm run seed:demo)
+# Optional local demo cache
 scripts/demo-cache/
 .tsbuildinfo
 .eslintcache
