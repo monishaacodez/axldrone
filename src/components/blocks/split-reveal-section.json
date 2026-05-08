@@ -12,6 +12,9 @@
     },
     "highlightedTextHtml": {
       "type": "richtext"
+    },
+    "description": {
+      "type": "text"
     }
   },
   "config": {}

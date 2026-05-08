@@ -1,0 +1,329 @@
+{
+  "savedAt": "2026-05-05T09:26:01.769Z",
+  "documentId": "vm53s98wj6rkcupp8ru1gyup",
+  "headerLogo": {
+    "id": 29,
+    "documentId": "qdoib9wku45qluxmfroyy6as",
+    "name": "header-logo",
+    "alternativeText": "Demo placeholder: header-logo",
+    "caption": "header-logo",
+    "focalPoint": null,
+    "width": 200,
+    "height": 48,
+    "formats": null,
+    "hash": "header_logo_d333273fce",
+    "ext": ".png",
+    "mime": "image/png",
+    "size": 0.67,
+    "url": "/uploads/header_logo_d333273fce.png",
+    "previewUrl": null,
+    "provider": "local",
+    "provider_metadata": null,
+    "folderPath": "/",
+    "createdAt": "2026-04-29T05:19:36.366Z",
+    "updatedAt": "2026-04-29T05:19:36.366Z",
+    "publishedAt": "2026-04-29T05:19:36.366Z",
+    "locale": null
+  },
+  "headerMenu": [
+    {
+      "id": 1,
+      "label": "Products",
+      "url": "/products",
+      "openInNewTab": false,
+      "menuType": "simple_link",
+      "children": [],
+      "megaPanel": null
+    },
+    {
+      "id": 2,
+      "label": "Solutions",
+      "url": "#",
+      "openInNewTab": false,
+      "menuType": "dropdown",
+      "children": [
+        {
+          "id": 1,
+          "label": "Aerial survey",
+          "url": "#survey",
+          "openInNewTab": false
+        },
+        {
+          "id": 2,
+          "label": "Security",
+          "url": "#security",
+          "openInNewTab": false
+        },
+        {
+          "id": 3,
+          "label": "Logistics",
+          "url": "#logistics",
+          "openInNewTab": false
+        }
+      ],
+      "megaPanel": null
+    },
+    {
+      "id": 3,
+      "label": "Support",
+      "url": "#",
+      "openInNewTab": false,
+      "menuType": "mega",
+      "children": [],
+      "megaPanel": {
+        "id": 1,
+        "promoButton": {
+          "id": 1827,
+          "text": "View offers",
+          "link": "#offers",
+          "variant": "primary",
+          "openInNewTab": false,
+          "type": "link"
+        },
+        "linkColumnsRight": [
+          {
+            "id": 2,
+            "columnTitle": "Company",
+            "links": [
+              {
+                "id": 3,
+                "label": "About",
+                "url": "#about",
+                "openInNewTab": false
+              },
+              {
+                "id": 4,
+                "label": "Careers",
+                "url": "#careers",
+                "openInNewTab": false
+              }
+            ]
+          }
+        ],
+        "promoImage": {
+          "id": 2,
+          "documentId": "u4b9im7g7cveldzpstrhv2zf",
+          "name": "banner-drone-a",
+          "alternativeText": "Demo placeholder: banner-drone-a",
+          "caption": "banner-drone-a",
+          "focalPoint": null,
+          "width": 1200,
+          "height": 800,
+          "formats": {
+            "thumbnail": {
+              "name": "thumbnail_banner-drone-a",
+              "hash": "thumbnail_banner_drone_a_f3cf5623ef",
+              "ext": ".png",
+              "mime": "image/png",
+              "path": null,
+              "width": 234,
+              "height": 156,
+              "size": 5.28,
+              "sizeInBytes": 5280,
+              "url": "/uploads/thumbnail_banner_drone_a_f3cf5623ef.png"
+            },
+            "small": {
+              "name": "small_banner-drone-a",
+              "hash": "small_banner_drone_a_f3cf5623ef",
+              "ext": ".png",
+              "mime": "image/png",
+              "path": null,
+              "width": 500,
+              "height": 333,
+              "size": 11.71,
+              "sizeInBytes": 11713,
+              "url": "/uploads/small_banner_drone_a_f3cf5623ef.png"
+            },
+            "medium": {
+              "name": "medium_banner-drone-a",
+              "hash": "medium_banner_drone_a_f3cf5623ef",
+              "ext": ".png",
+              "mime": "image/png",
+              "path": null,
+              "width": 750,
+              "height": 500,
+              "size": 18.26,
+              "sizeInBytes": 18262,
+              "url": "/uploads/medium_banner_drone_a_f3cf5623ef.png"
+            },
+            "large": {
+              "name": "large_banner-drone-a",
+              "hash": "large_banner_drone_a_f3cf5623ef",
+              "ext": ".png",
+              "mime": "image/png",
+              "path": null,
+              "width": 1000,
+              "height": 667,
+              "size": 25.57,
+              "sizeInBytes": 25568,
+              "url": "/uploads/large_banner_drone_a_f3cf5623ef.png"
+            }
+          },
+          "hash": "banner_drone_a_f3cf5623ef",
+          "ext": ".png",
+          "mime": "image/png",
+          "size": 4.6,
+          "url": "/uploads/banner_drone_a_f3cf5623ef.png",
+          "previewUrl": null,
+          "provider": "local",
+          "provider_metadata": null,
+          "folderPath": "/",
+          "createdAt": "2026-04-29T05:19:20.813Z",
+          "updatedAt": "2026-04-29T05:19:20.813Z",
+          "publishedAt": "2026-04-29T05:19:20.814Z",
+          "locale": null
+        },
+        "linkColumnsLeft": [
+          {
+            "id": 1,
+            "columnTitle": "Learn",
+            "links": [
+              {
+                "id": 1,
+                "label": "Documentation",
+                "url": "#docs",
+                "openInNewTab": false
+              },
+              {
+                "id": 2,
+                "label": "Training",
+                "url": "#training",
+                "openInNewTab": false
+              }
+            ]
+          }
+        ],
+        "productTeasers": [
+          {
+            "id": 1,
+            "title": "Peregrine",
+            "subtitle": "Heavy lift — teaser A",
+            "link": "#peregrine",
+            "image": {
+              "id": 5,
+              "documentId": "xyz8xp2tfeunj8mzxju2byai",
+              "name": "drone-card-f400",
+              "alternativeText": "Demo placeholder: drone-card-f400",
+              "caption": "drone-card-f400",
+              "focalPoint": null,
+              "width": 600,
+              "height": 400,
+              "formats": {
+                "thumbnail": {
+                  "name": "thumbnail_drone-card-f400",
+                  "hash": "thumbnail_drone_card_f400_8c090150fa",
+                  "ext": ".png",
+                  "mime": "image/png",
+                  "path": null,
+                  "width": 234,
+                  "height": 156,
+                  "size": 4.84,
+                  "sizeInBytes": 4842,
+                  "url": "/uploads/thumbnail_drone_card_f400_8c090150fa.png"
+                },
+                "small": {
+                  "name": "small_drone-card-f400",
+                  "hash": "small_drone_card_f400_8c090150fa",
+                  "ext": ".png",
+                  "mime": "image/png",
+                  "path": null,
+                  "width": 500,
+                  "height": 333,
+                  "size": 13.1,
+                  "sizeInBytes": 13104,
+                  "url": "/uploads/small_drone_card_f400_8c090150fa.png"
+                }
+              },
+              "hash": "drone_card_f400_8c090150fa",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 3.03,
+              "url": "/uploads/drone_card_f400_8c090150fa.png",
+              "previewUrl": null,
+              "provider": "local",
+              "provider_metadata": null,
+              "folderPath": "/",
+              "createdAt": "2026-04-29T05:19:23.017Z",
+              "updatedAt": "2026-04-29T05:19:23.017Z",
+              "publishedAt": "2026-04-29T05:19:23.018Z",
+              "locale": null
+            }
+          },
+          {
+            "id": 2,
+            "title": "F400",
+            "subtitle": "Compact field unit — teaser B",
+            "link": "#f400",
+            "image": {
+              "id": 6,
+              "documentId": "jw4g4zxomn35puidmfsgdsyi",
+              "name": "solution-aerial",
+              "alternativeText": "Demo placeholder: solution-aerial",
+              "caption": "solution-aerial",
+              "focalPoint": null,
+              "width": 640,
+              "height": 480,
+              "formats": {
+                "thumbnail": {
+                  "name": "thumbnail_solution-aerial",
+                  "hash": "thumbnail_solution_aerial_836e6bd0b0",
+                  "ext": ".png",
+                  "mime": "image/png",
+                  "path": null,
+                  "width": 208,
+                  "height": 156,
+                  "size": 4.91,
+                  "sizeInBytes": 4909,
+                  "url": "/uploads/thumbnail_solution_aerial_836e6bd0b0.png"
+                },
+                "small": {
+                  "name": "small_solution-aerial",
+                  "hash": "small_solution_aerial_836e6bd0b0",
+                  "ext": ".png",
+                  "mime": "image/png",
+                  "path": null,
+                  "width": 500,
+                  "height": 375,
+                  "size": 13.14,
+                  "sizeInBytes": 13139,
+                  "url": "/uploads/small_solution_aerial_836e6bd0b0.png"
+                }
+              },
+              "hash": "solution_aerial_836e6bd0b0",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 2.42,
+              "url": "/uploads/solution_aerial_836e6bd0b0.png",
+              "previewUrl": null,
+              "provider": "local",
+              "provider_metadata": null,
+              "folderPath": "/",
+              "createdAt": "2026-04-29T05:19:23.456Z",
+              "updatedAt": "2026-04-29T05:19:23.456Z",
+              "publishedAt": "2026-04-29T05:19:23.456Z",
+              "locale": null
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "headerUtilityButtons": [
+    {
+      "id": 1828,
+      "text": "Sign in",
+      "link": "#signin",
+      "variant": "secondary",
+      "openInNewTab": false,
+      "type": "link"
+    },
+    {
+      "id": 1829,
+      "text": "Get quote",
+      "link": "#quote",
+      "variant": "primary",
+      "openInNewTab": false,
+      "type": "link"
+    }
+  ]
+}

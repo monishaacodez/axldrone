@@ -168,6 +168,7 @@ export interface BlocksSplitRevealSection extends Struct.ComponentSchema {
     icon: 'heading';
   };
   attributes: {
+    description: Schema.Attribute.Text;
     highlightedTextHtml: Schema.Attribute.RichText;
     subHead: Schema.Attribute.String;
   };
@@ -483,6 +484,7 @@ export interface SharedNavigationLink extends Struct.ComponentSchema {
     icon: 'link';
   };
   attributes: {
+    isLink: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     label: Schema.Attribute.String & Schema.Attribute.Required;
     openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     url: Schema.Attribute.String;
