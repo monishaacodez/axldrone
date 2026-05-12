@@ -13,7 +13,7 @@
     "seed:product:peregrine": "node ./scripts/seed-product-peregrine.js",
     "seed:product:axl-300": "node ./scripts/seed-product-axl-300.js",
     "seed:home:static": "node ./scripts/seed-home-static-defaults.js",
-    "migrate:header": "node ./scripts/migrate-header-from-frontend.js",
+    "seed:footer:menu": "node ./scripts/seed-footer-menu-wireframe.js",
     "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",

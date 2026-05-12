@@ -13,6 +13,16 @@
     "isLink": {
       "type": "boolean"
     },
+    "slug": {
+      "type": "string",
+      "default": "",
+      "description": "When isLink is on and headingUrl is empty: path segment for the heading link (e.g. home → /home/)."
+    },
+    "headingUrl": {
+      "type": "string",
+      "default": "",
+      "description": "When isLink is on: full path or URL for the heading (e.g. / or /shop/). Overrides slug-based path when set."
+    },
     "links": {
       "type": "component",
       "component": "shared.navigation-link",

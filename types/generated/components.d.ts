@@ -342,8 +342,10 @@ export interface NavigationFooterColumn extends Struct.ComponentSchema {
   };
   attributes: {
     heading: Schema.Attribute.String;
+    headingUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     isLink: Schema.Attribute.Boolean;
     links: Schema.Attribute.Component<'shared.navigation-link', true>;
+    slug: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
