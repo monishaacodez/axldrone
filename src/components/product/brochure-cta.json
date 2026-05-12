@@ -1,0 +1,54 @@
+{
+  "collectionName": "components_product_brochure_ctas",
+  "info": {
+    "displayName": "Brochure download CTA",
+    "icon": "filePdf",
+    "description": "Heading, brochure thumbnail, PDF link, and download button text."
+  },
+  "options": {},
+  "attributes": {
+    "headingId": {
+      "type": "string",
+      "default": "product-brochure-heading",
+      "description": "HTML id for the section heading (accessibility)."
+    },
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "Question-style heading (e.g. Learn More About Peregrine?)."
+    },
+    "brochureImageUrl": {
+      "type": "string",
+      "default": "",
+      "description": "Optional: public path to brochure cover image when Brochure image media is empty."
+    },
+    "brochureImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"],
+      "description": "Optional cover image from the media library."
+    },
+    "brochureAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the brochure cover image. Overrides the Media Library alternative text when set."
+    },
+    "brochurePdfUrl": {
+      "type": "string",
+      "default": "",
+      "description": "Link to the PDF (public path e.g. /documents/peregrine-brochure.pdf or full URL)."
+    },
+    "brochureDownloadFilename": {
+      "type": "string",
+      "default": "",
+      "description": "Suggested filename when the user downloads the PDF."
+    },
+    "downloadButtonText": {
+      "type": "string",
+      "default": "Download Brochure",
+      "description": "Label on the download button."
+    }
+  },
+  "config": {}
+}

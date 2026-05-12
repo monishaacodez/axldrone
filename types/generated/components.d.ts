@@ -342,9 +342,8 @@ export interface NavigationFooterColumn extends Struct.ComponentSchema {
   };
   attributes: {
     heading: Schema.Attribute.String;
+    isLink: Schema.Attribute.Boolean;
     links: Schema.Attribute.Component<'shared.navigation-link', true>;
-    variant: Schema.Attribute.Enumeration<['default', 'compact']> &
-      Schema.Attribute.DefaultTo<'default'>;
   };
 }
 
@@ -373,6 +372,265 @@ export interface NavigationMegaPanel extends Struct.ComponentSchema {
   };
 }
 
+export interface ProductActionButton extends Struct.ComponentSchema {
+  collectionName: 'components_product_action_buttons';
+  info: {
+    description: 'Product page buttons use the site default style; only label, link, variant classes, and options below are editable.';
+    displayName: 'CTA button';
+    icon: 'cursor';
+  };
+  attributes: {
+    downloadFilename: Schema.Attribute.String;
+    link: Schema.Attribute.String;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ProductBrochureCta extends Struct.ComponentSchema {
+  collectionName: 'components_product_brochure_ctas';
+  info: {
+    description: 'Heading, brochure thumbnail, PDF link, and download button text.';
+    displayName: 'Brochure download CTA';
+    icon: 'filePdf';
+  };
+  attributes: {
+    brochureAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    brochureDownloadFilename: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<''>;
+    brochureImage: Schema.Attribute.Media<'images'>;
+    brochureImageUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    brochurePdfUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    downloadButtonText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Download Brochure'>;
+    headingId: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'product-brochure-heading'>;
+    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductCtaBannerBlock extends Struct.ComponentSchema {
+  collectionName: 'components_product_cta_banner_blocks';
+  info: {
+    description: 'Full-width call-to-action before the logo slider: two-line title, short text, and one button.';
+    displayName: 'Bottom CTA banner';
+    icon: 'cursor';
+  };
+  attributes: {
+    button: Schema.Attribute.Component<'product.action-button', false>;
+    description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    titleLine1: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    titleLine2: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductFeatureSplitRow extends Struct.ComponentSchema {
+  collectionName: 'components_product_feature_split_rows';
+  info: {
+    description: 'One alternating row: heading, body copy, and optional side image (feature split section).';
+    displayName: 'Feature row (image + text)';
+    icon: 'layer';
+  };
+  attributes: {
+    body: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    heading: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    reverse: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    rowId: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductIconFeatureItem extends Struct.ComponentSchema {
+  collectionName: 'components_product_icon_feature_items';
+  info: {
+    description: 'One item in the icon feature row under the hero. Each entry is a small card with an icon and label.';
+    displayName: 'Feature card (icon + title)';
+    icon: 'grid';
+  };
+  attributes: {
+    icon: Schema.Attribute.Media<'images'>;
+    iconAlt: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ProductLogoSlideItem extends Struct.ComponentSchema {
+  collectionName: 'components_product_logo_slide_items';
+  info: {
+    description: 'One logo in the partner slider (SVG or PNG from media or public path).';
+    displayName: 'Logo slide';
+    icon: 'picture';
+  };
+  attributes: {
+    alt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    image: Schema.Attribute.Media<'images'>;
+    imageUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductLogoSliderSection extends Struct.ComponentSchema {
+  collectionName: 'components_product_logo_slider_sections';
+  info: {
+    description: 'Optional section heading plus a horizontal strip of partner / industry logos at the bottom of the product page.';
+    displayName: 'Partner logo slider';
+    icon: 'stack';
+  };
+  attributes: {
+    align: Schema.Attribute.Enumeration<['center', 'left']> &
+      Schema.Attribute.DefaultTo<'center'>;
+    desc: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    logos: Schema.Attribute.Component<'product.logo-slide-item', true>;
+    sectionClassName: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'industry-slider'>;
+    showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductMiniHero extends Struct.ComponentSchema {
+  collectionName: 'components_product_mini_heros';
+  info: {
+    description: 'Controls the first dark section: title, subtitle, image, and hero buttons on the product page.';
+    displayName: 'Hero (top banner)';
+    icon: 'picture';
+  };
+  attributes: {
+    actions: Schema.Attribute.Component<'product.action-button', true>;
+    bannerLead: Schema.Attribute.Text;
+    headingId: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'product-hero-heading'>;
+    heroImage: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+    titleTag: Schema.Attribute.Enumeration<['h1', 'h2', 'div']> &
+      Schema.Attribute.DefaultTo<'h1'>;
+  };
+}
+
+export interface ProductShowcaseSection extends Struct.ComponentSchema {
+  collectionName: 'components_product_showcase_sections';
+  info: {
+    description: 'Product 360 viewer with optional diagonal watermark text (middle of the product page).';
+    displayName: '360\u00B0 showcase';
+    icon: 'apps';
+  };
+  attributes: {
+    extraClass: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'dark-product-showcase'>;
+    parallax: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    view360: Schema.Attribute.Component<'product.view-360-config', false>;
+    watermarkText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductSpecGroup extends Struct.ComponentSchema {
+  collectionName: 'components_product_spec_groups';
+  info: {
+    description: 'One titled block of spec rows (e.g. \u201CCamera & Video\u201D).';
+    displayName: 'Specification group';
+    icon: 'folder';
+  };
+  attributes: {
+    groupTitle: Schema.Attribute.String & Schema.Attribute.Required;
+    rows: Schema.Attribute.Component<'product.spec-value-row', true>;
+  };
+}
+
+export interface ProductSpecValueRow extends Struct.ComponentSchema {
+  collectionName: 'components_product_spec_value_rows';
+  info: {
+    description: 'One line in a spec table: label (left) and value (right).';
+    displayName: 'Specification row';
+    icon: 'bulletList';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    valueText: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductSpecificationsSection extends Struct.ComponentSchema {
+  collectionName: 'components_product_specifications_sections';
+  info: {
+    description: 'Technical specs: optional intro plus groups of label/value rows.';
+    displayName: 'Specifications section';
+    icon: 'list';
+  };
+  attributes: {
+    groups: Schema.Attribute.Component<'product.spec-group', true>;
+    introDesc: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    introHeading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductSplitRevealBlock extends Struct.ComponentSchema {
+  collectionName: 'components_product_split_reveal_blocks';
+  info: {
+    description: 'Large animated sentence: text before highlight, highlighted word, then text after (below feature icons).';
+    displayName: 'Split reveal headline';
+    icon: 'pencil';
+  };
+  attributes: {
+    asTag: Schema.Attribute.Enumeration<['div', 'h1', 'h2', 'p']> &
+      Schema.Attribute.DefaultTo<'div'>;
+    className: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'splitextcreative dark-split-reveal'>;
+    extraClass: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    splitAfter: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    splitBefore: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    splitHighlight: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductUseCaseCard extends Struct.ComponentSchema {
+  collectionName: 'components_product_use_case_cards';
+  info: {
+    description: 'Single card: title, description, and optional image (featured or grid item).';
+    displayName: 'Use case card';
+    icon: 'file';
+  };
+  attributes: {
+    desc: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductUseCasesSection extends Struct.ComponentSchema {
+  collectionName: 'components_product_use_cases_sections';
+  info: {
+    description: 'Section intro plus one large featured card and a grid of smaller use-case cards.';
+    displayName: 'Use cases section';
+    icon: 'layout';
+  };
+  attributes: {
+    cases: Schema.Attribute.Component<'product.use-case-card', true>;
+    featured: Schema.Attribute.Component<'product.use-case-card', false>;
+    introDesc: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    introHeading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductView360Config extends Struct.ComponentSchema {
+  collectionName: 'components_product_view_360_configs';
+  info: {
+    description: 'Tells the frontend where to load numbered frames for the draggable 360\u00B0 view (paths under Next public/).';
+    displayName: '360\u00B0 image sequence';
+    icon: 'landscape';
+  };
+  attributes: {
+    amountX: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<10>;
+    filenameX: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'view{index}.png'>;
+    folder: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
 export interface SharedButton extends Struct.ComponentSchema {
   collectionName: 'components_shared_buttons';
   info: {
@@ -386,20 +644,80 @@ export interface SharedButton extends Struct.ComponentSchema {
     text: Schema.Attribute.String & Schema.Attribute.Required;
     type: Schema.Attribute.Enumeration<['border-btn', 'filled-btn', 'link']> &
       Schema.Attribute.DefaultTo<'link'>;
-    variant: Schema.Attribute.Enumeration<
-      [
-        'primary',
-        'secondary',
-        'orange-border',
-        'white-border',
-        'white-filled',
-        'white-filled-arrow',
-        'arrow-btn-blk',
-        'white-link',
-        'dark-link',
-      ]
-    > &
-      Schema.Attribute.DefaultTo<'primary'>;
+  };
+}
+
+export interface SharedFooterAwardBadge extends Struct.ComponentSchema {
+  collectionName: 'components_shared_footer_award_badges';
+  info: {
+    description: 'Trust or certification image in the footer middle row';
+    displayName: 'Footer award badge';
+    icon: 'picture';
+  };
+  attributes: {
+    altText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    image: Schema.Attribute.Media<'images'>;
+    imageHeight: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<78>;
+    imageWidth: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<59>;
+    titleText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface SharedFooterBottom extends Struct.ComponentSchema {
+  collectionName: 'components_shared_footer_bottoms';
+  info: {
+    description: 'Logo link, copyright, legal links, site credit, and social icons';
+    displayName: 'Footer bottom';
+    icon: 'cursor';
+  };
+  attributes: {
+    copyrightText: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'\u00A9 2026 axl drone. All rights reserved.'>;
+    legalLinks: Schema.Attribute.Component<'shared.navigation-link', true>;
+    logoHref: Schema.Attribute.String & Schema.Attribute.DefaultTo<'/'>;
+    siteByLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Site by Acodez'>;
+    siteByUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    socialLinks: Schema.Attribute.Component<'shared.footer-social-link', true>;
+  };
+}
+
+export interface SharedFooterMiddle extends Struct.ComponentSchema {
+  collectionName: 'components_shared_footer_middles';
+  info: {
+    description: 'GeM / awards row and newsletter block above the footer bottom bar';
+    displayName: 'Footer middle';
+    icon: 'layout';
+  };
+  attributes: {
+    awardBadges: Schema.Attribute.Component<'shared.footer-award-badge', true>;
+    gemIcon: Schema.Attribute.Media<'images'>;
+    gemIdLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'GeM Seller Id:'>;
+    gemSellerId: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'29QX240011234578'>;
+    newsletterButtonLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Subscribe'>;
+    newsletterEmailPlaceholder: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Enter your email'>;
+    newsletterHeading: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Get the latest updates'>;
+  };
+}
+
+export interface SharedFooterSocialLink extends Struct.ComponentSchema {
+  collectionName: 'components_shared_footer_social_links';
+  info: {
+    description: 'Icon link for the footer social row';
+    displayName: 'Footer social link';
+    icon: 'link';
+  };
+  attributes: {
+    ariaLabel: Schema.Attribute.String & Schema.Attribute.Required;
+    icon: Schema.Attribute.Media<'images'>;
+    iconHeight: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<18>;
+    iconWidth: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<18>;
+    url: Schema.Attribute.String & Schema.Attribute.DefaultTo<'#'>;
   };
 }
 
@@ -472,6 +790,7 @@ export interface SharedNavigationColumn extends Struct.ComponentSchema {
   };
   attributes: {
     columnTitle: Schema.Attribute.String;
+    isLink: Schema.Attribute.Boolean;
     links: Schema.Attribute.Component<'shared.navigation-link', true>;
   };
 }
@@ -484,7 +803,6 @@ export interface SharedNavigationLink extends Struct.ComponentSchema {
     icon: 'link';
   };
   attributes: {
-    isLink: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     label: Schema.Attribute.String & Schema.Attribute.Required;
     openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     url: Schema.Attribute.String;
@@ -530,6 +848,7 @@ export interface SharedSeo extends Struct.ComponentSchema {
         maxLength: 320;
       }>;
     metaImage: Schema.Attribute.Media<'images'>;
+    metaImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     metaTitle: Schema.Attribute.String &
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 70;
@@ -579,7 +898,27 @@ declare module '@strapi/strapi' {
       'home.testimonial-item': HomeTestimonialItem;
       'navigation.footer-column': NavigationFooterColumn;
       'navigation.mega-panel': NavigationMegaPanel;
+      'product.action-button': ProductActionButton;
+      'product.brochure-cta': ProductBrochureCta;
+      'product.cta-banner-block': ProductCtaBannerBlock;
+      'product.feature-split-row': ProductFeatureSplitRow;
+      'product.icon-feature-item': ProductIconFeatureItem;
+      'product.logo-slide-item': ProductLogoSlideItem;
+      'product.logo-slider-section': ProductLogoSliderSection;
+      'product.mini-hero': ProductMiniHero;
+      'product.showcase-section': ProductShowcaseSection;
+      'product.spec-group': ProductSpecGroup;
+      'product.spec-value-row': ProductSpecValueRow;
+      'product.specifications-section': ProductSpecificationsSection;
+      'product.split-reveal-block': ProductSplitRevealBlock;
+      'product.use-case-card': ProductUseCaseCard;
+      'product.use-cases-section': ProductUseCasesSection;
+      'product.view-360-config': ProductView360Config;
       'shared.button': SharedButton;
+      'shared.footer-award-badge': SharedFooterAwardBadge;
+      'shared.footer-bottom': SharedFooterBottom;
+      'shared.footer-middle': SharedFooterMiddle;
+      'shared.footer-social-link': SharedFooterSocialLink;
       'shared.media': SharedMedia;
       'shared.mega-product-teaser': SharedMegaProductTeaser;
       'shared.menu-item': SharedMenuItem;

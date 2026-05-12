@@ -1,0 +1,47 @@
+{
+  "collectionName": "components_product_mini_heros",
+  "info": {
+    "displayName": "Hero (top banner)",
+    "icon": "picture",
+    "description": "Controls the first dark section: title, subtitle, image, and hero buttons on the product page."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "bannerLead": {
+      "type": "text"
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "headingId": {
+      "type": "string",
+      "default": "product-hero-heading"
+    },
+    "titleTag": {
+      "type": "enumeration",
+      "default": "h1",
+      "enum": [
+        "h1",
+        "h2",
+        "div"
+      ]
+    },
+    "actions": {
+      "type": "component",
+      "component": "product.action-button",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

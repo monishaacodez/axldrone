@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_shared_footer_social_links",
+  "info": {
+    "displayName": "Footer social link",
+    "icon": "link",
+    "description": "Icon link for the footer social row"
+  },
+  "options": {},
+  "attributes": {
+    "url": {
+      "type": "string",
+      "default": "#"
+    },
+    "ariaLabel": {
+      "type": "string",
+      "required": true
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "iconWidth": {
+      "type": "integer",
+      "default": 18
+    },
+    "iconHeight": {
+      "type": "integer",
+      "default": 18
+    }
+  },
+  "config": {}
+}

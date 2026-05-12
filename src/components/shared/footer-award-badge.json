@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_shared_footer_award_badges",
+  "info": {
+    "displayName": "Footer award badge",
+    "icon": "picture",
+    "description": "Trust or certification image in the footer middle row"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "altText": {
+      "type": "string",
+      "default": ""
+    },
+    "titleText": {
+      "type": "string",
+      "default": ""
+    },
+    "imageWidth": {
+      "type": "integer",
+      "default": 59
+    },
+    "imageHeight": {
+      "type": "integer",
+      "default": 78
+    }
+  },
+  "config": {}
+}

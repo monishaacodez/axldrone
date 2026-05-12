@@ -14,25 +14,14 @@
     "link": {
       "type": "string"
     },
-    "variant": {
-      "type": "enumeration",
-      "enum": [
-        "primary",
-        "secondary",
-        "orange-border",
-        "white-border",
-        "white-filled",
-        "white-filled-arrow",
-        "arrow-btn-blk",
-        "white-link",
-        "dark-link"
-      ],
-      "default": "primary"
-    },
     "type": {
       "type": "enumeration",
-      "enum": ["border-btn", "filled-btn", "link"],
-      "default": "link"
+      "default": "link",
+      "enum": [
+        "border-btn",
+        "filled-btn",
+        "link"
+      ]
     },
     "openInNewTab": {
       "type": "boolean",

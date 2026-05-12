@@ -1,0 +1,49 @@
+{
+  "collectionName": "components_product_feature_split_rows",
+  "info": {
+    "displayName": "Feature row (image + text)",
+    "icon": "layer",
+    "description": "One alternating row: heading, body copy, and optional side image (feature split section)."
+  },
+  "options": {},
+  "attributes": {
+    "rowId": {
+      "type": "string",
+      "default": "",
+      "description": "Stable id for React keys and anchors (e.g. peregrine-build). Optional but recommended."
+    },
+    "heading": {
+      "type": "text",
+      "default": "",
+      "description": "Row title (bold heading in the text column)."
+    },
+    "body": {
+      "type": "text",
+      "default": "",
+      "description": "Supporting paragraph under the row heading."
+    },
+    "reverse": {
+      "type": "boolean",
+      "default": false,
+      "description": "If true, image column appears before text; if false, text first (layout alternates by row index when unset)."
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": "",
+      "description": "Optional: public image path when Row image media is empty (e.g. /images/product/case6.jpg)."
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"],
+      "description": "Optional row image from the media library."
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the row image. Overrides the Media Library alternative text when set."
+    }
+  },
+  "config": {}
+}

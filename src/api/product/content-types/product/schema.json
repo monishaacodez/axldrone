@@ -1,0 +1,98 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Products",
+    "description": "One entry per product URL (/products/[slug]/). Each block below maps to a section on the product detail page in the Next.js site."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "description": "Product name shown in admin and used as the default source for the URL slug. Also used for page title fallbacks when SEO title is empty."
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true,
+      "description": "URL segment only: must match the address bar path (e.g. peregrine → /products/peregrine/). Regenerate from title if the page 404s."
+    },
+    "metaKeywords": {
+      "type": "text",
+      "maxLength": 500,
+      "description": "Comma-separated keywords for the HTML meta keywords tag on this product page."
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "description": "Search and social metadata (title, description, canonical, OG image). Shown in browser tab and link previews."
+    },
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.mini-hero",
+      "description": "Top dark-gradient hero: heading, lead line, optional hero image, and primary buttons (MiniSubBanner on the site)."
+    },
+    "iconFeatures": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.icon-feature-item",
+      "description": "Row of icon + title feature cards directly under the hero (Icon Features section)."
+    },
+    "splitReveal": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.split-reveal-block",
+      "description": "Animated headline strip with optional highlighted word in the middle (Split Reveal under the feature icons)."
+    },
+    "showcase": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.showcase-section",
+      "description": "360° product viewer block with optional watermark text (Product Showcase section)."
+    },
+    "featureSplitRows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.feature-split-row",
+      "description": "Alternating image + text rows (Feature split / highlights below the showcase)."
+    },
+    "useCases": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.use-cases-section",
+      "description": "Featured use case plus grid of cards (Use cases section)."
+    },
+    "specifications": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.specifications-section",
+      "description": "Intro plus grouped label/value rows (Specifications accordion-style section)."
+    },
+    "brochureCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.brochure-cta",
+      "description": "Brochure image, PDF link, and download button (Brochure CTA strip above the footer CTA)."
+    },
+    "ctaBanner": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.cta-banner-block",
+      "description": "Wide banner with two-line title, short description, and one button (Ready to get started / Request a quote)."
+    },
+    "logoSlider": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.logo-slider-section",
+      "description": "Optional heading plus scrolling partner logos (Industry logo slider at the bottom of the product page)."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_product_cta_banner_blocks",
+  "info": {
+    "displayName": "Bottom CTA banner",
+    "icon": "cursor",
+    "description": "Full-width call-to-action before the logo slider: two-line title, short text, and one button."
+  },
+  "options": {},
+  "attributes": {
+    "titleLine1": {
+      "type": "string",
+      "default": "",
+      "description": "First line of the large title (often ends with a line break on the site)."
+    },
+    "titleLine2": {
+      "type": "string",
+      "default": "",
+      "description": "Second line of the large title (e.g. brand name)."
+    },
+    "description": {
+      "type": "text",
+      "default": "",
+      "description": "Short supporting sentence under the title."
+    },
+    "button": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.action-button",
+      "description": "Primary button (e.g. Request a Quote)."
+    }
+  },
+  "config": {}
+}

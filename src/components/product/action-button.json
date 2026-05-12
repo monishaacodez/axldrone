@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_product_action_buttons",
+  "info": {
+    "displayName": "CTA button",
+    "icon": "cursor",
+    "description": "Product page buttons use the site default style; only label, link, variant classes, and options below are editable."
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    },
+    "link": {
+      "type": "string"
+    },
+    "openInNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "downloadFilename": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

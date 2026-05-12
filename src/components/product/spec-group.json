@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_product_spec_groups",
+  "info": {
+    "displayName": "Specification group",
+    "icon": "folder",
+    "description": "One titled block of spec rows (e.g. “Camera & Video”)."
+  },
+  "options": {},
+  "attributes": {
+    "groupTitle": {
+      "type": "string",
+      "required": true,
+      "description": "Group heading shown above the list of spec rows."
+    },
+    "rows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.spec-value-row",
+      "description": "Label and value pairs inside this group."
+    }
+  },
+  "config": {}
+}

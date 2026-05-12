@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_product_specifications_sections",
+  "info": {
+    "displayName": "Specifications section",
+    "icon": "list",
+    "description": "Technical specs: optional intro plus groups of label/value rows."
+  },
+  "options": {},
+  "attributes": {
+    "introHeading": {
+      "type": "string",
+      "default": "",
+      "description": "Section title (e.g. Specifications)."
+    },
+    "introDesc": {
+      "type": "text",
+      "default": "",
+      "description": "One-line summary under the title (e.g. airframe summary)."
+    },
+    "groups": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.spec-group",
+      "description": "Repeating spec groups (General, Performance, etc.)."
+    }
+  },
+  "config": {}
+}

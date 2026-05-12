@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_product_use_cases_sections",
+  "info": {
+    "displayName": "Use cases section",
+    "icon": "layout",
+    "description": "Section intro plus one large featured card and a grid of smaller use-case cards."
+  },
+  "options": {},
+  "attributes": {
+    "introHeading": {
+      "type": "string",
+      "default": "",
+      "description": "Section title above the cards (e.g. Designed For BVLOS Operations)."
+    },
+    "introDesc": {
+      "type": "text",
+      "default": "",
+      "description": "Supporting paragraph under the section title."
+    },
+    "featured": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.use-case-card",
+      "description": "Large featured card (left / top of the grid). Required for this section to appear on the site."
+    },
+    "cases": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.use-case-card",
+      "description": "Additional use-case cards in the grid next to the featured card."
+    }
+  },
+  "config": {}
+}

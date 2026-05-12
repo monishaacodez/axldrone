@@ -1,0 +1,43 @@
+{
+  "collectionName": "components_shared_footer_middles",
+  "info": {
+    "displayName": "Footer middle",
+    "icon": "layout",
+    "description": "GeM / awards row and newsletter block above the footer bottom bar"
+  },
+  "options": {},
+  "attributes": {
+    "gemIcon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "gemIdLabel": {
+      "type": "string",
+      "default": "GeM Seller Id:"
+    },
+    "gemSellerId": {
+      "type": "string",
+      "default": "29QX240011234578"
+    },
+    "awardBadges": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.footer-award-badge"
+    },
+    "newsletterHeading": {
+      "type": "string",
+      "default": "Get the latest updates"
+    },
+    "newsletterEmailPlaceholder": {
+      "type": "string",
+      "default": "Enter your email"
+    },
+    "newsletterButtonLabel": {
+      "type": "string",
+      "default": "Subscribe"
+    }
+  },
+  "config": {}
+}

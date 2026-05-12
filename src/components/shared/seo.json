@@ -25,9 +25,14 @@
       "allowedTypes": ["images"],
       "description": "Open Graph / Twitter image (recommended 1200×630)."
     },
+    "metaImageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the social / Open Graph image. Overrides the Media Library alternative text when set."
+    },
     "canonicalURL": {
       "type": "string",
-      "description": "Full URL or site-relative path (e.g. /blog/my-post/). Optional."
+      "description": "Full URL or site-relative path (e.g. /blog/my-post/). On products, use /products/your-slug/ to match the live URL. Optional."
     },
     "noIndex": {
       "type": "boolean",

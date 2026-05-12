@@ -10,15 +10,13 @@
     "heading": {
       "type": "string"
     },
+    "isLink": {
+      "type": "boolean"
+    },
     "links": {
       "type": "component",
-      "repeatable": true,
-      "component": "shared.navigation-link"
-    },
-    "variant": {
-      "type": "enumeration",
-      "enum": ["default", "compact"],
-      "default": "default"
+      "component": "shared.navigation-link",
+      "repeatable": true
     }
   },
   "config": {}

@@ -57,6 +57,16 @@
       "type": "component",
       "repeatable": true,
       "component": "navigation.footer-column"
+    },
+    "footerMiddle": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.footer-middle"
+    },
+    "footerBottom": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.footer-bottom"
     }
   }
 }

@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_product_spec_value_rows",
+  "info": {
+    "displayName": "Specification row",
+    "icon": "bulletList",
+    "description": "One line in a spec table: label (left) and value (right)."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Spec name (e.g. Weight, Range)."
+    },
+    "valueText": {
+      "type": "text",
+      "default": "",
+      "description": "Spec value shown next to the label."
+    }
+  },
+  "config": {}
+}

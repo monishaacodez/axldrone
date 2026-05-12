@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_shared_footer_bottoms",
+  "info": {
+    "displayName": "Footer bottom",
+    "icon": "cursor",
+    "description": "Logo link, copyright, legal links, site credit, and social icons"
+  },
+  "options": {},
+  "attributes": {
+    "logoHref": {
+      "type": "string",
+      "default": "/"
+    },
+    "copyrightText": {
+      "type": "text",
+      "default": "© 2026 axl drone. All rights reserved."
+    },
+    "legalLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.navigation-link"
+    },
+    "siteByLabel": {
+      "type": "string",
+      "default": "Site by Acodez"
+    },
+    "siteByUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "socialLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.footer-social-link"
+    }
+  },
+  "config": {}
+}

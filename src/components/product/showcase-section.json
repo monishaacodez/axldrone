@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_product_showcase_sections",
+  "info": {
+    "displayName": "360° showcase",
+    "icon": "apps",
+    "description": "Product 360 viewer with optional diagonal watermark text (middle of the product page)."
+  },
+  "options": {},
+  "attributes": {
+    "extraClass": {
+      "type": "string",
+      "default": "dark-product-showcase",
+      "description": "CSS class on the showcase section wrapper."
+    },
+    "watermarkText": {
+      "type": "string",
+      "default": "",
+      "description": "Large watermark text over the viewer (often the product name, e.g. Peregrine)."
+    },
+    "parallax": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable subtle parallax on the section when supported by the browser."
+    },
+    "view360": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.view-360-config",
+      "description": "Folder and filename pattern for 360 frame images served from the Next public folder."
+    }
+  },
+  "config": {}
+}

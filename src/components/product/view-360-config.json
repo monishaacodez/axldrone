@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_product_view_360_configs",
+  "info": {
+    "displayName": "360° image sequence",
+    "icon": "landscape",
+    "description": "Tells the frontend where to load numbered frames for the draggable 360° view (paths under Next public/)."
+  },
+  "options": {},
+  "attributes": {
+    "folder": {
+      "type": "string",
+      "default": "",
+      "description": "Directory URL for frames, e.g. /images/product360/ (must end with /)."
+    },
+    "filenameX": {
+      "type": "string",
+      "default": "view{index}.png",
+      "description": "Filename template; {index} is replaced with the frame number."
+    },
+    "amountX": {
+      "type": "integer",
+      "default": 10,
+      "description": "Number of frames in the sequence (1 … amountX)."
+    }
+  },
+  "config": {}
+}

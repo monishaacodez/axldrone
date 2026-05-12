@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_product_use_case_cards",
+  "info": {
+    "displayName": "Use case card",
+    "icon": "file",
+    "description": "Single card: title, description, and optional image (featured or grid item)."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "",
+      "description": "Card headline."
+    },
+    "desc": {
+      "type": "text",
+      "default": "",
+      "description": "Body copy under the card title."
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": "",
+      "description": "Optional: public image path when Card image media is empty (e.g. /images/product/case1.jpg)."
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"],
+      "description": "Optional card image from the media library."
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the card image. Overrides the Media Library alternative text when set."
+    }
+  },
+  "config": {}
+}

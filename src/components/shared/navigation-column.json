@@ -10,10 +10,13 @@
     "columnTitle": {
       "type": "string"
     },
+    "isLink": {
+      "type": "boolean"
+    },
     "links": {
       "type": "component",
-      "repeatable": true,
-      "component": "shared.navigation-link"
+      "component": "shared.navigation-link",
+      "repeatable": true
     }
   },
   "config": {}

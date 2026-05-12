@@ -59,8 +59,8 @@ function buildProductsMegaPanel(existingProductsMenuItem) {
     productTeasers: [
       {
         title: 'axl Peregrine',
-        subtitle: 'Sky’s Most Advanced Performer',
-        link: '/products/axl-peregrine',
+        subtitle: 'Skyï¿½s Most Advanced Performer',
+        link: '/products/peregrine/',
         ...(preserveTeaserImage(existingTeasers, 'axl Peregrine', 0)
           ? { image: preserveTeaserImage(existingTeasers, 'axl Peregrine', 0) }
           : {}),
@@ -68,7 +68,7 @@ function buildProductsMegaPanel(existingProductsMenuItem) {
       {
         title: 'F400',
         subtitle: 'Quiet Strength. Relentless Performance',
-        link: '/products/axl-peregrine',
+        link: '/products/peregrine/',
         ...(preserveTeaserImage(existingTeasers, 'F400', 1)
           ? { image: preserveTeaserImage(existingTeasers, 'F400', 1) }
           : {}),
@@ -76,7 +76,7 @@ function buildProductsMegaPanel(existingProductsMenuItem) {
       {
         title: 'axl 30',
         subtitle: 'Designed for Adventurers. Built by You',
-        link: '/products/axl-peregrine',
+        link: '/products/peregrine/',
         ...(preserveTeaserImage(existingTeasers, 'axl 30', 2)
           ? { image: preserveTeaserImage(existingTeasers, 'axl 30', 2) }
           : {}),

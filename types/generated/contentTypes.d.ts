@@ -586,8 +586,10 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     defaultSeo: Schema.Attribute.Component<'shared.seo', false>;
     favicon: Schema.Attribute.Media<'images' | 'files' | 'videos'>;
+    footerBottom: Schema.Attribute.Component<'shared.footer-bottom', false>;
     footerColumns: Schema.Attribute.Component<'navigation.footer-column', true>;
     footerLogo: Schema.Attribute.Media<'images'>;
+    footerMiddle: Schema.Attribute.Component<'shared.footer-middle', false>;
     headerLogo: Schema.Attribute.Media<'images'>;
     headerMenu: Schema.Attribute.Component<'shared.menu-item', true>;
     headerUtilityButtons: Schema.Attribute.Component<'shared.button', true>;
@@ -647,6 +649,63 @@ export interface ApiHomeHome extends Struct.SingleTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiProductProduct extends Struct.CollectionTypeSchema {
+  collectionName: 'products';
+  info: {
+    description: 'One entry per product URL (/products/[slug]/). Each block below maps to a section on the product detail page in the Next.js site.';
+    displayName: 'Products';
+    pluralName: 'products';
+    singularName: 'product';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    brochureCta: Schema.Attribute.Component<'product.brochure-cta', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    ctaBanner: Schema.Attribute.Component<'product.cta-banner-block', false>;
+    featureSplitRows: Schema.Attribute.Component<
+      'product.feature-split-row',
+      true
+    >;
+    hero: Schema.Attribute.Component<'product.mini-hero', false>;
+    iconFeatures: Schema.Attribute.Component<'product.icon-feature-item', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product.product'
+    > &
+      Schema.Attribute.Private;
+    logoSlider: Schema.Attribute.Component<
+      'product.logo-slider-section',
+      false
+    >;
+    metaKeywords: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 500;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    showcase: Schema.Attribute.Component<'product.showcase-section', false>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    specifications: Schema.Attribute.Component<
+      'product.specifications-section',
+      false
+    >;
+    splitReveal: Schema.Attribute.Component<
+      'product.split-reveal-block',
+      false
+    >;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    useCases: Schema.Attribute.Component<'product.use-cases-section', false>;
   };
 }
 
@@ -1167,6 +1226,7 @@ declare module '@strapi/strapi' {
       'api::category.category': ApiCategoryCategory;
       'api::global.global': ApiGlobalGlobal;
       'api::home.home': ApiHomeHome;
+      'api::product.product': ApiProductProduct;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

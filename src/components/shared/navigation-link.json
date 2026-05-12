@@ -17,11 +17,6 @@
     "openInNewTab": {
       "type": "boolean",
       "default": false
-    },
-    "isLink": {
-      "type": "boolean",
-      "required": false,
-      "default": false
     }
   },
   "config": {}
