@@ -11,7 +11,8 @@
       "type": "string"
     },
     "description": {
-      "type": "richtext"
+      "type": "text",
+      "description": "Hero subtitle (plain text)."
     },
     "backgroundVideoUrl": {
       "type": "string"
@@ -21,6 +22,11 @@
       "multiple": false,
       "allowedTypes": ["images"],
       "required": false
+    },
+    "droneImageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the hero drone image (or Media Library alternative text as fallback on the frontend)."
     },
     "buttons": {
       "type": "component",

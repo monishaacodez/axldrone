@@ -76,7 +76,6 @@ function peregrineProductPayload() {
     },
     featureSplitRows: [
       {
-        rowId: 'peregrine-build',
         heading:
           'Robust build featuring carbon fiber, ABS, and aluminum structure',
         body: 'Crafted with carbon fiber, ABS, and aluminum, delivering superior strength, lightweight performance, durability, and resilience for demanding environments and precision operations.',
@@ -85,7 +84,6 @@ function peregrineProductPayload() {
         imageAlt: 'Close-up of drone arm with carbon fiber and motor hardware',
       },
       {
-        rowId: 'peregrine-vision',
         heading:
           'Integrated thermal imaging and advanced day/night vision system',
         body: 'Integrated thermal imaging and day/night vision system ensures clear visibility, accurate detection, and reliable performance across low light environments.',
@@ -94,7 +92,6 @@ function peregrineProductPayload() {
         imageAlt: 'Gimbal-mounted dual camera system on the drone',
       },
       {
-        rowId: 'peregrine-compact',
         heading:
           'Highly compact design enabling quick handling and deployment',
         body: 'Compact, lightweight design ensures effortless handling, quick deployment, and improved maneuverability, enabling operators to perform efficiently in dynamic environments.',

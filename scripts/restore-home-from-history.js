@@ -76,11 +76,9 @@ function normalizeHistoryHome(data) {
 
     if (block.__component === 'blocks.story-section') {
       base.items = (block.items || []).map((i) => ({
-        desc: i.desc || '',
-        type: i.type || 'video',
+        highlightedText: i.highlightedText || '',
+        afterHighlight: i.afterHighlight || '',
         video: i.video || '',
-        image: rel(i.image),
-        duration: i.duration || null,
       }));
     }
 

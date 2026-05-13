@@ -40,7 +40,7 @@
     "actions": {
       "type": "component",
       "component": "product.action-button",
-      "repeatable": true
+      "repeatable": false
     }
   },
   "config": {}

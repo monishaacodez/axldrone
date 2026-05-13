@@ -1,14 +1,17 @@
 {
   "collectionName": "components_shared_rich_texts",
   "info": {
-    "displayName": "Rich text",
+    "name": "RichText",
     "icon": "align-justify",
-    "description": ""
+    "displayName": "Rich text",
+    "description": "Plain text block (legacy name; no rich text editor)."
   },
   "options": {},
   "attributes": {
     "body": {
-      "type": "richtext"
+      "type": "text",
+      "description": "Plain text content."
     }
-  }
+  },
+  "config": {}
 }

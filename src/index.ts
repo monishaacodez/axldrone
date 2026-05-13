@@ -45,8 +45,10 @@ const HOME_SEED: any = {
     {
       __component: "blocks.split-reveal-section",
       subHead: "We provide end to end drone solutions for professional and industrial segments.",
-      highlightedTextHtml:
-        'axldrone is a leader in industrial drone solutions, <span class="highlight">offering purpose-built drones</span>, Powerfill avionics, and advanced ground control software.',
+      beforeHighlight: "axldrone is a leader in industrial drone solutions, ",
+      highlightedText: "offering purpose-built drones",
+      afterHighlight:
+        ", Powerfill avionics, and advanced ground control software. Backed by more than a decade of global R&D and project execution experience",
     },
     {
       __component: "blocks.our-drones",
@@ -134,10 +136,10 @@ const HOME_SEED: any = {
       ctaLink: "#",
       items: [
         {
-          desc: '<span class="highlight">TKM Logistics</span> made their complex journey efficient through advanced tracking.',
-          type: "video",
+          highlightedText: "TKM Logistics",
+          afterHighlight:
+            " made their complex journey efficient through advanced tracking.",
           video: SAMPLE_VIDEO_URLS.story,
-          duration: 5000,
         },
       ],
     },
@@ -187,6 +189,11 @@ const HOME_SEED: any = {
       __component: "blocks.faq-section",
       heading: "FAQs",
       description: "Quick answers to common questions about axldrone solutions",
+      ctaTitle: "Still have a question?",
+      ctaDescription:
+        "Talk to our drone experts for free. click below to schedule your consultation",
+      ctaButtonText: "Contact Us",
+      ctaButtonLink: "/contact",
       items: [
         {
           question: "What industries can benefit from axldrone solutions?",

@@ -11,7 +11,8 @@
       "type": "string"
     },
     "description": {
-      "type": "richtext"
+      "type": "text",
+      "description": "Section intro (plain text)."
     },
     "buttons": {
       "type": "component",

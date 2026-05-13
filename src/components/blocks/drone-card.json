@@ -11,29 +11,27 @@
       "type": "string"
     },
     "description": {
-      "type": "richtext"
+      "type": "text",
+      "description": "Card copy (plain text)."
     },
     "image": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": [
-        "images"
-      ]
+      "allowedTypes": ["images"]
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the card image."
     },
     "variant": {
       "type": "enumeration",
-      "enum": [
-        "large",
-        "small"
-      ],
+      "enum": ["large", "small"],
       "default": "small"
     },
     "theme": {
       "type": "enumeration",
-      "enum": [
-        "light",
-        "dark"
-      ],
+      "enum": ["light", "dark"],
       "default": "light"
     },
     "links": {

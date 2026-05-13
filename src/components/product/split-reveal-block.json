@@ -7,41 +7,24 @@
   },
   "options": {},
   "attributes": {
-    "showHeading": {
-      "type": "boolean",
-      "default": false,
-      "description": "Reserved for layout; usually off for this block on the product template."
-    },
-    "className": {
-      "type": "string",
-      "default": "splitextcreative dark-split-reveal",
-      "description": "CSS class on the wrapper (leave default unless design asks for a variant)."
-    },
-    "extraClass": {
-      "type": "string",
-      "default": "",
-      "description": "Additional CSS classes appended to the wrapper."
-    },
     "asTag": {
       "type": "enumeration",
-      "enum": ["div", "h1", "h2", "p"],
       "default": "div",
-      "description": "HTML element wrapping the sentence (usually div)."
+      "enum": [
+        "div",
+        "h1",
+        "h2",
+        "p"
+      ]
     },
     "splitBefore": {
-      "type": "text",
-      "default": "",
-      "description": "Text before the highlighted phrase (left part of the sentence)."
+      "type": "text"
     },
     "splitHighlight": {
-      "type": "text",
-      "default": "",
-      "description": "Middle phrase styled as the accent / highlight (e.g. “Precision Crafted”)."
+      "type": "text"
     },
     "splitAfter": {
-      "type": "text",
-      "default": "",
-      "description": "Text after the highlight (right part of the sentence)."
+      "type": "text"
     }
   },
   "config": {}

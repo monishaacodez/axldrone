@@ -11,7 +11,8 @@
       "type": "string"
     },
     "description": {
-      "type": "richtext"
+      "type": "text",
+      "description": "Intro copy (plain text)."
     },
     "logos": {
       "type": "component",

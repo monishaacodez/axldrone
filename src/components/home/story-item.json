@@ -3,28 +3,21 @@
   "info": {
     "displayName": "Story Item",
     "icon": "play",
-    "description": "Single story slide with video or image"
+    "description": "Tab: highlighted phrase, remaining caption, and video URL."
   },
   "options": {},
   "attributes": {
-    "desc": {
-      "type": "richtext"
+    "highlightedText": {
+      "type": "string",
+      "description": "Highlighted phrase in the tab label."
     },
-    "type": {
-      "type": "enumeration",
-      "enum": ["video", "image"],
-      "default": "video"
+    "afterHighlight": {
+      "type": "text",
+      "description": "Caption after the highlighted phrase (no leading space required; the site adds one automatically)."
     },
     "video": {
-      "type": "string"
-    },
-    "image": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": ["images"]
-    },
-    "duration": {
-      "type": "integer"
+      "type": "string",
+      "description": "Video URL (file path or YouTube URL)."
     }
   },
   "config": {}

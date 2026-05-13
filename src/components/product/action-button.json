@@ -17,9 +17,6 @@
     "openInNewTab": {
       "type": "boolean",
       "default": false
-    },
-    "downloadFilename": {
-      "type": "string"
     }
   },
   "config": {}

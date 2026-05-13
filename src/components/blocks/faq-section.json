@@ -13,6 +13,26 @@
     "description": {
       "type": "string"
     },
+    "ctaTitle": {
+      "type": "string",
+      "default": "",
+      "description": "Sidebar CTA heading (e.g. Still have a question?)."
+    },
+    "ctaDescription": {
+      "type": "text",
+      "default": "",
+      "description": "Short copy under the CTA heading."
+    },
+    "ctaButtonText": {
+      "type": "string",
+      "default": "",
+      "description": "Label for the CTA button."
+    },
+    "ctaButtonLink": {
+      "type": "string",
+      "default": "",
+      "description": "URL for the CTA button."
+    },
     "items": {
       "type": "component",
       "repeatable": true,

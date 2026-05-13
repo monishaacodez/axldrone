@@ -3,7 +3,7 @@
   "info": {
     "displayName": "CTA Section",
     "icon": "bullhorn",
-    "description": "Call-to-action block with heading, rich text, and buttons"
+    "description": "Call-to-action block with heading, plain text, and buttons"
   },
   "options": {},
   "attributes": {
@@ -11,7 +11,8 @@
       "type": "string"
     },
     "description": {
-      "type": "richtext"
+      "type": "text",
+      "description": "Body copy (plain text)."
     },
     "buttons": {
       "type": "component",

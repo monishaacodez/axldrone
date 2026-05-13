@@ -11,7 +11,8 @@
       "type": "string"
     },
     "answer": {
-      "type": "richtext"
+      "type": "text",
+      "description": "Answer (plain text)."
     }
   },
   "config": {}

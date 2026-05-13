@@ -11,12 +11,18 @@
       "type": "string"
     },
     "desc": {
-      "type": "richtext"
+      "type": "text",
+      "description": "Card summary (plain text)."
     },
     "image": {
       "type": "media",
       "multiple": false,
       "allowedTypes": ["images"]
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the news image."
     },
     "link": {
       "type": "string"

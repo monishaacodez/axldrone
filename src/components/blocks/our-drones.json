@@ -10,6 +10,10 @@
     "sectionTitle": {
       "type": "string"
     },
+    "description": {
+      "type": "text",
+      "description": "Section intro copy under the title (plain text)."
+    },
     "drones": {
       "type": "component",
       "component": "blocks.drone-card",

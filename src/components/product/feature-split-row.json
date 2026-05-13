@@ -7,15 +7,10 @@
   },
   "options": {},
   "attributes": {
-    "rowId": {
-      "type": "string",
-      "default": "",
-      "description": "Stable id for React keys and anchors (e.g. peregrine-build). Optional but recommended."
-    },
     "heading": {
       "type": "text",
       "default": "",
-      "description": "Row title (bold heading in the text column)."
+      "description": "Section title for this row (bold heading in the text column)."
     },
     "body": {
       "type": "text",

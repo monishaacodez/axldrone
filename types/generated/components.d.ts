@@ -9,22 +9,23 @@ export interface BlocksBuildSection extends Struct.ComponentSchema {
   };
   attributes: {
     buttons: Schema.Attribute.Component<'shared.button', true>;
-    description: Schema.Attribute.RichText;
+    description: Schema.Attribute.Text;
     heading: Schema.Attribute.String;
     image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
 export interface BlocksCtaSection extends Struct.ComponentSchema {
   collectionName: 'components_blocks_cta_sections';
   info: {
-    description: 'Call-to-action block with heading, rich text, and buttons';
+    description: 'Call-to-action block with heading, plain text, and buttons';
     displayName: 'CTA Section';
     icon: 'bullhorn';
   };
   attributes: {
     buttons: Schema.Attribute.Component<'shared.button', true>;
-    description: Schema.Attribute.RichText;
+    description: Schema.Attribute.Text;
     title: Schema.Attribute.String;
   };
 }
@@ -37,8 +38,9 @@ export interface BlocksDroneCard extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
-    description: Schema.Attribute.RichText;
+    description: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     links: Schema.Attribute.Component<'shared.button', true>;
     theme: Schema.Attribute.Enumeration<['light', 'dark']> &
       Schema.Attribute.DefaultTo<'light'>;
@@ -57,7 +59,7 @@ export interface BlocksDroneComponentsSection extends Struct.ComponentSchema {
   };
   attributes: {
     buttons: Schema.Attribute.Component<'shared.button', true>;
-    description: Schema.Attribute.RichText;
+    description: Schema.Attribute.Text;
     heading: Schema.Attribute.String;
     items: Schema.Attribute.Component<'home.drone-component-item', true>;
   };
@@ -71,6 +73,10 @@ export interface BlocksFaqSection extends Struct.ComponentSchema {
     icon: 'question';
   };
   attributes: {
+    ctaButtonLink: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    ctaButtonText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    ctaDescription: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    ctaTitle: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     description: Schema.Attribute.String;
     heading: Schema.Attribute.String;
     items: Schema.Attribute.Component<'home.faq-item', true>;
@@ -99,7 +105,7 @@ export interface BlocksNewsSection extends Struct.ComponentSchema {
   attributes: {
     ctaLink: Schema.Attribute.String;
     ctaText: Schema.Attribute.String;
-    description: Schema.Attribute.RichText;
+    description: Schema.Attribute.Text;
     heading: Schema.Attribute.String;
     items: Schema.Attribute.Component<'home.news-item', true>;
   };
@@ -113,6 +119,7 @@ export interface BlocksOurDrones extends Struct.ComponentSchema {
     icon: 'grid';
   };
   attributes: {
+    description: Schema.Attribute.Text;
     drones: Schema.Attribute.Component<'blocks.drone-card', true>;
     sectionTitle: Schema.Attribute.String;
   };
@@ -126,7 +133,7 @@ export interface BlocksPartnerLogosSection extends Struct.ComponentSchema {
     icon: 'landscape';
   };
   attributes: {
-    description: Schema.Attribute.RichText;
+    description: Schema.Attribute.Text;
     heading: Schema.Attribute.String;
     logos: Schema.Attribute.Component<'home.logo-item', true>;
   };
@@ -140,7 +147,7 @@ export interface BlocksSoftwareFeaturesSection extends Struct.ComponentSchema {
     icon: 'monitor';
   };
   attributes: {
-    description: Schema.Attribute.RichText;
+    description: Schema.Attribute.Text;
     heading: Schema.Attribute.String;
     items: Schema.Attribute.Component<'home.software-feature-item', true>;
   };
@@ -154,7 +161,7 @@ export interface BlocksSolutionsSection extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
-    description: Schema.Attribute.RichText;
+    description: Schema.Attribute.Text;
     heading: Schema.Attribute.String;
     items: Schema.Attribute.Component<'home.solution-item', true>;
   };
@@ -163,13 +170,15 @@ export interface BlocksSolutionsSection extends Struct.ComponentSchema {
 export interface BlocksSplitRevealSection extends Struct.ComponentSchema {
   collectionName: 'components_blocks_split_reveal_sections';
   info: {
-    description: 'Intro split reveal content for homepage';
+    description: 'Intro split reveal: plain text with an optional highlighted phrase (no rich text).';
     displayName: 'Split Reveal Section';
     icon: 'heading';
   };
   attributes: {
+    afterHighlight: Schema.Attribute.Text;
+    beforeHighlight: Schema.Attribute.Text;
     description: Schema.Attribute.Text;
-    highlightedTextHtml: Schema.Attribute.RichText;
+    highlightedText: Schema.Attribute.String;
     subHead: Schema.Attribute.String;
   };
 }
@@ -212,8 +221,9 @@ export interface HomeBanner extends Struct.ComponentSchema {
   attributes: {
     backgroundVideoUrl: Schema.Attribute.String;
     buttons: Schema.Attribute.Component<'shared.button', true>;
-    description: Schema.Attribute.RichText;
+    description: Schema.Attribute.Text;
     droneImage: Schema.Attribute.Media<'images'>;
+    droneImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     title: Schema.Attribute.String;
   };
 }
@@ -226,8 +236,9 @@ export interface HomeDroneComponentItem extends Struct.ComponentSchema {
     icon: 'grid';
   };
   attributes: {
-    description: Schema.Attribute.RichText;
+    description: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     title: Schema.Attribute.String;
   };
 }
@@ -240,7 +251,7 @@ export interface HomeFaqItem extends Struct.ComponentSchema {
     icon: 'question';
   };
   attributes: {
-    answer: Schema.Attribute.RichText;
+    answer: Schema.Attribute.Text;
     question: Schema.Attribute.String;
   };
 }
@@ -266,8 +277,9 @@ export interface HomeNewsItem extends Struct.ComponentSchema {
     icon: 'file';
   };
   attributes: {
-    desc: Schema.Attribute.RichText;
+    desc: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     link: Schema.Attribute.String;
     title: Schema.Attribute.String;
   };
@@ -281,8 +293,9 @@ export interface HomeSoftwareFeatureItem extends Struct.ComponentSchema {
     icon: 'monitor';
   };
   attributes: {
-    description: Schema.Attribute.RichText;
+    description: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     title: Schema.Attribute.String;
   };
 }
@@ -295,8 +308,9 @@ export interface HomeSolutionItem extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
-    description: Schema.Attribute.RichText;
+    description: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     title: Schema.Attribute.String;
   };
 }
@@ -304,16 +318,13 @@ export interface HomeSolutionItem extends Struct.ComponentSchema {
 export interface HomeStoryItem extends Struct.ComponentSchema {
   collectionName: 'components_home_story_items';
   info: {
-    description: 'Single story slide with video or image';
+    description: 'Tab: highlighted phrase, remaining caption, and video URL.';
     displayName: 'Story Item';
     icon: 'play';
   };
   attributes: {
-    desc: Schema.Attribute.RichText;
-    duration: Schema.Attribute.Integer;
-    image: Schema.Attribute.Media<'images'>;
-    type: Schema.Attribute.Enumeration<['video', 'image']> &
-      Schema.Attribute.DefaultTo<'video'>;
+    afterHighlight: Schema.Attribute.Text;
+    highlightedText: Schema.Attribute.String;
     video: Schema.Attribute.String;
   };
 }
@@ -327,8 +338,9 @@ export interface HomeTestimonialItem extends Struct.ComponentSchema {
   };
   attributes: {
     image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     name: Schema.Attribute.String;
-    quote: Schema.Attribute.RichText;
+    quote: Schema.Attribute.Text;
     role: Schema.Attribute.String;
   };
 }
@@ -382,7 +394,6 @@ export interface ProductActionButton extends Struct.ComponentSchema {
     icon: 'cursor';
   };
   attributes: {
-    downloadFilename: Schema.Attribute.String;
     link: Schema.Attribute.String;
     openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     text: Schema.Attribute.String & Schema.Attribute.Required;
@@ -440,7 +451,6 @@ export interface ProductFeatureSplitRow extends Struct.ComponentSchema {
     imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     imageUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     reverse: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    rowId: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
@@ -499,7 +509,7 @@ export interface ProductMiniHero extends Struct.ComponentSchema {
     icon: 'picture';
   };
   attributes: {
-    actions: Schema.Attribute.Component<'product.action-button', true>;
+    actions: Schema.Attribute.Component<'product.action-button', false>;
     bannerLead: Schema.Attribute.Text;
     headingId: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'product-hero-heading'>;
@@ -577,13 +587,9 @@ export interface ProductSplitRevealBlock extends Struct.ComponentSchema {
   attributes: {
     asTag: Schema.Attribute.Enumeration<['div', 'h1', 'h2', 'p']> &
       Schema.Attribute.DefaultTo<'div'>;
-    className: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'splitextcreative dark-split-reveal'>;
-    extraClass: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    splitAfter: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
-    splitBefore: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
-    splitHighlight: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    splitAfter: Schema.Attribute.Text;
+    splitBefore: Schema.Attribute.Text;
+    splitHighlight: Schema.Attribute.Text;
   };
 }
 
@@ -595,11 +601,10 @@ export interface ProductUseCaseCard extends Struct.ComponentSchema {
     icon: 'file';
   };
   attributes: {
-    desc: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    desc: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
-    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    imageUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageAlt: Schema.Attribute.String;
+    title: Schema.Attribute.String;
   };
 }
 
@@ -826,12 +831,13 @@ export interface SharedQuote extends Struct.ComponentSchema {
 export interface SharedRichText extends Struct.ComponentSchema {
   collectionName: 'components_shared_rich_texts';
   info: {
-    description: '';
+    description: 'Plain text block (legacy name; no rich text editor).';
     displayName: 'Rich text';
     icon: 'align-justify';
+    name: 'RichText';
   };
   attributes: {
-    body: Schema.Attribute.RichText;
+    body: Schema.Attribute.Text;
   };
 }
 

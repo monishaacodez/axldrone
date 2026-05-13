@@ -11,12 +11,18 @@
       "type": "string"
     },
     "description": {
-      "type": "richtext"
+      "type": "text",
+      "description": "Card copy (plain text)."
     },
     "image": {
       "type": "media",
       "multiple": false,
       "allowedTypes": ["images"]
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the solution image."
     }
   },
   "config": {}

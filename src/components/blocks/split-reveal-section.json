@@ -3,18 +3,29 @@
   "info": {
     "displayName": "Split Reveal Section",
     "icon": "heading",
-    "description": "Intro split reveal content for homepage"
+    "description": "Intro split reveal: plain text with an optional highlighted phrase (no rich text)."
   },
   "options": {},
   "attributes": {
     "subHead": {
-      "type": "string"
+      "type": "string",
+      "description": "Small heading above the animated line."
     },
-    "highlightedTextHtml": {
-      "type": "richtext"
+    "beforeHighlight": {
+      "type": "text",
+      "description": "Text before the highlighted phrase (trailing space optional; spacing is added automatically before the highlight when needed)."
+    },
+    "highlightedText": {
+      "type": "string",
+      "description": "Short phrase with highlight styling. Spacing is added automatically before and after when adjacent parts exist."
+    },
+    "afterHighlight": {
+      "type": "text",
+      "description": "Text after the highlighted phrase (leading space optional; spacing is added automatically after the highlight when needed)."
     },
     "description": {
-      "type": "text"
+      "type": "text",
+      "description": "Optional supporting line below the main headline."
     }
   },
   "config": {}

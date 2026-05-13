@@ -53,35 +53,38 @@ const HERO_SLIDES = [
 /** defaultHomePayload.js — split-reveal block */
 const SPLIT_REVEAL = {
   subHead: 'We provide end to end drone solutions for professional and industrial segments.',
-  highlightedTextHtml:
-    'axldrone is a leader in industrial drone solutions, <span class="highlight">offering purpose-built drones</span>, Powerfill avionics, and advanced ground control software. Backed by more than a decade of global R&D and project execution experience',
+  beforeHighlight:
+    'axldrone is a leader in industrial drone solutions, ',
+  highlightedText: 'offering purpose-built drones',
+  afterHighlight:
+    ', Powerfill avionics, and advanced ground control software. Backed by more than a decade of global R&D and project execution experience',
 };
 
-/** defaultHomePayload.js — story slides (exact strings) */
+/** defaultHomePayload.js — story slides */
 const STORY_ITEMS = [
   {
-    desc: "<span class=\"highlight\">TKM Logistics</span> made their complex journey efficient by integration of axldrones' advanced tracking services throughout the project",
-    type: 'video',
+    highlightedText: 'TKM Logistics',
+    afterHighlight:
+      " made their complex journey efficient by integration of axldrones' advanced tracking services throughout the project",
     video: '/images/home/story1.mp4',
-    duration: 8000,
   },
   {
-    desc: '<span class="highlight">SkyBuild</span> transformed their large-scale operations efficiently by adopting axldrones precision mapping solutions',
-    type: 'video',
+    highlightedText: 'SkyBuild',
+    afterHighlight:
+      ' transformed their large-scale operations efficiently by adopting axldrones precision mapping solutions',
     video: '/images/home/video2.mp4',
-    duration: 8000,
   },
   {
-    desc: '<span class="highlight">GeoStruct</span> improved project visibility significantly by leveraging axldrones’ intelligent monitoring systems throughout the lifecycle',
-    type: 'video',
+    highlightedText: 'GeoStruct',
+    afterHighlight:
+      ' improved project visibility significantly by leveraging axldrones’ intelligent monitoring systems throughout the lifecycle',
     video: '/images/home/story1.mp4',
-    duration: 8000,
   },
   {
-    desc: '<span class="highlight">InfraCore</span> streamlined their workflow processes efficiently by implementing axldrones’ real-time aerial analytics',
-    type: 'video',
+    highlightedText: 'InfraCore',
+    afterHighlight:
+      ' streamlined their workflow processes efficiently by implementing axldrones’ real-time aerial analytics',
     video: '/images/home/video2.mp4',
-    duration: 8000,
   },
 ];
 
@@ -489,6 +492,7 @@ function buildHomePayload(I) {
     backgroundVideoUrl: slide.backgroundVideoUrl,
     droneImage:
       i === 0 ? m(I['banner-drone-a']) : i === 1 ? m(I['banner-drone-b']) : m(I['banner-drone-c']),
+    droneImageAlt: `${slide.title} hero visual`,
     buttons: slide.buttons,
   }));
 
@@ -507,6 +511,7 @@ function buildHomePayload(I) {
           title: d.title,
           description: d.description,
           image: m(I[d.imageKey]),
+          imageAlt: `${d.title} product`,
           variant: d.variant,
           theme: d.theme,
           links: d.links,
@@ -520,6 +525,7 @@ function buildHomePayload(I) {
           title: it.title,
           description: it.description,
           image: m(I[it.imageKey]),
+          imageAlt: it.title,
         })),
       },
       {
@@ -527,6 +533,7 @@ function buildHomePayload(I) {
         heading: BUILD_SECTION.heading,
         description: BUILD_SECTION.description,
         image: m(I[BUILD_SECTION.imageKey]),
+        imageAlt: 'Build your drone workspace',
         buttons: BUILD_SECTION.buttons,
       },
       {
@@ -538,6 +545,7 @@ function buildHomePayload(I) {
           title: it.title,
           description: it.description,
           image: m(I[it.imageKey]),
+          imageAlt: it.title,
         })),
       },
       {
@@ -548,6 +556,7 @@ function buildHomePayload(I) {
           title: it.title,
           description: it.description,
           image: m(I[it.imageKey]),
+          imageAlt: it.title,
         })),
       },
       {
@@ -565,6 +574,7 @@ function buildHomePayload(I) {
           name: t.name,
           role: t.role,
           image: m(I[t.imageKey]),
+          imageAlt: t.name,
         })),
       },
       {
@@ -588,12 +598,18 @@ function buildHomePayload(I) {
           desc: it.desc,
           link: it.link,
           image: m(I[it.imageKey]),
+          imageAlt: it.title,
         })),
       },
       {
         __component: 'blocks.faq-section',
         heading: 'FAQs',
         description: 'Quick answers to common questions about axldrone solutions',
+        ctaTitle: 'Still have a question?',
+        ctaDescription:
+          'Talk to our drone experts for free. click below to schedule your consultation',
+        ctaButtonText: 'Contact Us',
+        ctaButtonLink: '/contact',
         items: FAQ_ITEMS,
       },
       {
