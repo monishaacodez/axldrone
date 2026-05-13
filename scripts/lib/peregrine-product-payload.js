@@ -217,19 +217,7 @@ function peregrineProductPayload() {
       },
     },
     logoSlider: {
-      showHeading: false,
-      title: '',
-      desc: '',
-      align: 'center',
-      sectionClassName: 'industry-slider',
-      logos: [
-        { imageUrl: '/images/home/logos8.svg', alt: 'industry 1' },
-        { imageUrl: '/images/home/logos9.svg', alt: 'industry 2' },
-        { imageUrl: '/images/home/logos10.svg', alt: 'industry 3' },
-        { imageUrl: '/images/home/logos11.svg', alt: 'industry 4' },
-        { imageUrl: '/images/home/logos12.svg', alt: 'industry 5' },
-        { imageUrl: '/images/home/logos13.svg', alt: 'industry 6' },
-      ],
+      logos: [],
     },
   };
 }

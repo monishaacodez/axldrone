@@ -3,26 +3,21 @@
   "info": {
     "displayName": "Logo slide",
     "icon": "picture",
-    "description": "One logo in the partner slider (SVG or PNG from media or public path)."
+    "description": "One logo: uploaded image and alt text."
   },
   "options": {},
   "attributes": {
-    "imageUrl": {
-      "type": "string",
-      "default": "",
-      "description": "Optional: public path when Logo media is not uploaded (e.g. /images/home/logos8.svg)."
-    },
     "image": {
       "type": "media",
       "multiple": false,
       "required": false,
       "allowedTypes": ["images"],
-      "description": "Optional logo file from the media library."
+      "description": "Logo file (SVG or PNG recommended)."
     },
     "alt": {
       "type": "string",
       "default": "",
-      "description": "Alt text for this logo image. Overrides the Media Library alternative text when set."
+      "description": "Alt text for this logo. Overrides the Media Library alternative text when set."
     }
   },
   "config": {}

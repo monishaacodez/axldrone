@@ -1,0 +1,49 @@
+{
+  "collectionName": "components_component_page_intro_sections",
+  "info": {
+    "displayName": "Component intro (heading + two images)",
+    "icon": "layout",
+    "description": "Section header copy plus up to two optional images (media + alt). Text can be saved without images; the site hides empty image slots."
+  },
+  "options": {},
+  "attributes": {
+    "subHead": {
+      "type": "string",
+      "required": false,
+      "default": ""
+    },
+    "heading": {
+      "type": "string",
+      "required": false,
+      "default": ""
+    },
+    "description": {
+      "type": "text",
+      "required": false,
+      "default": ""
+    },
+    "imageLeft": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "imageLeftAlt": {
+      "type": "string",
+      "required": false,
+      "default": ""
+    },
+    "imageRight": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "imageRightAlt": {
+      "type": "string",
+      "required": false,
+      "default": ""
+    }
+  },
+  "config": {}
+}

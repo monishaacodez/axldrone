@@ -569,6 +569,67 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiComponentPageComponentPage
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'component_pages';
+  info: {
+    description: 'Marketing pages for hardware like axl OneView. Public URL: /component/{slug}/ (see Next app/component/[slug]).';
+    displayName: 'Component pages';
+    pluralName: 'component-pages';
+    singularName: 'component-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    brochureCta: Schema.Attribute.Component<'product.brochure-cta', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    ctaBanner: Schema.Attribute.Component<'product.cta-banner-block', false>;
+    hero: Schema.Attribute.Component<'product.mini-hero', false>;
+    iconFeatures: Schema.Attribute.Component<
+      'component-page.icon-feature-item',
+      true
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::component-page.component-page'
+    > &
+      Schema.Attribute.Private;
+    logoSlider: Schema.Attribute.Component<
+      'product.logo-slider-section',
+      false
+    >;
+    metaKeywords: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 500;
+      }>;
+    pageIntro: Schema.Attribute.Component<
+      'component-page.intro-section',
+      false
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    showcase: Schema.Attribute.Component<'product.showcase-section', false>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    specifications: Schema.Attribute.Component<
+      'product.specifications-section',
+      false
+    >;
+    splitReveal: Schema.Attribute.Component<
+      'product.split-reveal-block',
+      false
+    >;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    useCases: Schema.Attribute.Component<'product.use-cases-section', false>;
+  };
+}
+
 export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   collectionName: 'globals';
   info: {
@@ -1224,6 +1285,7 @@ declare module '@strapi/strapi' {
       'api::article.article': ApiArticleArticle;
       'api::author.author': ApiAuthorAuthor;
       'api::category.category': ApiCategoryCategory;
+      'api::component-page.component-page': ApiComponentPageComponentPage;
       'api::global.global': ApiGlobalGlobal;
       'api::home.home': ApiHomeHome;
       'api::product.product': ApiProductProduct;

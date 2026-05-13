@@ -12,6 +12,8 @@
     "seed:example": "node ./scripts/seed.js",
     "seed:product:peregrine": "node ./scripts/seed-product-peregrine.js",
     "seed:product:axl-300": "node ./scripts/seed-product-axl-300.js",
+    "seed:component-page:permissions": "node ./scripts/seed-component-page-permissions.js",
+    "seed:component-page:oneview": "node ./scripts/seed-component-page-oneview.js",
     "seed:home:static": "node ./scripts/seed-home-static-defaults.js",
     "seed:footer:menu": "node ./scripts/seed-footer-menu-wireframe.js",
     "start": "strapi start",

@@ -25,6 +25,21 @@
     },
     "splitAfter": {
       "type": "text"
+    },
+    "showHeading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show the default SectionHeader above the animated line (most product/component pages leave this off)."
+    },
+    "className": {
+      "type": "string",
+      "default": "",
+      "description": "CSS classes merged into the split text line. Leave empty to use the site default (splitextcreative + dark variant on product pages)."
+    },
+    "extraClass": {
+      "type": "string",
+      "default": "",
+      "description": "Additional CSS classes on the split text line."
     }
   },
   "config": {}

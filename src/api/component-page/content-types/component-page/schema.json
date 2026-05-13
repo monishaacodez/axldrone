@@ -1,0 +1,98 @@
+{
+  "kind": "collectionType",
+  "collectionName": "component_pages",
+  "info": {
+    "singularName": "component-page",
+    "pluralName": "component-pages",
+    "displayName": "Component pages",
+    "description": "Marketing pages for hardware like axl OneView. Public URL: /component/{slug}/ (see Next app/component/[slug])."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "description": "Internal name and fallback browser title when SEO title is empty."
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true,
+      "description": "URL segment after /component/ (e.g. `component` → /component/component/)."
+    },
+    "metaKeywords": {
+      "type": "text",
+      "maxLength": 500,
+      "description": "Comma-separated meta keywords for the HTML meta keywords tag."
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "description": "Search and social metadata."
+    },
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.mini-hero",
+      "description": "Top banner (MiniSubBanner). Leave empty to hide the hero on the site."
+    },
+    "pageIntro": {
+      "type": "component",
+      "repeatable": false,
+      "component": "component-page.intro-section",
+      "description": "Heading block plus two images under the hero."
+    },
+    "iconFeatures": {
+      "type": "component",
+      "repeatable": true,
+      "component": "component-page.icon-feature-item",
+      "description": "Icon + title feature grid (media icons only)."
+    },
+    "splitReveal": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.split-reveal-block",
+      "description": "Animated headline with optional highlighted phrase."
+    },
+    "showcase": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.showcase-section",
+      "description": "360° viewer block."
+    },
+    "useCases": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.use-cases-section",
+      "description": "Featured use case and supporting cards."
+    },
+    "specifications": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.specifications-section",
+      "description": "Grouped specification rows."
+    },
+    "brochureCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.brochure-cta",
+      "description": "Brochure thumbnail (media), PDF URL, download button."
+    },
+    "ctaBanner": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.cta-banner-block",
+      "description": "Wide CTA banner before the logo strip."
+    },
+    "logoSlider": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.logo-slider-section",
+      "description": "Partner logos (each entry: media image + alt)."
+    }
+  }
+}

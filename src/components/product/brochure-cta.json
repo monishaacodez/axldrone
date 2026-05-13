@@ -9,45 +9,31 @@
   "attributes": {
     "headingId": {
       "type": "string",
-      "default": "product-brochure-heading",
-      "description": "HTML id for the section heading (accessibility)."
+      "default": "product-brochure-heading"
     },
     "title": {
-      "type": "string",
-      "default": "",
-      "description": "Question-style heading (e.g. Learn More About Peregrine?)."
-    },
-    "brochureImageUrl": {
-      "type": "string",
-      "default": "",
-      "description": "Optional: public path to brochure cover image when Brochure image media is empty."
+      "type": "string"
     },
     "brochureImage": {
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"],
-      "description": "Optional cover image from the media library."
+      "allowedTypes": [
+        "images"
+      ]
     },
     "brochureAlt": {
-      "type": "string",
-      "default": "",
-      "description": "Alt text for the brochure cover image. Overrides the Media Library alternative text when set."
+      "type": "string"
     },
     "brochurePdfUrl": {
-      "type": "string",
-      "default": "",
-      "description": "Link to the PDF (public path e.g. /documents/peregrine-brochure.pdf or full URL)."
+      "type": "string"
     },
     "brochureDownloadFilename": {
-      "type": "string",
-      "default": "",
-      "description": "Suggested filename when the user downloads the PDF."
+      "type": "string"
     },
     "downloadButtonText": {
       "type": "string",
-      "default": "Download Brochure",
-      "description": "Label on the download button."
+      "default": "Download Brochure"
     }
   },
   "config": {}

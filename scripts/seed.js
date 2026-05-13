@@ -245,6 +245,7 @@ async function importSeedData() {
     global: ['find', 'findOne'],
     about: ['find', 'findOne'],
     product: ['find', 'findOne'],
+    'component-page': ['find', 'findOne'],
   });
 
   // Create all entries

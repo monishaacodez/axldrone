@@ -211,6 +211,38 @@ export interface BlocksTestimonialsSection extends Struct.ComponentSchema {
   };
 }
 
+export interface ComponentPageIconFeatureItem extends Struct.ComponentSchema {
+  collectionName: 'components_component_page_icon_feature_items';
+  info: {
+    description: 'One optional icon + title. Title can be saved first; the grid row appears only after an icon is uploaded.';
+    displayName: 'Component feature icon';
+    icon: 'grid';
+  };
+  attributes: {
+    icon: Schema.Attribute.Media<'images'>;
+    iconAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ComponentPageIntroSection extends Struct.ComponentSchema {
+  collectionName: 'components_component_page_intro_sections';
+  info: {
+    description: 'Section header copy plus up to two optional images (media + alt). Text can be saved without images; the site hides empty image slots.';
+    displayName: 'Component intro (heading + two images)';
+    icon: 'layout';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageLeft: Schema.Attribute.Media<'images'>;
+    imageLeftAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageRight: Schema.Attribute.Media<'images'>;
+    imageRightAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    subHead: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
 export interface HomeBanner extends Struct.ComponentSchema {
   collectionName: 'components_home_banners';
   info: {
@@ -408,17 +440,15 @@ export interface ProductBrochureCta extends Struct.ComponentSchema {
     icon: 'filePdf';
   };
   attributes: {
-    brochureAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    brochureDownloadFilename: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<''>;
+    brochureAlt: Schema.Attribute.String;
+    brochureDownloadFilename: Schema.Attribute.String;
     brochureImage: Schema.Attribute.Media<'images'>;
-    brochureImageUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    brochurePdfUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    brochurePdfUrl: Schema.Attribute.String;
     downloadButtonText: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Download Brochure'>;
     headingId: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'product-brochure-heading'>;
-    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    title: Schema.Attribute.String;
   };
 }
 
@@ -471,33 +501,25 @@ export interface ProductIconFeatureItem extends Struct.ComponentSchema {
 export interface ProductLogoSlideItem extends Struct.ComponentSchema {
   collectionName: 'components_product_logo_slide_items';
   info: {
-    description: 'One logo in the partner slider (SVG or PNG from media or public path).';
+    description: 'One logo: uploaded image and alt text.';
     displayName: 'Logo slide';
     icon: 'picture';
   };
   attributes: {
     alt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     image: Schema.Attribute.Media<'images'>;
-    imageUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
 export interface ProductLogoSliderSection extends Struct.ComponentSchema {
   collectionName: 'components_product_logo_slider_sections';
   info: {
-    description: 'Optional section heading plus a horizontal strip of partner / industry logos at the bottom of the product page.';
+    description: 'Horizontal strip of partner logos at the bottom of the product page. Layout (heading, alignment, section class) is fixed in the app.';
     displayName: 'Partner logo slider';
     icon: 'stack';
   };
   attributes: {
-    align: Schema.Attribute.Enumeration<['center', 'left']> &
-      Schema.Attribute.DefaultTo<'center'>;
-    desc: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
     logos: Schema.Attribute.Component<'product.logo-slide-item', true>;
-    sectionClassName: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'industry-slider'>;
-    showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
@@ -587,6 +609,9 @@ export interface ProductSplitRevealBlock extends Struct.ComponentSchema {
   attributes: {
     asTag: Schema.Attribute.Enumeration<['div', 'h1', 'h2', 'p']> &
       Schema.Attribute.DefaultTo<'div'>;
+    className: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    extraClass: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     splitAfter: Schema.Attribute.Text;
     splitBefore: Schema.Attribute.Text;
     splitHighlight: Schema.Attribute.Text;
@@ -895,6 +920,8 @@ declare module '@strapi/strapi' {
       'blocks.split-reveal-section': BlocksSplitRevealSection;
       'blocks.story-section': BlocksStorySection;
       'blocks.testimonials-section': BlocksTestimonialsSection;
+      'component-page.icon-feature-item': ComponentPageIconFeatureItem;
+      'component-page.intro-section': ComponentPageIntroSection;
       'home.banner': HomeBanner;
       'home.drone-component-item': HomeDroneComponentItem;
       'home.faq-item': HomeFaqItem;

@@ -3,41 +3,15 @@
   "info": {
     "displayName": "Partner logo slider",
     "icon": "stack",
-    "description": "Optional section heading plus a horizontal strip of partner / industry logos at the bottom of the product page."
+    "description": "Horizontal strip of partner logos at the bottom of the product page. Layout (heading, alignment, section class) is fixed in the app."
   },
   "options": {},
   "attributes": {
-    "showHeading": {
-      "type": "boolean",
-      "default": false,
-      "description": "If true and title or description is set, shows the section header above the slider."
-    },
-    "title": {
-      "type": "string",
-      "default": "",
-      "description": "Optional section title (only when Show heading is on)."
-    },
-    "desc": {
-      "type": "text",
-      "default": "",
-      "description": "Optional section description under the title."
-    },
-    "align": {
-      "type": "enumeration",
-      "enum": ["center", "left"],
-      "default": "center",
-      "description": "Text alignment for the optional section heading."
-    },
-    "sectionClassName": {
-      "type": "string",
-      "default": "industry-slider",
-      "description": "CSS class on the outer section wrapper."
-    },
     "logos": {
       "type": "component",
       "repeatable": true,
       "component": "product.logo-slide-item",
-      "description": "Individual logos in the carousel (each needs an image URL or uploaded image)."
+      "description": "Logos for the carousel (image from media library + alt text)."
     }
   },
   "config": {}

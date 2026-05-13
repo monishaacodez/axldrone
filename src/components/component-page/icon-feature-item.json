@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_component_page_icon_feature_items",
+  "info": {
+    "displayName": "Component feature icon",
+    "icon": "grid",
+    "description": "One optional icon + title. Title can be saved first; the grid row appears only after an icon is uploaded."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": false,
+      "default": ""
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "iconAlt": {
+      "type": "string",
+      "required": false,
+      "default": ""
+    }
+  },
+  "config": {}
+}
