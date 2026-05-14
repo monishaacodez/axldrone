@@ -268,6 +268,7 @@ export interface HomeDroneComponentItem extends Struct.ComponentSchema {
     icon: 'grid';
   };
   attributes: {
+    button: Schema.Attribute.Component<'shared.button', false>;
     description: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
     imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
@@ -309,6 +310,7 @@ export interface HomeNewsItem extends Struct.ComponentSchema {
     icon: 'file';
   };
   attributes: {
+    button: Schema.Attribute.Component<'shared.button', false>;
     desc: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
     imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;

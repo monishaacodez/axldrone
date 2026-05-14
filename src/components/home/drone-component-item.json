@@ -23,6 +23,11 @@
       "type": "string",
       "default": "",
       "description": "Alt text for the component image."
+    },
+    "button": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button"
     }
   },
   "config": {}
