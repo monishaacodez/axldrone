@@ -15,6 +15,7 @@
     "seed:component-page:permissions": "node ./scripts/seed-component-page-permissions.js",
     "seed:component-page:oneview": "node ./scripts/seed-component-page-oneview.js",
     "seed:home:static": "node ./scripts/seed-home-static-defaults.js",
+    "seed:software:static": "node ./scripts/seed-software-static-defaults.js",
     "seed:footer:menu": "node ./scripts/seed-footer-menu-wireframe.js",
     "start": "strapi start",
     "strapi": "strapi",

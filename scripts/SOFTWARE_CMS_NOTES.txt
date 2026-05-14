@@ -1,0 +1,25 @@
+Software CMS (single type api::software.software)
+========================================
+
+Public API access
+-----------------
+For the Next.js app to read `/api/software` without a token:
+
+1. Strapi Admin → Settings → Users & Permissions plugin → Roles → Public
+2. Under Software, enable `find` (and `findOne` if shown)
+
+Seeding
+-------
+From the Strapi repo root:
+
+  cd axldrone
+  npm run seed:software:static
+
+Requires `frontend/axldrone/public/images` (script falls back to `home/*.svg` when a referenced file is missing).
+
+Frontend backup
+----------------
+Pre-CMS static Software page content is archived in:
+`frontend/axldrone/src/lib/softwarePageStaticBackup.js`
+
+The live `/software` route does not use that file as a runtime fallback when Strapi fails; the app shows a sync-unavailable panel instead.

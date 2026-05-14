@@ -1,0 +1,36 @@
+{
+  "kind": "singleType",
+  "collectionName": "softwares",
+  "info": {
+    "singularName": "software",
+    "pluralName": "softwares",
+    "displayName": "Software"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Software",
+      "description": "Internal label for the entry."
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "Blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "blocks.software-app-intro",
+        "blocks.software-audience-section",
+        "blocks.software-page-features-section",
+        "blocks.software-app-launch-banner",
+        "blocks.split-reveal-section",
+        "product.cta-banner-block"
+      ]
+    }
+  }
+}

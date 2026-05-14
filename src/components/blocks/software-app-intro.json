@@ -1,0 +1,112 @@
+{
+  "collectionName": "components_blocks_software_app_intros",
+  "info": {
+    "displayName": "Software app intro",
+    "icon": "layout",
+    "description": "Top hero for the Software page: logo, highlighted intro line, store badges, phone mockup, and platform video strip."
+  },
+  "options": {},
+  "attributes": {
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "logoAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the app logo."
+    },
+    "beforeHighlight": {
+      "type": "text",
+      "description": "Intro line before the highlighted phrase (plain text)."
+    },
+    "highlightedText": {
+      "type": "string",
+      "description": "Short phrase rendered with highlight styling between before/after segments."
+    },
+    "afterHighlight": {
+      "type": "text",
+      "description": "Intro line after the highlighted phrase (plain text)."
+    },
+    "appStoreLabel": {
+      "type": "string",
+      "description": "Small label above store badges (e.g. Get the app on)."
+    },
+    "appStoreLink": {
+      "type": "string"
+    },
+    "playStoreLink": {
+      "type": "string"
+    },
+    "appStoreBadge": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "App Store badge image."
+    },
+    "appStoreBadgeAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "playStoreBadge": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Google Play badge image."
+    },
+    "playStoreBadgeAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "phoneImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "phoneImageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundMarqueeText": {
+      "type": "string",
+      "default": "THE PLATFORM",
+      "description": "Large background word behind the video strip."
+    },
+    "videoThumbnail": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "videoThumbnailAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "videoPreviewLabel": {
+      "type": "string",
+      "default": "Take a Platform Tour",
+      "description": "Label on the video thumbnail overlay."
+    },
+    "playIcon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "playIconAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "platformTitle": {
+      "type": "string"
+    },
+    "platformDescription": {
+      "type": "text",
+      "description": "Copy beside the video thumbnail (plain text)."
+    },
+    "videoUrl": {
+      "type": "string",
+      "description": "URL or path to the MP4 (or other) played in the modal."
+    }
+  },
+  "config": {}
+}

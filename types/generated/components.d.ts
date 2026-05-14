@@ -139,6 +139,77 @@ export interface BlocksPartnerLogosSection extends Struct.ComponentSchema {
   };
 }
 
+export interface BlocksSoftwareAppIntro extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_software_app_intros';
+  info: {
+    description: 'Top hero for the Software page: logo, highlighted intro line, store badges, phone mockup, and platform video strip.';
+    displayName: 'Software app intro';
+    icon: 'layout';
+  };
+  attributes: {
+    afterHighlight: Schema.Attribute.Text;
+    appStoreBadge: Schema.Attribute.Media<'images'>;
+    appStoreBadgeAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    appStoreLabel: Schema.Attribute.String;
+    appStoreLink: Schema.Attribute.String;
+    backgroundMarqueeText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'THE PLATFORM'>;
+    beforeHighlight: Schema.Attribute.Text;
+    highlightedText: Schema.Attribute.String;
+    logo: Schema.Attribute.Media<'images'>;
+    logoAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    phoneImage: Schema.Attribute.Media<'images'>;
+    phoneImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    platformDescription: Schema.Attribute.Text;
+    platformTitle: Schema.Attribute.String;
+    playIcon: Schema.Attribute.Media<'images'>;
+    playIconAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    playStoreBadge: Schema.Attribute.Media<'images'>;
+    playStoreBadgeAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    playStoreLink: Schema.Attribute.String;
+    videoPreviewLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Take a Platform Tour'>;
+    videoThumbnail: Schema.Attribute.Media<'images'>;
+    videoThumbnailAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    videoUrl: Schema.Attribute.String;
+  };
+}
+
+export interface BlocksSoftwareAppLaunchBanner extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_software_app_launch_banners';
+  info: {
+    description: 'Full-width launch strip: headline with highlight line, hero graphic, store links, and primary download button.';
+    displayName: 'Software app launch banner';
+    icon: 'picture';
+  };
+  attributes: {
+    appStoreLink: Schema.Attribute.String;
+    downloadButton: Schema.Attribute.Component<'shared.button', false>;
+    extraText: Schema.Attribute.String;
+    highlight: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    playStoreLink: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface BlocksSoftwareAudienceSection extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_software_audience_sections';
+  info: {
+    description: 'Who is it for: heading, intro, icon cards, and side illustration.';
+    displayName: 'Software audience section';
+    icon: 'user';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    heading: Schema.Attribute.String;
+    items: Schema.Attribute.Component<'component-page.icon-feature-item', true>;
+    sideImage: Schema.Attribute.Media<'images'>;
+    sideImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
 export interface BlocksSoftwareFeaturesSection extends Struct.ComponentSchema {
   collectionName: 'components_blocks_software_features_sections';
   info: {
@@ -150,6 +221,21 @@ export interface BlocksSoftwareFeaturesSection extends Struct.ComponentSchema {
     description: Schema.Attribute.Text;
     heading: Schema.Attribute.String;
     items: Schema.Attribute.Component<'home.software-feature-item', true>;
+  };
+}
+
+export interface BlocksSoftwarePageFeaturesSection
+  extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_software_page_features_sections';
+  info: {
+    description: 'Features heading and repeatable cards for the dedicated /software page (icon + title + description).';
+    displayName: 'Software page features grid';
+    icon: 'apps';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    heading: Schema.Attribute.String;
+    items: Schema.Attribute.Component<'home.software-page-feature-item', true>;
   };
 }
 
@@ -330,6 +416,21 @@ export interface HomeSoftwareFeatureItem extends Struct.ComponentSchema {
     description: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
     imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface HomeSoftwarePageFeatureItem extends Struct.ComponentSchema {
+  collectionName: 'components_home_software_page_feature_items';
+  info: {
+    description: 'One feature tile for the /software features grid (icon + title + copy).';
+    displayName: 'Software page feature card';
+    icon: 'grid';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    icon: Schema.Attribute.Media<'images'>;
+    iconAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     title: Schema.Attribute.String;
   };
 }
@@ -917,7 +1018,11 @@ declare module '@strapi/strapi' {
       'blocks.news-section': BlocksNewsSection;
       'blocks.our-drones': BlocksOurDrones;
       'blocks.partner-logos-section': BlocksPartnerLogosSection;
+      'blocks.software-app-intro': BlocksSoftwareAppIntro;
+      'blocks.software-app-launch-banner': BlocksSoftwareAppLaunchBanner;
+      'blocks.software-audience-section': BlocksSoftwareAudienceSection;
       'blocks.software-features-section': BlocksSoftwareFeaturesSection;
+      'blocks.software-page-features-section': BlocksSoftwarePageFeaturesSection;
       'blocks.solutions-section': BlocksSolutionsSection;
       'blocks.split-reveal-section': BlocksSplitRevealSection;
       'blocks.story-section': BlocksStorySection;
@@ -930,6 +1035,7 @@ declare module '@strapi/strapi' {
       'home.logo-item': HomeLogoItem;
       'home.news-item': HomeNewsItem;
       'home.software-feature-item': HomeSoftwareFeatureItem;
+      'home.software-page-feature-item': HomeSoftwarePageFeatureItem;
       'home.solution-item': HomeSolutionItem;
       'home.story-item': HomeStoryItem;
       'home.testimonial-item': HomeTestimonialItem;

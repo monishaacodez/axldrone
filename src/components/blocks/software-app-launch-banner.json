@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_blocks_software_app_launch_banners",
+  "info": {
+    "displayName": "Software app launch banner",
+    "icon": "picture",
+    "description": "Full-width launch strip: headline with highlight line, hero graphic, store links, and primary download button."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "description": "First part of the headline (e.g. Axl Viman Is Now)."
+    },
+    "highlight": {
+      "type": "string",
+      "description": "Emphasized word(s) on the second line (e.g. Available)."
+    },
+    "extraText": {
+      "type": "string",
+      "description": "Trailing words after the highlight (e.g. On)."
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "appStoreLink": {
+      "type": "string"
+    },
+    "playStoreLink": {
+      "type": "string"
+    },
+    "downloadButton": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button",
+      "description": "Primary CTA (e.g. Download Now). Use type border-btn to match current styling."
+    }
+  },
+  "config": {}
+}

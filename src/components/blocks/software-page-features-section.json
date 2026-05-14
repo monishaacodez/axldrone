@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_blocks_software_page_features_sections",
+  "info": {
+    "displayName": "Software page features grid",
+    "icon": "apps",
+    "description": "Features heading and repeatable cards for the dedicated /software page (icon + title + description)."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text",
+      "description": "Optional subcopy under the heading (plain text)."
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.software-page-feature-item"
+    }
+  },
+  "config": {}
+}

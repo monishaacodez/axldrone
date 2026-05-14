@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_blocks_software_audience_sections",
+  "info": {
+    "displayName": "Software audience section",
+    "icon": "user",
+    "description": "Who is it for: heading, intro, icon cards, and side illustration."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text",
+      "description": "Section intro under the heading (plain text)."
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "component-page.icon-feature-item",
+      "description": "Icon + title rows (same shape as component page icon features)."
+    },
+    "sideImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Right column illustration (e.g. phone mockup)."
+    },
+    "sideImageAlt": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "config": {}
+}

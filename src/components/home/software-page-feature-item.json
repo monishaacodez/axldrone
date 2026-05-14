@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_home_software_page_feature_items",
+  "info": {
+    "displayName": "Software page feature card",
+    "icon": "grid",
+    "description": "One feature tile for the /software features grid (icon + title + copy)."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text",
+      "description": "Card body (plain text)."
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "iconAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the icon image."
+    }
+  },
+  "config": {}
+}
