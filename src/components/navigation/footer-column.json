@@ -23,6 +23,12 @@
       "default": "",
       "description": "When isLink is on: full path or URL for the heading (e.g. / or /shop/). Overrides slug-based path when set."
     },
+    "columnIndex": {
+      "type": "integer",
+      "min": 1,
+      "max": 10,
+      "description": "Which visual footer column this block belongs to (repeat the same number to stack multiple blocks in one column)."
+    },
     "links": {
       "type": "component",
       "component": "shared.navigation-link",

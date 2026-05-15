@@ -8,36 +8,25 @@
   "options": {},
   "attributes": {
     "heading": {
-      "type": "text",
-      "default": "",
-      "description": "Section title for this row (bold heading in the text column)."
+      "type": "text"
     },
     "body": {
-      "type": "text",
-      "default": "",
-      "description": "Supporting paragraph under the row heading."
+      "type": "text"
     },
     "reverse": {
       "type": "boolean",
-      "default": false,
-      "description": "If true, image column appears before text; if false, text first (layout alternates by row index when unset)."
-    },
-    "imageUrl": {
-      "type": "string",
-      "default": "",
-      "description": "Optional: public image path when Row image media is empty (e.g. /images/product/case6.jpg)."
+      "default": false
     },
     "image": {
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"],
-      "description": "Optional row image from the media library."
+      "allowedTypes": [
+        "images"
+      ]
     },
     "imageAlt": {
-      "type": "string",
-      "default": "",
-      "description": "Alt text for the row image. Overrides the Media Library alternative text when set."
+      "type": "string"
     }
   },
   "config": {}

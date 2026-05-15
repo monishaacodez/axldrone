@@ -47,16 +47,11 @@ function oneviewComponentPagePayload() {
     iconFeatures: iconTitles.map((title) => ({ title })),
     splitReveal: {
       showHeading: false,
-      className: 'splitextcreative',
-      extraClass: '',
       asTag: 'div',
-      splitBefore: 'Engineered to the highest standards of security and safety, ',
-      splitHighlight: 'axl OneView features digitally signed',
-      splitAfter:
-        'firmware and advanced encryption protocols, ensuring secure, reliable, and efficient operation in every mission',
+      headlineText:
+        'Engineered to the highest standards of security and safety, {axl OneView features digitally signed} firmware and advanced encryption protocols, ensuring secure, reliable, and efficient operation in every mission',
     },
     showcase: {
-      extraClass: 'dark-product-showcase',
       watermarkText: '',
       parallax: true,
       view360: {

@@ -147,15 +147,13 @@ export interface BlocksSoftwareAppIntro extends Struct.ComponentSchema {
     icon: 'layout';
   };
   attributes: {
-    afterHighlight: Schema.Attribute.Text;
     appStoreBadge: Schema.Attribute.Media<'images'>;
     appStoreBadgeAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     appStoreLabel: Schema.Attribute.String;
     appStoreLink: Schema.Attribute.String;
     backgroundMarqueeText: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'THE PLATFORM'>;
-    beforeHighlight: Schema.Attribute.Text;
-    highlightedText: Schema.Attribute.String;
+    introLine: Schema.Attribute.Text;
     logo: Schema.Attribute.Media<'images'>;
     logoAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     phoneImage: Schema.Attribute.Media<'images'>;
@@ -256,15 +254,13 @@ export interface BlocksSolutionsSection extends Struct.ComponentSchema {
 export interface BlocksSplitRevealSection extends Struct.ComponentSchema {
   collectionName: 'components_blocks_split_reveal_sections';
   info: {
-    description: 'Intro split reveal: plain text with an optional highlighted phrase (no rich text).';
+    description: 'Intro split reveal: one plain-text line. Wrap phrases in {curly braces} for highlight styling (multiple allowed).';
     displayName: 'Split Reveal Section';
     icon: 'heading';
   };
   attributes: {
-    afterHighlight: Schema.Attribute.Text;
-    beforeHighlight: Schema.Attribute.Text;
     description: Schema.Attribute.Text;
-    highlightedText: Schema.Attribute.String;
+    headlineText: Schema.Attribute.Text;
     subHead: Schema.Attribute.String;
   };
 }
@@ -453,13 +449,12 @@ export interface HomeSolutionItem extends Struct.ComponentSchema {
 export interface HomeStoryItem extends Struct.ComponentSchema {
   collectionName: 'components_home_story_items';
   info: {
-    description: 'Tab: highlighted phrase, remaining caption, and video URL.';
+    description: 'Tab label (use {highlight} for accent) and video URL.';
     displayName: 'Story Item';
     icon: 'play';
   };
   attributes: {
-    afterHighlight: Schema.Attribute.Text;
-    highlightedText: Schema.Attribute.String;
+    tabLabel: Schema.Attribute.Text;
     video: Schema.Attribute.String;
   };
 }
@@ -488,6 +483,14 @@ export interface NavigationFooterColumn extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
+    columnIndex: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 10;
+          min: 1;
+        },
+        number
+      >;
     heading: Schema.Attribute.String;
     headingUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     isLink: Schema.Attribute.Boolean;
@@ -578,11 +581,10 @@ export interface ProductFeatureSplitRow extends Struct.ComponentSchema {
     icon: 'layer';
   };
   attributes: {
-    body: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
-    heading: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    body: Schema.Attribute.Text;
+    heading: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
-    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    imageUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageAlt: Schema.Attribute.String;
     reverse: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
   };
 }
@@ -654,8 +656,6 @@ export interface ProductShowcaseSection extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
-    extraClass: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'dark-product-showcase'>;
     parallax: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     view360: Schema.Attribute.Component<'product.view-360-config', false>;
     watermarkText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
@@ -705,19 +705,15 @@ export interface ProductSpecificationsSection extends Struct.ComponentSchema {
 export interface ProductSplitRevealBlock extends Struct.ComponentSchema {
   collectionName: 'components_product_split_reveal_blocks';
   info: {
-    description: 'Large animated sentence: text before highlight, highlighted word, then text after (below feature icons).';
+    description: 'Large animated sentence below feature icons. Use {highlight} for accent phrases (multiple allowed).';
     displayName: 'Split reveal headline';
     icon: 'pencil';
   };
   attributes: {
     asTag: Schema.Attribute.Enumeration<['div', 'h1', 'h2', 'p']> &
       Schema.Attribute.DefaultTo<'div'>;
-    className: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    extraClass: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    headlineText: Schema.Attribute.Text;
     showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    splitAfter: Schema.Attribute.Text;
-    splitBefore: Schema.Attribute.Text;
-    splitHighlight: Schema.Attribute.Text;
   };
 }
 

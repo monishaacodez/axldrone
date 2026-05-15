@@ -17,6 +17,7 @@
     "seed:home:static": "node ./scripts/seed-home-static-defaults.js",
     "seed:software:static": "node ./scripts/seed-software-static-defaults.js",
     "seed:footer:menu": "node ./scripts/seed-footer-menu-wireframe.js",
+    "migrate:highlight-markers": "node ./scripts/migrate-highlight-markers.js",
     "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",

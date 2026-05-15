@@ -53,37 +53,30 @@ const HERO_SLIDES = [
 /** defaultHomePayload.js — split-reveal block */
 const SPLIT_REVEAL = {
   subHead: 'We provide end to end drone solutions for professional and industrial segments.',
-  beforeHighlight:
-    'axldrone is a leader in industrial drone solutions, ',
-  highlightedText: 'offering purpose-built drones',
-  afterHighlight:
-    ', Powerfill avionics, and advanced ground control software. Backed by more than a decade of global R&D and project execution experience',
+  headlineText:
+    'axldrone is a leader in industrial drone solutions, {offering purpose-built drones}, Powerfill avionics, and advanced ground control software. Backed by more than a decade of global R&D and project execution experience',
 };
 
 /** defaultHomePayload.js — story slides */
 const STORY_ITEMS = [
   {
-    highlightedText: 'TKM Logistics',
-    afterHighlight:
-      " made their complex journey efficient by integration of axldrones' advanced tracking services throughout the project",
+    tabLabel:
+      "{TKM Logistics} made their complex journey efficient by integration of axldrones' advanced tracking services throughout the project",
     video: '/images/home/story1.mp4',
   },
   {
-    highlightedText: 'SkyBuild',
-    afterHighlight:
-      ' transformed their large-scale operations efficiently by adopting axldrones precision mapping solutions',
+    tabLabel:
+      '{SkyBuild} transformed their large-scale operations efficiently by adopting axldrones precision mapping solutions',
     video: '/images/home/video2.mp4',
   },
   {
-    highlightedText: 'GeoStruct',
-    afterHighlight:
-      ' improved project visibility significantly by leveraging axldrones’ intelligent monitoring systems throughout the lifecycle',
+    tabLabel:
+      '{GeoStruct} improved project visibility significantly by leveraging axldrones’ intelligent monitoring systems throughout the lifecycle',
     video: '/images/home/story1.mp4',
   },
   {
-    highlightedText: 'InfraCore',
-    afterHighlight:
-      ' streamlined their workflow processes efficiently by implementing axldrones’ real-time aerial analytics',
+    tabLabel:
+      '{InfraCore} streamlined their workflow processes efficiently by implementing axldrones’ real-time aerial analytics',
     video: '/images/home/video2.mp4',
   },
 ];

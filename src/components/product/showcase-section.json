@@ -7,11 +7,6 @@
   },
   "options": {},
   "attributes": {
-    "extraClass": {
-      "type": "string",
-      "default": "dark-product-showcase",
-      "description": "CSS class on the showcase section wrapper."
-    },
     "watermarkText": {
       "type": "string",
       "default": "",

@@ -17,17 +17,9 @@
       "default": "",
       "description": "Alt text for the app logo."
     },
-    "beforeHighlight": {
+    "introLine": {
       "type": "text",
-      "description": "Intro line before the highlighted phrase (plain text)."
-    },
-    "highlightedText": {
-      "type": "string",
-      "description": "Short phrase rendered with highlight styling between before/after segments."
-    },
-    "afterHighlight": {
-      "type": "text",
-      "description": "Intro line after the highlighted phrase (plain text)."
+      "description": "Write the full intro line in this one field. To highlight a phrase, wrap it in {curly braces}. Example: A comprehensive app that helps to track the {Drone, Flight} activities. Multiple highlights are allowed."
     },
     "appStoreLabel": {
       "type": "string",

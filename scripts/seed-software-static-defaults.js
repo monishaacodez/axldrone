@@ -141,9 +141,8 @@ function buildSoftwarePayload(I) {
         __component: 'blocks.software-app-intro',
         logo: m(I['sw-logo']),
         logoAlt: 'App logo',
-        beforeHighlight: 'A comprehensive app that helps to track the',
-        highlightedText: 'Drone, Flight',
-        afterHighlight: ' activities, Log and Compliance',
+        introLine:
+          'A comprehensive app that helps to track the {Drone, Flight} activities, Log and Compliance',
         appStoreLabel: 'Get the app on',
         appStoreLink: '#',
         playStoreLink: '#',
@@ -287,11 +286,8 @@ function buildSoftwarePayload(I) {
       {
         __component: 'blocks.split-reveal-section',
         subHead: '',
-        beforeHighlight:
-          'Axl Viman brings together intelligent planning, real-time compliance, and seamless control to simplify modern drone operations.',
-        highlightedText: "Whether you're managing a single mission or scaling ",
-        afterHighlight:
-          ', enterprise workflows, it ensures every flight is efficient, reliable, and executed with confidence.',
+        headlineText:
+          "Axl Viman brings together intelligent planning, real-time compliance, and seamless control to simplify modern drone operations. {Whether you're managing a single mission or scaling} enterprise workflows, it ensures every flight is efficient, reliable, and executed with confidence.",
         description: '',
       },
     ],

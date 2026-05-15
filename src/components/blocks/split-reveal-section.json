@@ -3,7 +3,7 @@
   "info": {
     "displayName": "Split Reveal Section",
     "icon": "heading",
-    "description": "Intro split reveal: plain text with an optional highlighted phrase (no rich text)."
+    "description": "Intro split reveal: one plain-text line. Wrap phrases in {curly braces} for highlight styling (multiple allowed)."
   },
   "options": {},
   "attributes": {
@@ -11,17 +11,9 @@
       "type": "string",
       "description": "Small heading above the animated line."
     },
-    "beforeHighlight": {
+    "headlineText": {
       "type": "text",
-      "description": "Text before the highlighted phrase (trailing space optional; spacing is added automatically before the highlight when needed)."
-    },
-    "highlightedText": {
-      "type": "string",
-      "description": "Short phrase with highlight styling. Spacing is added automatically before and after when adjacent parts exist."
-    },
-    "afterHighlight": {
-      "type": "text",
-      "description": "Text after the highlighted phrase (leading space optional; spacing is added automatically after the highlight when needed)."
+      "description": "Write the full headline in this one field. To highlight a phrase, wrap it in {curly braces}. Example: hey hello {iam} tony — or multiple highlights: We build {fast} and {scalable} products. Spaces are kept exactly as you type them."
     },
     "description": {
       "type": "text",

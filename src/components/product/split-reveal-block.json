@@ -3,7 +3,7 @@
   "info": {
     "displayName": "Split reveal headline",
     "icon": "pencil",
-    "description": "Large animated sentence: text before highlight, highlighted word, then text after (below feature icons)."
+    "description": "Large animated sentence below feature icons. Use {highlight} for accent phrases (multiple allowed)."
   },
   "options": {},
   "attributes": {
@@ -17,29 +17,14 @@
         "p"
       ]
     },
-    "splitBefore": {
-      "type": "text"
-    },
-    "splitHighlight": {
-      "type": "text"
-    },
-    "splitAfter": {
-      "type": "text"
+    "headlineText": {
+      "type": "text",
+      "description": "Write the full headline in this one field. To highlight a phrase, wrap it in {curly braces}. Example: Elite Carbon Fiber — {Precision Crafted} for Enduring Performance. Multiple highlights are allowed."
     },
     "showHeading": {
       "type": "boolean",
       "default": false,
       "description": "Show the default SectionHeader above the animated line (most product/component pages leave this off)."
-    },
-    "className": {
-      "type": "string",
-      "default": "",
-      "description": "CSS classes merged into the split text line. Leave empty to use the site default (splitextcreative + dark variant on product pages)."
-    },
-    "extraClass": {
-      "type": "string",
-      "default": "",
-      "description": "Additional CSS classes on the split text line."
     }
   },
   "config": {}

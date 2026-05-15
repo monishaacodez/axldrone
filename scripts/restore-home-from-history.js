@@ -20,6 +20,27 @@ function normalizeButton(btn) {
   };
 }
 
+/** Old story items used highlightedText + afterHighlight; new CMS uses tabLabel with `{accent}` markers. */
+function mergeLegacyStoryTabLabel(highlight, after) {
+  const h = (highlight || '').trim();
+  const a = after == null ? '' : String(after);
+  const pieces = [];
+  if (h) pieces.push(`{${h}}`);
+  if (a.trim()) pieces.push(a.replace(/^\s+/, ''));
+  return pieces.join(' ');
+}
+
+function mergeLegacySplitRevealHeadline(before, highlight, after) {
+  const b = before == null ? '' : String(before);
+  const h = (highlight || '').trim();
+  const a = after == null ? '' : String(after);
+  const pieces = [];
+  if (b.trim()) pieces.push(b.replace(/\s+$/, ''));
+  if (h) pieces.push(`{${h}}`);
+  if (a.trim()) pieces.push(a.replace(/^\s+/, ''));
+  return pieces.join(' ');
+}
+
 function normalizeHistoryHome(data) {
   const banner = (data.banner || []).map((b) => ({
     title: b.title || '',
@@ -74,12 +95,30 @@ function normalizeHistoryHome(data) {
       }));
     }
 
+    if (block.__component === 'blocks.split-reveal-section') {
+      base.headlineText =
+        (block.headlineText && String(block.headlineText).trim()) ||
+        mergeLegacySplitRevealHeadline(
+          block.beforeHighlight,
+          block.highlightedText,
+          block.afterHighlight,
+        );
+      delete base.beforeHighlight;
+      delete base.highlightedText;
+      delete base.afterHighlight;
+    }
+
     if (block.__component === 'blocks.story-section') {
-      base.items = (block.items || []).map((i) => ({
-        highlightedText: i.highlightedText || '',
-        afterHighlight: i.afterHighlight || '',
-        video: i.video || '',
-      }));
+      base.items = (block.items || []).map((i) => {
+        const tabLabel =
+          (i.tabLabel && String(i.tabLabel).trim()) ||
+          mergeLegacyStoryTabLabel(i.highlightedText, i.afterHighlight) ||
+          (i.desc || '');
+        return {
+          tabLabel,
+          video: i.video || '',
+        };
+      });
     }
 
     if (block.__component === 'blocks.testimonials-section') {

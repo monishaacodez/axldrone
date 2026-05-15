@@ -56,16 +56,11 @@ function peregrineProductPayload() {
     })),
     splitReveal: {
       showHeading: false,
-      className: 'splitextcreative dark-split-reveal',
-      extraClass: '',
       asTag: 'div',
-      splitBefore: 'Elite Carbon Fiber Quadcopter Airframe – ',
-      splitHighlight: 'Precision Crafted',
-      splitAfter:
-        ' for Enduring Performance and Impeccable Flight Stability',
+      headlineText:
+        'Elite Carbon Fiber Quadcopter Airframe – {Precision Crafted} for Enduring Performance and Impeccable Flight Stability',
     },
     showcase: {
-      extraClass: 'dark-product-showcase',
       watermarkText: 'Peregrine',
       parallax: true,
       view360: {

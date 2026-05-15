@@ -15,9 +15,7 @@
       {
         "__component": "blocks.split-reveal-section",
         "subHead": "We provide end to end drone solutions for professional and industrial segments.",
-        "beforeHighlight": "axldrone is a leader in industrial drone solutions, ",
-        "highlightedText": "offering purpose-built drones",
-        "afterHighlight": ", Powerfill avionics, and advanced ground control software."
+        "headlineText": "axldrone is a leader in industrial drone solutions, {offering purpose-built drones}, Powerfill avionics, and advanced ground control software."
       },
       {
         "__component": "blocks.our-drones",

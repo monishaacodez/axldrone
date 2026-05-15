@@ -3,17 +3,13 @@
   "info": {
     "displayName": "Story Item",
     "icon": "play",
-    "description": "Tab: highlighted phrase, remaining caption, and video URL."
+    "description": "Tab label (use {highlight} for accent) and video URL."
   },
   "options": {},
   "attributes": {
-    "highlightedText": {
-      "type": "string",
-      "description": "Highlighted phrase in the tab label."
-    },
-    "afterHighlight": {
+    "tabLabel": {
       "type": "text",
-      "description": "Caption after the highlighted phrase (no leading space required; the site adds one automatically)."
+      "description": "Write the full tab caption in this one field. To highlight a phrase, wrap it in {curly braces}. Example: {TKM Logistics} made their complex journey efficient by integration of axldrones' advanced tracking services."
     },
     "video": {
       "type": "string",

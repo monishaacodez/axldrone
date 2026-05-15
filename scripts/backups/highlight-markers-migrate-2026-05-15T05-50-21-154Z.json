@@ -1,0 +1,339 @@
+{
+  "home": {
+    "documentId": "krzsng3oespto26msvnpx613",
+    "Blocks": [
+      {
+        "__component": "blocks.split-reveal-section",
+        "id": 11,
+        "subHead": "We provide end to end drone solutions for professional and industrial segments.",
+        "description": null,
+        "headlineText": null
+      },
+      {
+        "__component": "blocks.our-drones",
+        "id": 11,
+        "sectionTitle": "Our Drones",
+        "description": "Discover advanced drone systems built for real-world challenges, combining intelligent automation, rugged design, and precise data capture to power inspections, mapping, surveillance, and scalable aerial operations"
+      },
+      {
+        "__component": "blocks.solutions-section",
+        "id": 11,
+        "heading": "Solutions",
+        "description": "At AXL Drone, we deliver AI-powered, end-to-end industrial solutions—from high-endurance aerial platforms to advanced avionics—tailored for defense, agriculture, and mission-critical operations.",
+        "items": [
+          {
+            "id": 21,
+            "title": "Aerial Photography",
+            "description": "High-quality aerial photography providing clarity, coverage, and actionable visual data",
+            "imageAlt": "Aerial Photography"
+          },
+          {
+            "id": 22,
+            "title": "Border Patrol & Security",
+            "description": "Enhance patrol efficiency using advanced drone monitoring and threat detection",
+            "imageAlt": null
+          },
+          {
+            "id": 23,
+            "title": "Agriculture",
+            "description": "Monitor fields efficiently using advanced drones for precision agriculture insights",
+            "imageAlt": null
+          },
+          {
+            "id": 24,
+            "title": "Aerial Photography",
+            "description": "High-quality aerial photography providing clarity, coverage, and actionable visual data",
+            "imageAlt": null
+          }
+        ]
+      },
+      {
+        "__component": "blocks.build-section",
+        "id": 11,
+        "heading": "Build your Drone",
+        "description": "Transform your vision into flight. Leverage our industrial-grade flight controllers, carbon-fiber frames, and high-efficiency motors to engineer a custom drone built for your specific mission",
+        "imageAlt": "Build your Drone"
+      },
+      {
+        "__component": "blocks.drone-components-section",
+        "id": 11,
+        "heading": "Drone Componentss",
+        "description": "Enterprise-grade drone components and UAV parts including sensors, controllers, propulsion systems for high-performance aerial operationss",
+        "items": [
+          {
+            "id": 15,
+            "title": "axl everfly 8000 mAh 3S",
+            "description": "High-quality aerial photography providing clarity, coverage, and actionable visual data",
+            "imageAlt": "axl everfly 8000 mAh 3S"
+          },
+          {
+            "id": 16,
+            "title": "axl 30 - DIY Drone Kit",
+            "description": "Enhance patrol efficiency using advanced drone monitoring and threat detection",
+            "imageAlt": "axl 30 - DIY Drone Kit"
+          },
+          {
+            "id": 17,
+            "title": "axl Orbit",
+            "description": "Accurate mapping solutions",
+            "imageAlt": null
+          },
+          {
+            "id": 18,
+            "title": "PDB 150",
+            "description": "High-quality aerial photography providing clarity, coverage, and actionable visual data",
+            "imageAlt": null
+          },
+          {
+            "id": 19,
+            "title": "axl 30 - DIY Drone Kit",
+            "description": "High-quality aerial photography providing clarity, coverage, and actionable visual data",
+            "imageAlt": null
+          }
+        ]
+      },
+      {
+        "__component": "blocks.software-features-section",
+        "id": 11,
+        "heading": "Software That Powers Every Flight",
+        "description": "Unified software ecosystem combining Viman app and Aakash platform to plan, monitor, and optimize drone missions with control and seamless insights.",
+        "items": [
+          {
+            "id": 21,
+            "title": "aakash Platform",
+            "description": "aakash is a powerful, end-to-end drone management platform",
+            "imageAlt": null
+          },
+          {
+            "id": 22,
+            "title": "Viman App",
+            "description": "axlviman is a powerful mobile application designed to simplify and enhance drone operations.",
+            "imageAlt": null
+          }
+        ]
+      },
+      {
+        "__component": "blocks.story-section",
+        "id": 11,
+        "heading": "Success Stories From the Field",
+        "subHead": "From harsh terrains, axldrone technologies enable reliable global mission success",
+        "ctaText": "View All Case Studies",
+        "ctaLink": "/teiwtri",
+        "items": [
+          {
+            "id": 19,
+            "video": "/images/home/story1.mp4",
+            "tabLabel": null
+          },
+          {
+            "id": 20,
+            "video": "/images/home/video2.mp4",
+            "tabLabel": null
+          },
+          {
+            "id": 21,
+            "video": "/images/home/story1.mp4",
+            "tabLabel": null
+          },
+          {
+            "id": 22,
+            "video": "/images/home/video2.mp4",
+            "tabLabel": null
+          }
+        ]
+      },
+      {
+        "__component": "blocks.testimonials-section",
+        "id": 11,
+        "items": [
+          {
+            "id": 23,
+            "quote": "I am pleased to share my strong endorsement of the drone components supplied by axldrone. Their products are truly world-class and have consistently delivered the desired operational outcomes on the ground across recent projects.",
+            "name": "Lt Col Narendra Tripathi (Retd)",
+            "role": "Co-Founder & CEO / Zenerative Minds",
+            "imageAlt": null
+          },
+          {
+            "id": 24,
+            "quote": "axldrone has consistently delivered reliable and high-performance drone systems in real-world mission environments. Their engineering quality and operational stability have significantly improved our deployment efficiency across multiple projects.",
+            "name": "Arjun Nair",
+            "role": "Operations Lead / SkyTech Solutions",
+            "imageAlt": null
+          },
+          {
+            "id": 25,
+            "quote": "Reliable and precise systems for industrial use.",
+            "name": "Meera Iyer",
+            "role": "Project Manager / AeroWorks Pvt Ltd",
+            "imageAlt": null
+          },
+          {
+            "id": 26,
+            "quote": "The seamless integration and strong engineering behind axldrone products helped us optimize performance and reduce operational downtime. Their support team was also highly responsive throughout the process.",
+            "name": "Rahul Verma",
+            "role": "Technical Head / DroneCorp India",
+            "imageAlt": null
+          },
+          {
+            "id": 27,
+            "quote": "Consistent results across deployments.",
+            "name": "Karthik Reddy",
+            "role": "CTO / AeroDynamics Pvt Ltd",
+            "imageAlt": null
+          },
+          {
+            "id": 28,
+            "quote": "axldrone offers scalable and efficient drone solutions that align perfectly with modern operational requirements. Their technology enabled us to enhance productivity and maintain reliability across projects.",
+            "name": "Priya Nair",
+            "role": "Program Manager / SkyGrid Systems",
+            "imageAlt": null
+          },
+          {
+            "id": 29,
+            "quote": "From performance to support, axldrone exceeded expectations in every area. Their systems are robust, future-ready, and designed to deliver consistent outcomes in demanding environments.",
+            "name": "Vikram Singh",
+            "role": "Lead Engineer / Falcon Robotics",
+            "imageAlt": null
+          }
+        ]
+      },
+      {
+        "__component": "blocks.partner-logos-section",
+        "id": 11,
+        "heading": "Don’t Just Take Our Word for It",
+        "description": "See how industry leaders trust our drone solutions to deliver precision, efficiency, and real impact across projects worldwide."
+      },
+      {
+        "__component": "blocks.news-section",
+        "id": 11,
+        "heading": "News & Insights",
+        "description": "Stay updated with axldrone news, innovations, industry insights, product launches etc",
+        "ctaText": "Read All News & Insights",
+        "ctaLink": "/news",
+        "items": [
+          {
+            "id": 21,
+            "title": "Our axl Peregrine drone showcased in front of the Honorable President of India",
+            "desc": "Our drone axl Peregrine was featured prominently during a briefing witnessed by the Honourable President of India and the Defence Minister.",
+            "link": "#",
+            "imageAlt": "main image"
+          },
+          {
+            "id": 22,
+            "title": "Advancing Industrial Drone Technology in South Asia",
+            "desc": "Axl Drone continues to push boundaries in industrial UAV technology with new R&D centers.",
+            "link": "#",
+            "imageAlt": "Advancing Industrial Drone Technology in South Asia"
+          }
+        ]
+      },
+      {
+        "__component": "blocks.faq-section",
+        "id": 11,
+        "heading": "FAQs",
+        "description": "Quick answers to common questions about axldrone solutions",
+        "ctaTitle": "Still have a question?",
+        "ctaDescription": "Talk to our drone experts for free. click below to schedule your consultationss",
+        "ctaButtonText": "contact us",
+        "ctaButtonLink": "?#",
+        "items": [
+          {
+            "id": 29,
+            "question": "What industries can benefit from axldrone solutions?",
+            "answer": "axldrone solutions serve industries such as infrastructure, agriculture, mining, energy, and security. Our drones enable advanced aerial data collection, automation, and real-time insights for efficient operations."
+          },
+          {
+            "id": 30,
+            "question": "What makes axldrone different from other drone companies?",
+            "answer": "axldrone provides end-to-end solutions combining high-performance drones, intelligent software, and analytics. Our focus on industrial use cases and customization sets us apart from generic drone providers."
+          },
+          {
+            "id": 31,
+            "question": "Does axldrone provide autonomous drone operations?",
+            "answer": "Yes, axldrone offers fully autonomous drone systems with AI-powered navigation, mission planning, and automated data capture for complex industrial environments."
+          },
+          {
+            "id": 32,
+            "question": "What software platforms are included with axldrone solutions?",
+            "answer": "Our ecosystem includes mission planning tools, fleet management systems, and advanced analytics dashboards that provide actionable insights from collected aerial data."
+          },
+          {
+            "id": 33,
+            "question": "Can axldrone solutions be customized for specific projects?",
+            "answer": "Absolutely. We design and configure drone systems based on project-specific requirements, including payload customization, flight parameters, and data processing workflows."
+          },
+          {
+            "id": 34,
+            "question": "How does axldrone ensure data accuracy and reliability?",
+            "answer": "We use high-precision sensors, advanced calibration techniques, and AI-based validation processes to ensure accurate, reliable, and consistent data outputs across all missions."
+          }
+        ]
+      },
+      {
+        "__component": "blocks.industry-logos-section",
+        "id": 11
+      }
+    ]
+  },
+  "software": {
+    "documentId": "zh04u3ifroodftzn2623p7wn",
+    "Blocks": [
+      {
+        "__component": "blocks.software-app-intro",
+        "id": 1,
+        "logoAlt": "App logo",
+        "appStoreLabel": "Get the app on",
+        "appStoreLink": "#",
+        "playStoreLink": "#",
+        "appStoreBadgeAlt": "Download on App Store",
+        "playStoreBadgeAlt": "Get it on Google Play",
+        "phoneImageAlt": "Phone mockup",
+        "backgroundMarqueeText": "THE PLATFORM",
+        "videoThumbnailAlt": "Platform video",
+        "videoPreviewLabel": "Take a Platform Tour",
+        "playIconAlt": "Play",
+        "platformTitle": "Redefining the Flying Experience ",
+        "platformDescription": "axlviman is a powerful mobile application designed to simplify and enhance drone operations. Built to elevate the user experience, it offers a comprehensive suite of features for planning, managing, and executing drone missions—whether you're a beginner or a seasoned operator. With integrated project tracking, flight planning tools, and real-time access to DGCA regulations and compliance guidelines, axlviman ensures safe, efficient, and fully compliant",
+        "videoUrl": "/images/home/story1.mp4",
+        "introLine": null
+      },
+      {
+        "__component": "blocks.software-audience-section",
+        "id": 1,
+        "heading": "Who Is It For?",
+        "description": "For individuals and teams seeking a smarter, more streamlined way to plan, manage, and execute drone missions with clarity, control, and confidence.",
+        "sideImageAlt": "Hand holding phone"
+      },
+      {
+        "__component": "blocks.software-page-features-section",
+        "id": 1,
+        "heading": "Features",
+        "description": null
+      },
+      {
+        "__component": "blocks.software-app-launch-banner",
+        "id": 1,
+        "title": "Axl Viman Is Now",
+        "highlight": "Available",
+        "extraText": "On",
+        "imageAlt": "Axl Viman Is Now Available On",
+        "appStoreLink": "#",
+        "playStoreLink": "#"
+      },
+      {
+        "__component": "blocks.split-reveal-section",
+        "id": 89,
+        "subHead": "",
+        "description": "",
+        "headlineText": null
+      },
+      {
+        "__component": "product.cta-banner-block",
+        "id": 19,
+        "titleLine1": "Ready To Get Started ",
+        "titleLine2": "With Axldrone",
+        "description": "Our team is ready to help you. Get in touch with us now!"
+      }
+    ]
+  }
+}
