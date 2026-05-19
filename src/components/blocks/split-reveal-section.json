@@ -9,15 +9,25 @@
   "attributes": {
     "subHead": {
       "type": "string",
-      "description": "Small heading above the animated line."
+      "conditions": {
+        "visible": {
+          "!=": [
+            {
+              "var": "isHeading"
+            },
+            false
+          ]
+        }
+      }
     },
     "headlineText": {
-      "type": "text",
-      "description": "Write the full headline in this one field. To highlight a phrase, wrap it in {curly braces}. Example: hey hello {iam} tony — or multiple highlights: We build {fast} and {scalable} products. Spaces are kept exactly as you type them."
+      "type": "text"
     },
     "description": {
-      "type": "text",
-      "description": "Optional supporting line below the main headline."
+      "type": "text"
+    },
+    "isHeading": {
+      "type": "boolean"
     }
   },
   "config": {}

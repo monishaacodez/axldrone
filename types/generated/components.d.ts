@@ -261,6 +261,7 @@ export interface BlocksSplitRevealSection extends Struct.ComponentSchema {
   attributes: {
     description: Schema.Attribute.Text;
     headlineText: Schema.Attribute.Text;
+    isHeading: Schema.Attribute.Boolean;
     subHead: Schema.Attribute.String;
   };
 }
