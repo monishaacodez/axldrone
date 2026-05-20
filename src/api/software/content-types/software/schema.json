@@ -1,25 +1,30 @@
 {
-  "kind": "singleType",
+  "kind": "collectionType",
   "collectionName": "softwares",
   "info": {
     "singularName": "software",
     "pluralName": "softwares",
-    "displayName": "Software"
+    "displayName": "Software",
+    "description": "Software landing pages. Each entry is one page (use slug for the URL). Blocks and SEO work the same as before."
   },
   "options": {
     "draftAndPublish": true
   },
   "pluginOptions": {},
   "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
     "title": {
       "type": "string",
-      "default": "Software",
-      "description": "Internal label for the entry."
+      "required": true
     },
     "seo": {
       "type": "component",
-      "repeatable": false,
-      "component": "shared.seo"
+      "component": "shared.seo",
+      "repeatable": false
     },
     "Blocks": {
       "type": "dynamiczone",

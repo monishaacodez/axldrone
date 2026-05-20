@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_support_categories",
+  "info": {
+    "displayName": "Support tab category",
+    "icon": "filter",
+    "description": "One tab on the Support listing page (e.g. Drones, Batteries). The Category key must match the Category key on each Support product below."
+  },
+  "options": {},
+  "attributes": {
+    "categoryKey": {
+      "type": "string",
+      "required": true,
+      "description": "Internal tab id (lowercase, use hyphens). Example: drones, batteries, power-systems."
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Tab label shown on the site (e.g. Drones)."
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_blocks_support_catalogs",
+  "info": {
+    "displayName": "Support — Product catalog",
+    "icon": "apps",
+    "description": "Tabbed product grid: add tab categories, then add each product card with its Detail page section (image, title, description, button, and full detail content)."
+  },
+  "options": {},
+  "attributes": {
+    "sectionNote": {
+      "type": "string",
+      "default": "",
+      "description": "Optional internal note for editors (not shown on the site)."
+    },
+    "categories": {
+      "type": "component",
+      "repeatable": true,
+      "component": "support.category",
+      "description": "Tabs above the grid (Category key + label). Order = tab order on the site."
+    },
+    "products": {
+      "type": "component",
+      "repeatable": true,
+      "component": "support.catalog-product",
+      "description": "Product cards in the grid. Each entry includes Card fields and a Detail page section for /support/{slug}."
+    }
+  },
+  "config": {}
+}

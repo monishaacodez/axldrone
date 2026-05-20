@@ -1,0 +1,47 @@
+{
+  "collectionName": "components_blocks_support_heroes",
+  "info": {
+    "displayName": "Support — Hero",
+    "icon": "picture",
+    "description": "Top banner with title, subtitle, and image. On detail pages, enable “Show back link” and set link text / URL."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Support",
+      "description": "Main page heading."
+    },
+    "subtitle": {
+      "type": "text",
+      "description": "Supporting line under the title."
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Hero image on the right."
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the hero image (decorative images can stay empty)."
+    },
+    "showBackLink": {
+      "type": "boolean",
+      "default": false,
+      "description": "Turn on for product detail pages to show a link back to the Support listing."
+    },
+    "backLinkText": {
+      "type": "string",
+      "default": "Back to listing",
+      "description": "Label for the back link (only when Show back link is on)."
+    },
+    "backLinkHref": {
+      "type": "string",
+      "default": "/support",
+      "description": "URL for the back link (only when Show back link is on)."
+    }
+  },
+  "config": {}
+}

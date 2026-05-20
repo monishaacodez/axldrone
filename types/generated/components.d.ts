@@ -33,7 +33,7 @@ export interface BlocksCtaSection extends Struct.ComponentSchema {
 export interface BlocksDroneCard extends Struct.ComponentSchema {
   collectionName: 'components_blocks_drone_cards';
   info: {
-    description: 'Reusable drone card with media, variants, and CTA links';
+    description: 'One drone product card. Card size (large or small) is set automatically from its position in the Our Drones list\u2014do not reorder unless you intend to change the layout.';
     displayName: 'Drone Card';
     icon: 'apps';
   };
@@ -45,8 +45,6 @@ export interface BlocksDroneCard extends Struct.ComponentSchema {
     theme: Schema.Attribute.Enumeration<['light', 'dark']> &
       Schema.Attribute.DefaultTo<'light'>;
     title: Schema.Attribute.String;
-    variant: Schema.Attribute.Enumeration<['large', 'small']> &
-      Schema.Attribute.DefaultTo<'small'>;
   };
 }
 
@@ -114,7 +112,7 @@ export interface BlocksNewsSection extends Struct.ComponentSchema {
 export interface BlocksOurDrones extends Struct.ComponentSchema {
   collectionName: 'components_blocks_our_drones';
   info: {
-    description: 'Section block containing a repeatable list of drone cards';
+    description: 'Homepage product grid. Card size is automatic from list order (see Drones field).';
     displayName: 'Our Drones';
     icon: 'grid';
   };
@@ -282,6 +280,68 @@ export interface BlocksStorySection extends Struct.ComponentSchema {
   };
 }
 
+export interface BlocksSupportCatalog extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_support_catalogs';
+  info: {
+    description: 'Tabbed product grid: add tab categories, then add each product card with its Detail page section (image, title, description, button, and full detail content).';
+    displayName: 'Support \u2014 Product catalog';
+    icon: 'apps';
+  };
+  attributes: {
+    categories: Schema.Attribute.Component<'support.category', true>;
+    products: Schema.Attribute.Component<'support.catalog-product', true>;
+    sectionNote: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface BlocksSupportHero extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_support_heroes';
+  info: {
+    description: 'Top banner with title, subtitle, and image. On detail pages, enable \u201CShow back link\u201D and set link text / URL.';
+    displayName: 'Support \u2014 Hero';
+    icon: 'picture';
+  };
+  attributes: {
+    backLinkHref: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/support'>;
+    backLinkText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Back to listing'>;
+    image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    showBackLink: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    subtitle: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Support'>;
+  };
+}
+
+export interface BlocksSupportProductShowcase extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_support_product_showcases';
+  info: {
+    description: 'Large product section on Support detail pages: title, description, watermark word, and product image.';
+    displayName: 'Support \u2014 Product showcase';
+    icon: 'layout';
+  };
+  attributes: {
+    backgroundWord: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface BlocksSupportResourcesSection extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_support_resources_sections';
+  info: {
+    description: 'List of manuals and documents on a Support product detail page.';
+    displayName: 'Support \u2014 Downloads list';
+    icon: 'file';
+  };
+  attributes: {
+    items: Schema.Attribute.Component<'support.resource-item', true>;
+  };
+}
+
 export interface BlocksTestimonialsSection extends Struct.ComponentSchema {
   collectionName: 'components_blocks_testimonials_sections';
   info: {
@@ -396,8 +456,7 @@ export interface HomeNewsItem extends Struct.ComponentSchema {
     button: Schema.Attribute.Component<'shared.button', false>;
     desc: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
-    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    link: Schema.Attribute.String;
+    imageAlt: Schema.Attribute.String;
     title: Schema.Attribute.String;
   };
 }
@@ -846,8 +905,6 @@ export interface SharedFooterSocialLink extends Struct.ComponentSchema {
   attributes: {
     ariaLabel: Schema.Attribute.String & Schema.Attribute.Required;
     icon: Schema.Attribute.Media<'images'>;
-    iconHeight: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<18>;
-    iconWidth: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<18>;
     url: Schema.Attribute.String & Schema.Attribute.DefaultTo<'#'>;
   };
 }
@@ -1002,6 +1059,111 @@ export interface SharedSlider extends Struct.ComponentSchema {
   };
 }
 
+export interface SupportCatalogProduct extends Struct.ComponentSchema {
+  collectionName: 'components_support_catalog_products';
+  info: {
+    description: 'One product in the Support grid: card (image, title, description, Download button) and the full detail page opened after Verify in the popup.';
+    displayName: 'Product card + detail page';
+    icon: 'grid';
+  };
+  attributes: {
+    cardDescription: Schema.Attribute.Text & Schema.Attribute.Required;
+    cardImage: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    cardImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    categoryKey: Schema.Attribute.String & Schema.Attribute.Required;
+    detailPage: Schema.Attribute.Component<
+      'support.product-detail-page',
+      false
+    > &
+      Schema.Attribute.Required;
+    downloadButtonLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Download'>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SupportCategory extends Struct.ComponentSchema {
+  collectionName: 'components_support_categories';
+  info: {
+    description: 'One tab on the Support listing page (e.g. Drones, Batteries). The Category key must match the Category key on each Support product below.';
+    displayName: 'Support tab category';
+    icon: 'filter';
+  };
+  attributes: {
+    categoryKey: Schema.Attribute.String & Schema.Attribute.Required;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SupportDownloadModal extends Struct.ComponentSchema {
+  collectionName: 'components_support_download_modals';
+  info: {
+    description: 'Content for the download popup on Support listing cards (left panel + form labels). Shown when a visitor clicks Download on a product card.';
+    displayName: 'Download popup';
+    icon: 'window';
+  };
+  attributes: {
+    emailLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Email*'>;
+    formHeading: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Enter Your Information'>;
+    formIntro: Schema.Attribute.Text;
+    mobileLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Mobile'>;
+    nameLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Name'>;
+    panelHeading: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<"We're Here to Help!">;
+    panelLogo: Schema.Attribute.Media<'images'>;
+    panelLogoAlt: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'AXL Drone'>;
+    panelText: Schema.Attribute.Text;
+    submitButtonText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Verify'>;
+  };
+}
+
+export interface SupportProductDetailPage extends Struct.ComponentSchema {
+  collectionName: 'components_support_product_detail_pages';
+  info: {
+    description: 'Content shown after the visitor clicks Download \u2192 Verify on the card. Matches /support/{slug}: hero, product showcase, downloads list, and footer CTA.';
+    displayName: 'Detail page';
+    icon: 'file';
+  };
+  attributes: {
+    backgroundWord: Schema.Attribute.String;
+    backLinkHref: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/support'>;
+    backLinkText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Back to listing'>;
+    ctaBanner: Schema.Attribute.Component<'product.cta-banner-block', false>;
+    downloads: Schema.Attribute.Component<'support.resource-item', true>;
+    heroImage: Schema.Attribute.Media<'images'>;
+    heroSubtitle: Schema.Attribute.Text;
+    heroTitle: Schema.Attribute.String;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    showBackLink: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    showcaseDescription: Schema.Attribute.Text;
+    showcaseImage: Schema.Attribute.Media<'images'>;
+    showcaseImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    showcaseTitle: Schema.Attribute.String;
+  };
+}
+
+export interface SupportResourceItem extends Struct.ComponentSchema {
+  collectionName: 'components_support_resource_items';
+  info: {
+    description: 'One downloadable file row on a Support product detail page.';
+    displayName: 'Download resource';
+    icon: 'file';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    externalLink: Schema.Attribute.String;
+    file: Schema.Attribute.Media<'files' | 'images'>;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
@@ -1022,6 +1184,10 @@ declare module '@strapi/strapi' {
       'blocks.solutions-section': BlocksSolutionsSection;
       'blocks.split-reveal-section': BlocksSplitRevealSection;
       'blocks.story-section': BlocksStorySection;
+      'blocks.support-catalog': BlocksSupportCatalog;
+      'blocks.support-hero': BlocksSupportHero;
+      'blocks.support-product-showcase': BlocksSupportProductShowcase;
+      'blocks.support-resources-section': BlocksSupportResourcesSection;
       'blocks.testimonials-section': BlocksTestimonialsSection;
       'component-page.icon-feature-item': ComponentPageIconFeatureItem;
       'component-page.intro-section': ComponentPageIntroSection;
@@ -1068,6 +1234,11 @@ declare module '@strapi/strapi' {
       'shared.rich-text': SharedRichText;
       'shared.seo': SharedSeo;
       'shared.slider': SharedSlider;
+      'support.catalog-product': SupportCatalogProduct;
+      'support.category': SupportCategory;
+      'support.download-modal': SupportDownloadModal;
+      'support.product-detail-page': SupportProductDetailPage;
+      'support.resource-item': SupportResourceItem;
     }
   }
 }

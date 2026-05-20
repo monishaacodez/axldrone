@@ -16,6 +16,10 @@
     "seed:component-page:oneview": "node ./scripts/seed-component-page-oneview.js",
     "seed:home:static": "node ./scripts/seed-home-static-defaults.js",
     "seed:software:static": "node ./scripts/seed-software-static-defaults.js",
+    "seed:support:static": "node ./scripts/seed-support-static.js",
+    "seed:support:permissions": "node ./scripts/seed-support-permissions.js",
+    "migrate:software:collection": "node ./scripts/migrate-software-single-to-collection.js",
+    "fix:software:slug": "node ./scripts/ensure-software-admin-layout-run.js",
     "seed:footer:menu": "node ./scripts/seed-footer-menu-wireframe.js",
     "migrate:highlight-markers": "node ./scripts/migrate-highlight-markers.js",
     "start": "strapi start",
@@ -34,6 +38,7 @@
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.0.0",
+    "strapi-plugin-config-sync": "^3.2.0",
     "strapi-plugin-populate-deep": "^3.0.1",
     "styled-components": "^6.0.0"
   },

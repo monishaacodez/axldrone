@@ -1,0 +1,61 @@
+{
+  "collectionName": "components_support_download_modals",
+  "info": {
+    "displayName": "Download popup",
+    "icon": "window",
+    "description": "Content for the download popup on Support listing cards (left panel + form labels). Shown when a visitor clicks Download on a product card."
+  },
+  "options": {},
+  "attributes": {
+    "panelLogo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Logo on the left side of the popup."
+    },
+    "panelLogoAlt": {
+      "type": "string",
+      "default": "AXL Drone",
+      "description": "Alt text for the popup logo."
+    },
+    "panelHeading": {
+      "type": "string",
+      "default": "We're Here to Help!",
+      "description": "Large heading on the left panel."
+    },
+    "panelText": {
+      "type": "text",
+      "description": "Short paragraph under the heading on the left panel."
+    },
+    "formHeading": {
+      "type": "string",
+      "default": "Enter Your Information",
+      "description": "Heading above the form fields."
+    },
+    "formIntro": {
+      "type": "text",
+      "description": "Short text under the form heading."
+    },
+    "nameLabel": {
+      "type": "string",
+      "default": "Name",
+      "description": "Placeholder / label for the name field."
+    },
+    "emailLabel": {
+      "type": "string",
+      "default": "Email*",
+      "description": "Placeholder / label for the email field."
+    },
+    "mobileLabel": {
+      "type": "string",
+      "default": "Mobile",
+      "description": "Placeholder / label for the mobile field."
+    },
+    "submitButtonText": {
+      "type": "string",
+      "default": "Verify",
+      "description": "Text on the submit button (opens the product detail page)."
+    }
+  },
+  "config": {}
+}

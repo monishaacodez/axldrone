@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_blocks_support_product_showcases",
+  "info": {
+    "displayName": "Support — Product showcase",
+    "icon": "layout",
+    "description": "Large product section on Support detail pages: title, description, watermark word, and product image."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "description": "Product name (large heading). Leave empty to use the Support product title."
+    },
+    "description": {
+      "type": "text",
+      "description": "Long product description beside the image."
+    },
+    "backgroundWord": {
+      "type": "string",
+      "description": "Large watermark text behind the section (e.g. PEREGRINE)."
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Product image. Leave empty to use the default site image."
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the product image."
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,43 @@
+{
+  "kind": "singleType",
+  "collectionName": "supports",
+  "info": {
+    "singularName": "support",
+    "pluralName": "supports",
+    "displayName": "Support",
+    "description": "Support listing page (/support): hero, tabs, product cards (with nested detail pages), download popup, and footer CTA."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Support",
+      "description": "Admin label for this page."
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "description": "SEO for the Support listing page (/support)."
+    },
+    "downloadModal": {
+      "type": "component",
+      "repeatable": false,
+      "component": "support.download-modal",
+      "required": false,
+      "description": "Download popup shown when visitors click Download on a product card (not part of the page builder blocks)."
+    },
+    "Blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "blocks.support-hero",
+        "blocks.support-catalog",
+        "product.cta-banner-block"
+      ],
+      "description": "Page sections in order: Hero, Product catalog (tabs), then CTA banner."
+    }
+  }
+}

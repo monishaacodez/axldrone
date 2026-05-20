@@ -769,9 +769,10 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiSoftwareSoftware extends Struct.SingleTypeSchema {
+export interface ApiSoftwareSoftware extends Struct.CollectionTypeSchema {
   collectionName: 'softwares';
   info: {
+    description: 'Software landing pages. Each entry is one page (use slug for the URL). Blocks and SEO work the same as before.';
     displayName: 'Software';
     pluralName: 'softwares';
     singularName: 'software';
@@ -801,7 +802,89 @@ export interface ApiSoftwareSoftware extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
-    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Software'>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSupportItemSupportItem extends Struct.CollectionTypeSchema {
+  collectionName: 'support_items';
+  info: {
+    description: 'One support product: shown in the tabbed grid on /support and has its own detail page at /support/{slug}.';
+    displayName: 'Support product';
+    pluralName: 'support-items';
+    singularName: 'support-item';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'blocks.support-hero',
+        'blocks.support-product-showcase',
+        'blocks.support-resources-section',
+        'product.cta-banner-block',
+      ]
+    >;
+    cardDescription: Schema.Attribute.Text;
+    cardImage: Schema.Attribute.Media<'images'>;
+    cardImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    categoryKey: Schema.Attribute.String & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::support-item.support-item'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSupportSupport extends Struct.SingleTypeSchema {
+  collectionName: 'supports';
+  info: {
+    description: 'Support listing page (/support): hero, tabs, product cards (with nested detail pages), download popup, and footer CTA.';
+    displayName: 'Support';
+    pluralName: 'supports';
+    singularName: 'support';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'blocks.support-hero',
+        'blocks.support-catalog',
+        'product.cta-banner-block',
+      ]
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    downloadModal: Schema.Attribute.Component<'support.download-modal', false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::support.support'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Support'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1328,6 +1411,8 @@ declare module '@strapi/strapi' {
       'api::home.home': ApiHomeHome;
       'api::product.product': ApiProductProduct;
       'api::software.software': ApiSoftwareSoftware;
+      'api::support-item.support-item': ApiSupportItemSupportItem;
+      'api::support.support': ApiSupportSupport;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

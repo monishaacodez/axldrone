@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_support_resource_items",
+  "info": {
+    "displayName": "Download resource",
+    "icon": "file",
+    "description": "One downloadable file row on a Support product detail page."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "description": "Resource title (e.g. User Manual)."
+    },
+    "description": {
+      "type": "text",
+      "description": "Short description shown under the title."
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files", "images"],
+      "description": "Upload a PDF or document. Used when External link is empty."
+    },
+    "externalLink": {
+      "type": "string",
+      "description": "Optional full URL or site path (e.g. /documents/manual.pdf). Overrides the uploaded file when set."
+    },
+    "openInNewTab": {
+      "type": "boolean",
+      "default": true,
+      "description": "Open the download in a new browser tab."
+    }
+  },
+  "config": {}
+}
