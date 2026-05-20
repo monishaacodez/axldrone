@@ -20,53 +20,56 @@
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images", "files", "videos"]
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
     },
     "siteDescription": {
       "type": "text",
       "required": true
     },
-    "defaultSeo": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.seo"
-    },
     "headerLogo": {
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "headerMenu": {
       "type": "component",
-      "repeatable": true,
-      "component": "shared.menu-item"
+      "component": "shared.menu-item",
+      "repeatable": true
     },
     "headerUtilityButtons": {
       "type": "component",
-      "repeatable": true,
-      "component": "shared.button"
+      "component": "shared.button",
+      "repeatable": true
     },
     "footerLogo": {
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "footerColumns": {
       "type": "component",
-      "repeatable": true,
-      "component": "navigation.footer-column"
+      "component": "navigation.footer-column",
+      "repeatable": true
     },
     "footerMiddle": {
       "type": "component",
-      "repeatable": false,
-      "component": "shared.footer-middle"
+      "component": "shared.footer-middle",
+      "repeatable": false
     },
     "footerBottom": {
       "type": "component",
-      "repeatable": false,
-      "component": "shared.footer-bottom"
+      "component": "shared.footer-bottom",
+      "repeatable": false
     }
   }
 }

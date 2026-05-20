@@ -27,7 +27,8 @@
       "type": "text"
     },
     "isHeading": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
     }
   },
   "config": {}

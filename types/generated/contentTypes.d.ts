@@ -645,7 +645,6 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    defaultSeo: Schema.Attribute.Component<'shared.seo', false>;
     favicon: Schema.Attribute.Media<'images' | 'files' | 'videos'>;
     footerBottom: Schema.Attribute.Component<'shared.footer-bottom', false>;
     footerColumns: Schema.Attribute.Component<'navigation.footer-column', true>;
