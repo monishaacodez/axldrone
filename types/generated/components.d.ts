@@ -771,6 +771,7 @@ export interface SharedButton extends Struct.ComponentSchema {
     icon: 'cursor';
   };
   attributes: {
+    IsType: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     link: Schema.Attribute.String;
     openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     text: Schema.Attribute.String & Schema.Attribute.Required;
@@ -789,8 +790,6 @@ export interface SharedFooterAwardBadge extends Struct.ComponentSchema {
   attributes: {
     altText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     image: Schema.Attribute.Media<'images'>;
-    imageHeight: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<78>;
-    imageWidth: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<59>;
     titleText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }

@@ -20,14 +20,6 @@
       "multiple": false,
       "required": false,
       "allowedTypes": ["images"]
-    },
-    "iconWidth": {
-      "type": "integer",
-      "default": 18
-    },
-    "iconHeight": {
-      "type": "integer",
-      "default": 18
     }
   },
   "config": {}

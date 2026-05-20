@@ -20,14 +20,6 @@
     "titleText": {
       "type": "string",
       "default": ""
-    },
-    "imageWidth": {
-      "type": "integer",
-      "default": 59
-    },
-    "imageHeight": {
-      "type": "integer",
-      "default": 78
     }
   },
   "config": {}

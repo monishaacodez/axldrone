@@ -16,6 +16,16 @@
     },
     "type": {
       "type": "enumeration",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "IsType"
+            },
+            true
+          ]
+        }
+      },
       "default": "link",
       "enum": [
         "border-btn",
@@ -24,6 +34,10 @@
       ]
     },
     "openInNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "IsType": {
       "type": "boolean",
       "default": false
     }
