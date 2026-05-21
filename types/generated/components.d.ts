@@ -308,24 +308,6 @@ export interface ComponentPageIconFeatureItem extends Struct.ComponentSchema {
   };
 }
 
-export interface ComponentPageIntroSection extends Struct.ComponentSchema {
-  collectionName: 'components_component_page_intro_sections';
-  info: {
-    description: 'Section header copy plus up to two optional images (media + alt). Text can be saved without images; the site hides empty image slots.';
-    displayName: 'Component intro (heading + two images)';
-    icon: 'layout';
-  };
-  attributes: {
-    description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
-    heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    imageLeft: Schema.Attribute.Media<'images'>;
-    imageLeftAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    imageRight: Schema.Attribute.Media<'images'>;
-    imageRightAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    subHead: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-  };
-}
-
 export interface HomeBanner extends Struct.ComponentSchema {
   collectionName: 'components_home_banners';
   info: {
@@ -599,6 +581,24 @@ export interface ProductIconFeatureItem extends Struct.ComponentSchema {
   };
   attributes: {
     icons: Schema.Attribute.Component<'shared.icons-list', true>;
+  };
+}
+
+export interface ProductIntroSection extends Struct.ComponentSchema {
+  collectionName: 'components_product_intro_sections';
+  info: {
+    description: 'Section header copy plus up to two optional images (media + alt). Text can be saved without images; the site hides empty image slots.';
+    displayName: 'Component intro (heading + two images)';
+    icon: 'layout';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageLeft: Schema.Attribute.Media<'images'>;
+    imageLeftAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageRight: Schema.Attribute.Media<'images'>;
+    imageRightAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    subHead: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
@@ -1060,7 +1060,6 @@ declare module '@strapi/strapi' {
       'blocks.story-section': BlocksStorySection;
       'blocks.testimonials-section': BlocksTestimonialsSection;
       'component-page.icon-feature-item': ComponentPageIconFeatureItem;
-      'component-page.intro-section': ComponentPageIntroSection;
       'home.banner': HomeBanner;
       'home.drone-component-item': HomeDroneComponentItem;
       'home.faq-item': HomeFaqItem;
@@ -1078,6 +1077,7 @@ declare module '@strapi/strapi' {
       'product.cta-banner-block': ProductCtaBannerBlock;
       'product.feature-split-row': ProductFeatureSplitRow;
       'product.icon-feature-item': ProductIconFeatureItem;
+      'product.intro-section': ProductIntroSection;
       'product.logo-slide-item': ProductLogoSlideItem;
       'product.logo-slider-section': ProductLogoSliderSection;
       'product.mini-hero': ProductMiniHero;
