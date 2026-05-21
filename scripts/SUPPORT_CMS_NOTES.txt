@@ -1,20 +1,21 @@
 Support CMS (Strapi)
 ====================
 
-Content types
--------------
-1. Support (single type) — /support listing
-   - SEO
-   - Download popup (fixed field — not in Blocks)
-   - Blocks:
-     • Support — Hero
-     • Support — Product catalog  ← tabs + ALL product cards here
-     • Bottom CTA banner
+Content type
+------------
+Support (single type) — /support listing and all product detail pages
 
-2. Support product (collection) — optional legacy; prefer catalog products below.
+Fields
+------
+- SEO
+- Download popup (fixed field — not in Blocks)
+- Blocks:
+  • Support — Hero
+  • Support — Product catalog  ← tabs + ALL product cards here
+  • Bottom CTA banner
 
-Product catalog block (main editor workflow)
---------------------------------------------
+Product catalog block (editor workflow)
+---------------------------------------
 Open Support → Blocks → “Support — Product catalog”:
 
 A) Categories (tabs)

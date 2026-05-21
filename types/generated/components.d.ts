@@ -1086,7 +1086,7 @@ export interface SupportCatalogProduct extends Struct.ComponentSchema {
 export interface SupportCategory extends Struct.ComponentSchema {
   collectionName: 'components_support_categories';
   info: {
-    description: 'One tab on the Support listing page (e.g. Drones, Batteries). The Category key must match the Category key on each Support product below.';
+    description: 'One tab on the Support listing page (e.g. Drones, Batteries). The Category key must match the Category key on each catalog product in this block.';
     displayName: 'Support tab category';
     icon: 'filter';
   };

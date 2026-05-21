@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Public GET access for Support single type and Support products collection.
+ * Public GET access for Support single type.
  * Run: cd axldrone && npm run seed:support:permissions
  */
 
@@ -14,10 +14,7 @@ async function ensurePublicSupportPermissions(strapi) {
     return;
   }
 
-  const targets = [
-    ['api::support.support', ['find']],
-    ['api::support-item.support-item', ['find', 'findOne']],
-  ];
+  const targets = [['api::support.support', ['find']]];
 
   for (const [uid, actions] of targets) {
     for (const action of actions) {

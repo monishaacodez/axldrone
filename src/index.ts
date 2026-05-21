@@ -335,11 +335,7 @@ async function ensurePublicSupportReadPermissions(strapi: Core.Strapi) {
   });
   if (!publicRole?.id) return;
 
-  const actions = [
-    "api::support.support.find",
-    "api::support-item.support-item.find",
-    "api::support-item.support-item.findOne",
-  ];
+  const actions = ["api::support.support.find"];
 
   for (const action of actions) {
     const existing = await strapi.query("plugin::users-permissions.permission").findOne({

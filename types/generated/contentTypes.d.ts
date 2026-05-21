@@ -810,49 +810,6 @@ export interface ApiSoftwareSoftware extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiSupportItemSupportItem extends Struct.CollectionTypeSchema {
-  collectionName: 'support_items';
-  info: {
-    description: 'One support product: shown in the tabbed grid on /support and has its own detail page at /support/{slug}.';
-    displayName: 'Support product';
-    pluralName: 'support-items';
-    singularName: 'support-item';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    Blocks: Schema.Attribute.DynamicZone<
-      [
-        'blocks.support-hero',
-        'blocks.support-product-showcase',
-        'blocks.support-resources-section',
-        'product.cta-banner-block',
-      ]
-    >;
-    cardDescription: Schema.Attribute.Text;
-    cardImage: Schema.Attribute.Media<'images'>;
-    cardImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    categoryKey: Schema.Attribute.String & Schema.Attribute.Required;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::support-item.support-item'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    seo: Schema.Attribute.Component<'shared.seo', false>;
-    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
 export interface ApiSupportSupport extends Struct.SingleTypeSchema {
   collectionName: 'supports';
   info: {
@@ -1410,7 +1367,6 @@ declare module '@strapi/strapi' {
       'api::home.home': ApiHomeHome;
       'api::product.product': ApiProductProduct;
       'api::software.software': ApiSoftwareSoftware;
-      'api::support-item.support-item': ApiSupportItemSupportItem;
       'api::support.support': ApiSupportSupport;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

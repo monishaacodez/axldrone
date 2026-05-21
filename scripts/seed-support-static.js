@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Seeds Support single type + Support products from frontend static data.
+ * Seeds Support single type (catalog products + nested detail pages).
  * Run: cd axldrone && npm run seed:support:static
  */
 
@@ -214,49 +214,6 @@ function buildSupportSinglePayload() {
   };
 }
 
-function buildSupportItemPayload(item, categoryKey) {
-  return {
-    title: item.title,
-    slug: item.slug,
-    categoryKey,
-    cardDescription: item.cardDescription,
-    cardImageAlt: item.title,
-    Blocks: [
-      {
-        __component: 'blocks.support-hero',
-        title: 'Support',
-        subtitle:
-          'Find the right components, systems, and solutions to power your drone operations.',
-        showBackLink: true,
-        backLinkText: 'Back to listing',
-        backLinkHref: '/support',
-      },
-      {
-        __component: 'blocks.support-product-showcase',
-        title: item.title,
-        description: item.detailDescription,
-        backgroundWord: item.backgroundWord,
-        imageAlt: item.title,
-      },
-      {
-        __component: 'blocks.support-resources-section',
-        items: DEFAULT_DOWNLOADS,
-      },
-      {
-        __component: 'product.cta-banner-block',
-        titleLine1: 'Ready To Get Started ',
-        titleLine2: 'With Axldrone',
-        description: 'Our team is ready to help you. Get in touch with us now!',
-        button: {
-          text: 'Request a Quote',
-          link: '#',
-          openInNewTab: false,
-        },
-      },
-    ],
-  };
-}
-
 async function upsertSupportSingle(strapi, data) {
   const uid = 'api::support.support';
   const existing = await strapi.db.query(uid).findOne({ where: {} });
@@ -275,26 +232,6 @@ async function upsertSupportSingle(strapi, data) {
   return created.documentId;
 }
 
-async function upsertSupportItem(strapi, data) {
-  const uid = 'api::support-item.support-item';
-  const slug = data.slug;
-  const rows = await strapi.db.query(uid).findMany({ where: { slug } });
-  const row = rows[0];
-  if (row?.documentId) {
-    await strapi.documents(uid).update({
-      documentId: row.documentId,
-      data,
-      status: 'published',
-    });
-    return row.documentId;
-  }
-  const created = await strapi.documents(uid).create({
-    data,
-    status: 'published',
-  });
-  return created.documentId;
-}
-
 async function main() {
   const { createStrapi, compileStrapi } = require('@strapi/strapi');
   const appContext = await compileStrapi();
@@ -304,18 +241,8 @@ async function main() {
   try {
     console.log('Seeding Support single type…');
     await upsertSupportSingle(app, buildSupportSinglePayload());
-
-    let count = 0;
-    for (const [categoryKey, items] of Object.entries(ITEMS_BY_TAB)) {
-      for (const item of items) {
-        await upsertSupportItem(app, buildSupportItemPayload(item, categoryKey));
-        count += 1;
-        console.log(`  • ${item.slug} (${categoryKey})`);
-      }
-    }
-    console.log(
-      `Done. Published Support page with ${buildCatalogProducts().length} catalog products (+ ${count} legacy Support product entries).`,
-    );
+    const productCount = buildCatalogProducts().length;
+    console.log(`Done. Published Support page with ${productCount} catalog product(s).`);
     console.log('Run: npm run seed:support:permissions — then restart Strapi develop.');
   } finally {
     await app.destroy();

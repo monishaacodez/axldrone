@@ -3,7 +3,7 @@
   "info": {
     "displayName": "Support tab category",
     "icon": "filter",
-    "description": "One tab on the Support listing page (e.g. Drones, Batteries). The Category key must match the Category key on each Support product below."
+    "description": "One tab on the Support listing page (e.g. Drones, Batteries). The Category key must match the Category key on each catalog product in this block."
   },
   "options": {},
   "attributes": {
