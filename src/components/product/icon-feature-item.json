@@ -7,20 +7,10 @@
   },
   "options": {},
   "attributes": {
-    "title": {
-      "type": "string",
-      "required": true
-    },
-    "icon": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "iconAlt": {
-      "type": "string"
+    "icons": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.icons-list"
     }
   },
   "config": {}

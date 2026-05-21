@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_additional_css",
+  "info": {
+    "name": "Additional CSS",
+    "icon": "palette",
+    "displayName": "Additional CSS",
+    "description": "Extra CSS for advanced use cases (e.g. custom styles, themes, or A/B testing)."
+  },
+  "options": {},
+  "attributes": {
+    "customCSS": {
+      "type": "text",
+      "description": "Custom CSS to be injected into the page (e.g. for advanced styling or A/B testing scenarios)."
+    }
+  }
+}
+
+

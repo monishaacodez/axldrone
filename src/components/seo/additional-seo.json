@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_additional_seo",
+  "info": {
+    "name": "Additional SEO",
+    "icon": "search-plus",
+    "displayName": "Additional SEO",
+    "description": "Extra SEO fields for advanced use cases (e.g. custom meta tags, JSON-LD, or A/B testing)."
+  },
+  "options": {},
+  "attributes": {
+    "jsonLD": {
+      "type": "text",
+      "description": "Custom JSON-LD structured data to include in the page head for rich search results (e.g. product schema, breadcrumbs, etc.). Must be valid JSON."
+    }
+  }
+}

@@ -582,51 +582,40 @@ export interface ApiComponentPageComponentPage
     draftAndPublish: true;
   };
   attributes: {
-    brochureCta: Schema.Attribute.Component<'product.brochure-cta', false>;
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'product.mini-hero',
+        'component-page.intro-section',
+        'product.icon-feature-item',
+        'product.split-reveal-block',
+        'product.showcase-section',
+        'product.use-cases-section',
+        'product.specifications-section',
+        'product.brochure-cta',
+        'product.cta-banner-block',
+        'product.logo-slider-section',
+      ]
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    ctaBanner: Schema.Attribute.Component<'product.cta-banner-block', false>;
-    hero: Schema.Attribute.Component<'product.mini-hero', false>;
-    iconFeatures: Schema.Attribute.Component<
-      'component-page.icon-feature-item',
-      true
-    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::component-page.component-page'
     > &
       Schema.Attribute.Private;
-    logoSlider: Schema.Attribute.Component<
-      'product.logo-slider-section',
-      false
-    >;
     metaKeywords: Schema.Attribute.Text &
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 500;
       }>;
-    pageIntro: Schema.Attribute.Component<
-      'component-page.intro-section',
-      false
-    >;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
-    showcase: Schema.Attribute.Component<'product.showcase-section', false>;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
-    specifications: Schema.Attribute.Component<
-      'product.specifications-section',
-      false
-    >;
-    splitReveal: Schema.Attribute.Component<
-      'product.split-reveal-block',
-      false
-    >;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    useCases: Schema.Attribute.Component<'product.use-cases-section', false>;
   };
 }
 
@@ -724,48 +713,42 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    brochureCta: Schema.Attribute.Component<'product.brochure-cta', false>;
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'product.mini-hero',
+        'product.icon-feature-item',
+        'product.split-reveal-block',
+        'product.showcase-section',
+        'product.feature-split-row',
+        'product.use-cases-section',
+        'product.specifications-section',
+        'product.brochure-cta',
+        'product.cta-banner-block',
+        'product.logo-slider-section',
+        'seo.additional-seo',
+        'style.custom-css',
+      ]
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    ctaBanner: Schema.Attribute.Component<'product.cta-banner-block', false>;
-    featureSplitRows: Schema.Attribute.Component<
-      'product.feature-split-row',
-      true
-    >;
-    hero: Schema.Attribute.Component<'product.mini-hero', false>;
-    iconFeatures: Schema.Attribute.Component<'product.icon-feature-item', true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::product.product'
     > &
       Schema.Attribute.Private;
-    logoSlider: Schema.Attribute.Component<
-      'product.logo-slider-section',
-      false
-    >;
     metaKeywords: Schema.Attribute.Text &
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 500;
       }>;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
-    showcase: Schema.Attribute.Component<'product.showcase-section', false>;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
-    specifications: Schema.Attribute.Component<
-      'product.specifications-section',
-      false
-    >;
-    splitReveal: Schema.Attribute.Component<
-      'product.split-reveal-block',
-      false
-    >;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    useCases: Schema.Attribute.Component<'product.use-cases-section', false>;
   };
 }
 
