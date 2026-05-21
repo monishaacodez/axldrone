@@ -598,9 +598,7 @@ export interface ProductIconFeatureItem extends Struct.ComponentSchema {
     icon: 'grid';
   };
   attributes: {
-    icon: Schema.Attribute.Media<'images'>;
-    iconAlt: Schema.Attribute.String;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
+    icons: Schema.Attribute.Component<'shared.icons-list', true>;
   };
 }
 
@@ -763,6 +761,19 @@ export interface ProductView360Config extends Struct.ComponentSchema {
   };
 }
 
+export interface SeoAdditionalSeo extends Struct.ComponentSchema {
+  collectionName: 'components_shared_additional_seo';
+  info: {
+    description: 'Extra SEO fields for advanced use cases (e.g. custom meta tags, JSON-LD, or A/B testing).';
+    displayName: 'Additional SEO';
+    icon: 'search-plus';
+    name: 'Additional SEO';
+  };
+  attributes: {
+    jsonLD: Schema.Attribute.Text;
+  };
+}
+
 export interface SharedButton extends Struct.ComponentSchema {
   collectionName: 'components_shared_buttons';
   info: {
@@ -846,9 +857,21 @@ export interface SharedFooterSocialLink extends Struct.ComponentSchema {
   attributes: {
     ariaLabel: Schema.Attribute.String & Schema.Attribute.Required;
     icon: Schema.Attribute.Media<'images'>;
-    iconHeight: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<18>;
-    iconWidth: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<18>;
     url: Schema.Attribute.String & Schema.Attribute.DefaultTo<'#'>;
+  };
+}
+
+export interface SharedIconsList extends Struct.ComponentSchema {
+  collectionName: 'components_product_icon_feature_items_list';
+  info: {
+    description: 'One item in the icon feature row under the hero. Each entry is a small card with an icon and label.';
+    displayName: 'Icons';
+    icon: 'grid';
+  };
+  attributes: {
+    icon: Schema.Attribute.Media<'images'>;
+    iconAlt: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -1002,6 +1025,19 @@ export interface SharedSlider extends Struct.ComponentSchema {
   };
 }
 
+export interface StyleCustomCss extends Struct.ComponentSchema {
+  collectionName: 'components_shared_additional_css';
+  info: {
+    description: 'Extra CSS for advanced use cases (e.g. custom styles, themes, or A/B testing).';
+    displayName: 'Additional CSS';
+    icon: 'palette';
+    name: 'Additional CSS';
+  };
+  attributes: {
+    customCSS: Schema.Attribute.Text;
+  };
+}
+
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
@@ -1053,11 +1089,13 @@ declare module '@strapi/strapi' {
       'product.use-case-card': ProductUseCaseCard;
       'product.use-cases-section': ProductUseCasesSection;
       'product.view-360-config': ProductView360Config;
+      'seo.additional-seo': SeoAdditionalSeo;
       'shared.button': SharedButton;
       'shared.footer-award-badge': SharedFooterAwardBadge;
       'shared.footer-bottom': SharedFooterBottom;
       'shared.footer-middle': SharedFooterMiddle;
       'shared.footer-social-link': SharedFooterSocialLink;
+      'shared.icons-list': SharedIconsList;
       'shared.media': SharedMedia;
       'shared.mega-product-teaser': SharedMegaProductTeaser;
       'shared.menu-item': SharedMenuItem;
@@ -1068,6 +1106,7 @@ declare module '@strapi/strapi' {
       'shared.rich-text': SharedRichText;
       'shared.seo': SharedSeo;
       'shared.slider': SharedSlider;
+      'style.custom-css': StyleCustomCss;
     }
   }
 }
