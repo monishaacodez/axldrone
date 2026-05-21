@@ -51,6 +51,7 @@
       "type": "dynamiczone",
       "components": [
         "product.mini-hero",
+        "product.intro-section",
         "product.icon-feature-item",
         "product.split-reveal-block",
         "product.showcase-section",
