@@ -34,13 +34,13 @@
       "component": "shared.seo",
       "description": "Search and social metadata."
     },
-   
+
     "Blocks": {
       "type": "dynamiczone",
       "components": [
         "product.mini-hero",
         "component-page.intro-section",
-        "component-page.icon-feature-item",
+        "product.icon-feature-item",
         "product.split-reveal-block",
         "product.showcase-section",
         "product.use-cases-section",
