@@ -34,65 +34,22 @@
       "component": "shared.seo",
       "description": "Search and social metadata."
     },
-    "hero": {
-      "type": "component",
-      "repeatable": false,
-      "component": "product.mini-hero",
-      "description": "Top banner (MiniSubBanner). Leave empty to hide the hero on the site."
-    },
-    "pageIntro": {
-      "type": "component",
-      "repeatable": false,
-      "component": "component-page.intro-section",
-      "description": "Heading block plus two images under the hero."
-    },
-    "iconFeatures": {
-      "type": "component",
-      "repeatable": true,
-      "component": "component-page.icon-feature-item",
-      "description": "Icon + title feature grid (media icons only)."
-    },
-    "splitReveal": {
-      "type": "component",
-      "repeatable": false,
-      "component": "product.split-reveal-block",
-      "description": "Animated headline with optional highlighted phrase."
-    },
-    "showcase": {
-      "type": "component",
-      "repeatable": false,
-      "component": "product.showcase-section",
-      "description": "360° viewer block."
-    },
-    "useCases": {
-      "type": "component",
-      "repeatable": false,
-      "component": "product.use-cases-section",
-      "description": "Featured use case and supporting cards."
-    },
-    "specifications": {
-      "type": "component",
-      "repeatable": false,
-      "component": "product.specifications-section",
-      "description": "Grouped specification rows."
-    },
-    "brochureCta": {
-      "type": "component",
-      "repeatable": false,
-      "component": "product.brochure-cta",
-      "description": "Brochure thumbnail (media), PDF URL, download button."
-    },
-    "ctaBanner": {
-      "type": "component",
-      "repeatable": false,
-      "component": "product.cta-banner-block",
-      "description": "Wide CTA banner before the logo strip."
-    },
-    "logoSlider": {
-      "type": "component",
-      "repeatable": false,
-      "component": "product.logo-slider-section",
-      "description": "Partner logos (each entry: media image + alt)."
+   
+    "Blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "product.mini-hero",
+        "component-page.intro-section",
+        "component-page.icon-feature-item",
+        "product.split-reveal-block",
+        "product.showcase-section",
+        "product.use-cases-section",
+        "product.specifications-section",
+        "product.brochure-cta",
+        "product.cta-banner-block",
+        "product.logo-slider-section"
+      ],
+      "description": "Optional flexible content blocks to add anywhere in the page (e.g. for custom sections, embeds, or A/B testing)."
     }
   }
 }
