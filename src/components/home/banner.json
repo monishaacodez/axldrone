@@ -3,7 +3,7 @@
   "info": {
     "displayName": "Home Banner",
     "icon": "picture",
-    "description": "Homepage hero with optional video background, media, and CTAs"
+    "description": "Homepage hero: background image (overrides video when set), optional video URL, title, copy, and CTAs."
   },
   "options": {},
   "attributes": {
@@ -15,18 +15,20 @@
       "description": "Hero subtitle (plain text)."
     },
     "backgroundVideoUrl": {
-      "type": "string"
+      "type": "string",
+      "description": "Background video URL. Used only when Background image is empty."
     },
-    "droneImage": {
+    "backgroundImage": {
       "type": "media",
       "multiple": false,
       "allowedTypes": ["images"],
-      "required": false
+      "required": false,
+      "description": "Hero background image. When set, replaces the background video for this slide."
     },
-    "droneImageAlt": {
+    "backgroundImageAlt": {
       "type": "string",
       "default": "",
-      "description": "Alt text for the hero drone image (or Media Library alternative text as fallback on the frontend)."
+      "description": "Alt text for the background image (Media Library alternative text is used as fallback on the frontend)."
     },
     "buttons": {
       "type": "component",

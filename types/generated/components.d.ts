@@ -389,16 +389,17 @@ export interface ComponentPageIntroSection extends Struct.ComponentSchema {
 export interface HomeBanner extends Struct.ComponentSchema {
   collectionName: 'components_home_banners';
   info: {
-    description: 'Homepage hero with optional video background, media, and CTAs';
+    description: 'Homepage hero: background image (overrides video when set), optional video URL, title, copy, and CTAs.';
     displayName: 'Home Banner';
     icon: 'picture';
   };
   attributes: {
+    backgroundImage: Schema.Attribute.Media<'images'>;
+    backgroundImageAlt: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<''>;
     backgroundVideoUrl: Schema.Attribute.String;
     buttons: Schema.Attribute.Component<'shared.button', true>;
     description: Schema.Attribute.Text;
-    droneImage: Schema.Attribute.Media<'images'>;
-    droneImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     title: Schema.Attribute.String;
   };
 }
