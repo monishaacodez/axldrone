@@ -1,7 +1,7 @@
 {
   "collectionName": "components_product_icon_feature_items_list",
   "info": {
-    "displayName": "Feature card (icon + title)",
+    "displayName": "Icons",
     "icon": "grid",
     "description": "One item in the icon feature row under the hero. Each entry is a small card with an icon and label."
   },
