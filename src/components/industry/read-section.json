@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_industry_read_sections",
+  "info": {
+    "displayName": "Read Section",
+    "icon": "book"
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "string"
+    },
+    "Items": {
+      "type": "component",
+      "component": "industry.read-items",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

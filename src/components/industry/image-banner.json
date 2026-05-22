@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_industry_image_banners",
+  "info": {
+    "displayName": "Image Banner",
+    "icon": "landscape"
+  },
+  "options": {},
+  "attributes": {
+    "Image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "ImageAlt": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

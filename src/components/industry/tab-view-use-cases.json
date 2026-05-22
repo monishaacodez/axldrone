@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_industry_tab_view_use_cases_s",
+  "info": {
+    "displayName": "Tab View(Use-cases)",
+    "icon": "seed"
+  },
+  "options": {},
+  "attributes": {
+    "Label": {
+      "type": "string"
+    },
+    "Items": {
+      "type": "component",
+      "component": "industry.tab-view-item",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

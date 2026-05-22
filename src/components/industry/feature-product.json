@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_industry_feature_products",
+  "info": {
+    "displayName": "Feature Product",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "text"
+    },
+    "Card": {
+      "type": "component",
+      "component": "industry.product-card",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}
