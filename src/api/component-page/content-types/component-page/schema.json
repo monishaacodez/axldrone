@@ -39,12 +39,13 @@
       "type": "dynamiczone",
       "components": [
         "product.mini-hero",
-        "component-page.intro-section",
+        "product.intro-section",
         "product.icon-feature-item",
         "product.split-reveal-block",
         "product.showcase-section",
         "product.use-cases-section",
         "product.specifications-section",
+        "product.specifications-with-download-section",
         "product.brochure-cta",
         "product.cta-banner-block",
         "product.logo-slider-section"

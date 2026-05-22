@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_industry_full_width_sliders",
+  "info": {
+    "displayName": "Full Width Slider",
+    "icon": "slideshow"
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "text"
+    },
+    "Slider": {
+      "type": "component",
+      "component": "industry.slider-media",
+      "repeatable": true
+    },
+    "Button": {
+      "type": "component",
+      "component": "shared.button",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

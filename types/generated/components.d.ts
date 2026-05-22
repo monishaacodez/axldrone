@@ -368,24 +368,6 @@ export interface ComponentPageIconFeatureItem extends Struct.ComponentSchema {
   };
 }
 
-export interface ComponentPageIntroSection extends Struct.ComponentSchema {
-  collectionName: 'components_component_page_intro_sections';
-  info: {
-    description: 'Section header copy plus up to two optional images (media + alt). Text can be saved without images; the site hides empty image slots.';
-    displayName: 'Component intro (heading + two images)';
-    icon: 'layout';
-  };
-  attributes: {
-    description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
-    heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    imageLeft: Schema.Attribute.Media<'images'>;
-    imageLeftAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    imageRight: Schema.Attribute.Media<'images'>;
-    imageRightAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    subHead: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-  };
-}
-
 export interface HomeBanner extends Struct.ComponentSchema {
   collectionName: 'components_home_banners';
   info: {
@@ -536,6 +518,163 @@ export interface HomeTestimonialItem extends Struct.ComponentSchema {
   };
 }
 
+export interface IndustryBenefitsBlock extends Struct.ComponentSchema {
+  collectionName: 'components_industry_benefits_blocks';
+  info: {
+    displayName: 'Benefits Block';
+    icon: 'house';
+  };
+  attributes: {
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+    Text: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryFeatureProduct extends Struct.ComponentSchema {
+  collectionName: 'components_industry_feature_products';
+  info: {
+    displayName: 'Feature Product';
+    icon: 'star';
+  };
+  attributes: {
+    Card: Schema.Attribute.Component<'industry.product-card', true>;
+    Description: Schema.Attribute.Text;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryFullWidthSlider extends Struct.ComponentSchema {
+  collectionName: 'components_industry_full_width_sliders';
+  info: {
+    displayName: 'Full Width Slider';
+    icon: 'slideshow';
+  };
+  attributes: {
+    Button: Schema.Attribute.Component<'shared.button', false>;
+    Description: Schema.Attribute.Text;
+    Slider: Schema.Attribute.Component<'industry.slider-media', true>;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryImageBanner extends Struct.ComponentSchema {
+  collectionName: 'components_industry_image_banners';
+  info: {
+    displayName: 'Image Banner';
+    icon: 'landscape';
+  };
+  attributes: {
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryIntroSection extends Struct.ComponentSchema {
+  collectionName: 'components_industry_intro_sections';
+  info: {
+    displayName: 'Intro Section';
+    icon: 'chartCircle';
+  };
+  attributes: {};
+}
+
+export interface IndustryMediaContainer extends Struct.ComponentSchema {
+  collectionName: 'components_industry_media_containers';
+  info: {
+    displayName: 'Media Container';
+    icon: 'quote';
+  };
+  attributes: {
+    Button: Schema.Attribute.Component<'shared.button', false>;
+    Description: Schema.Attribute.Text;
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryProductCard extends Struct.ComponentSchema {
+  collectionName: 'components_industry_product_cards';
+  info: {
+    displayName: 'Product Card';
+    icon: 'file';
+  };
+  attributes: {
+    Button: Schema.Attribute.Component<'shared.button', false>;
+    Description: Schema.Attribute.Text;
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryReadItems extends Struct.ComponentSchema {
+  collectionName: 'components_industry_read_items';
+  info: {
+    displayName: 'Read Items';
+    icon: 'layer';
+  };
+  attributes: {
+    Date: Schema.Attribute.String;
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+    Link: Schema.Attribute.String;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryReadSection extends Struct.ComponentSchema {
+  collectionName: 'components_industry_read_sections';
+  info: {
+    displayName: 'Read Section';
+    icon: 'book';
+  };
+  attributes: {
+    Description: Schema.Attribute.String;
+    Items: Schema.Attribute.Component<'industry.read-items', true>;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustrySliderMedia extends Struct.ComponentSchema {
+  collectionName: 'components_industry_slider_medias';
+  info: {
+    displayName: 'Slider Media';
+    icon: 'cast';
+  };
+  attributes: {
+    Text: Schema.Attribute.Text;
+    Video: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+  };
+}
+
+export interface IndustryTabViewItem extends Struct.ComponentSchema {
+  collectionName: 'components_industry_tab_view_items';
+  info: {
+    displayName: 'Tab View Item';
+    icon: 'archive';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text;
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryTabViewUseCases extends Struct.ComponentSchema {
+  collectionName: 'components_industry_tab_view_use_cases_s';
+  info: {
+    displayName: 'Tab View(Use-cases)';
+    icon: 'seed';
+  };
+  attributes: {
+    Items: Schema.Attribute.Component<'industry.tab-view-item', true>;
+    Label: Schema.Attribute.String;
+  };
+}
+
 export interface NavigationFooterColumn extends Struct.ComponentSchema {
   collectionName: 'components_navigation_footer_columns';
   info: {
@@ -611,6 +750,7 @@ export interface ProductBrochureCta extends Struct.ComponentSchema {
     brochureDownloadFilename: Schema.Attribute.String;
     brochureImage: Schema.Attribute.Media<'images'>;
     brochurePdfUrl: Schema.Attribute.String;
+    buttons: Schema.Attribute.Component<'product.action-button', true>;
     downloadButtonText: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Download Brochure'>;
     headingId: Schema.Attribute.String &
@@ -642,11 +782,22 @@ export interface ProductFeatureSplitRow extends Struct.ComponentSchema {
     icon: 'layer';
   };
   attributes: {
+    featureItems: Schema.Attribute.Component<'product.featured-rows', true>;
+  };
+}
+
+export interface ProductFeaturedRows extends Struct.ComponentSchema {
+  collectionName: 'components_product_featured_rows';
+  info: {
+    displayName: 'Featured Rows';
+    icon: 'apps';
+  };
+  attributes: {
     body: Schema.Attribute.Text;
-    heading: Schema.Attribute.Text;
-    image: Schema.Attribute.Media<'images'>;
+    heading: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     imageAlt: Schema.Attribute.String;
-    reverse: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    reverse: Schema.Attribute.Boolean;
   };
 }
 
@@ -659,6 +810,24 @@ export interface ProductIconFeatureItem extends Struct.ComponentSchema {
   };
   attributes: {
     icons: Schema.Attribute.Component<'shared.icons-list', true>;
+  };
+}
+
+export interface ProductIntroSection extends Struct.ComponentSchema {
+  collectionName: 'components_product_intro_sections';
+  info: {
+    description: 'Section header copy plus up to two optional images (media + alt). Text can be saved without images; the site hides empty image slots.';
+    displayName: 'Component intro (heading + two images)';
+    icon: 'layout';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageLeft: Schema.Attribute.Media<'images'>;
+    imageLeftAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageRight: Schema.Attribute.Media<'images'>;
+    imageRightAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    subHead: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
@@ -724,21 +893,40 @@ export interface ProductShowcaseSection extends Struct.ComponentSchema {
 export interface ProductSpecGroup extends Struct.ComponentSchema {
   collectionName: 'components_product_spec_groups';
   info: {
-    description: 'One titled block of spec rows (e.g. \u201CCamera & Video\u201D).';
+    description: 'One block of spec rows. Turn on Show heading for a Recommended Components-style block; leave it off for a normal group (GENERAL, PERFORMANCE, etc.).';
     displayName: 'Specification group';
     icon: 'folder';
   };
   attributes: {
-    groupTitle: Schema.Attribute.String & Schema.Attribute.Required;
+    groupTitle: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     rows: Schema.Attribute.Component<'product.spec-value-row', true>;
+    showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
+}
+
+export interface ProductSpecTab extends Struct.ComponentSchema {
+  collectionName: 'components_product_spec_tabs';
+  info: {
+    description: 'One tab: image and intro at the top, repeatable spec groups (each can have a section heading and/or group title), then brochure download.';
+    displayName: 'Tab';
+    icon: 'layer';
+  };
+  attributes: {
+    brochure: Schema.Attribute.Component<'product.brochure-cta', false>;
+    description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    groups: Schema.Attribute.Component<'product.spec-group', true>;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    tabImage: Schema.Attribute.Media<'images'>;
+    tabImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
 export interface ProductSpecValueRow extends Struct.ComponentSchema {
   collectionName: 'components_product_spec_value_rows';
   info: {
-    description: 'One line in a spec table: label (left) and value (right).';
-    displayName: 'Specification row';
+    description: 'One row: title on the left, description on the right.';
+    displayName: 'Title and description';
     icon: 'bulletList';
   };
   attributes: {
@@ -758,6 +946,22 @@ export interface ProductSpecificationsSection extends Struct.ComponentSchema {
     groups: Schema.Attribute.Component<'product.spec-group', true>;
     introDesc: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
     introHeading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductSpecificationsWithDownloadSection
+  extends Struct.ComponentSchema {
+  collectionName: 'components_product_specifications_with_download_sections';
+  info: {
+    description: 'Specifications section: main heading and subtitle, then one or more tabs. All spec content, extra section, and brochure download live inside each tab.';
+    displayName: 'Specifications with download';
+    icon: 'layer';
+  };
+  attributes: {
+    heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    headingDesc: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    tabs: Schema.Attribute.Component<'product.spec-tab', true> &
+      Schema.Attribute.Required;
   };
 }
 
@@ -1229,7 +1433,6 @@ declare module '@strapi/strapi' {
       'blocks.support-resources-section': BlocksSupportResourcesSection;
       'blocks.testimonials-section': BlocksTestimonialsSection;
       'component-page.icon-feature-item': ComponentPageIconFeatureItem;
-      'component-page.intro-section': ComponentPageIntroSection;
       'home.banner': HomeBanner;
       'home.drone-component-item': HomeDroneComponentItem;
       'home.faq-item': HomeFaqItem;
@@ -1240,20 +1443,36 @@ declare module '@strapi/strapi' {
       'home.solution-item': HomeSolutionItem;
       'home.story-item': HomeStoryItem;
       'home.testimonial-item': HomeTestimonialItem;
+      'industry.benefits-block': IndustryBenefitsBlock;
+      'industry.feature-product': IndustryFeatureProduct;
+      'industry.full-width-slider': IndustryFullWidthSlider;
+      'industry.image-banner': IndustryImageBanner;
+      'industry.intro-section': IndustryIntroSection;
+      'industry.media-container': IndustryMediaContainer;
+      'industry.product-card': IndustryProductCard;
+      'industry.read-items': IndustryReadItems;
+      'industry.read-section': IndustryReadSection;
+      'industry.slider-media': IndustrySliderMedia;
+      'industry.tab-view-item': IndustryTabViewItem;
+      'industry.tab-view-use-cases': IndustryTabViewUseCases;
       'navigation.footer-column': NavigationFooterColumn;
       'navigation.mega-panel': NavigationMegaPanel;
       'product.action-button': ProductActionButton;
       'product.brochure-cta': ProductBrochureCta;
       'product.cta-banner-block': ProductCtaBannerBlock;
       'product.feature-split-row': ProductFeatureSplitRow;
+      'product.featured-rows': ProductFeaturedRows;
       'product.icon-feature-item': ProductIconFeatureItem;
+      'product.intro-section': ProductIntroSection;
       'product.logo-slide-item': ProductLogoSlideItem;
       'product.logo-slider-section': ProductLogoSliderSection;
       'product.mini-hero': ProductMiniHero;
       'product.showcase-section': ProductShowcaseSection;
       'product.spec-group': ProductSpecGroup;
+      'product.spec-tab': ProductSpecTab;
       'product.spec-value-row': ProductSpecValueRow;
       'product.specifications-section': ProductSpecificationsSection;
+      'product.specifications-with-download-section': ProductSpecificationsWithDownloadSection;
       'product.split-reveal-block': ProductSplitRevealBlock;
       'product.use-case-card': ProductUseCaseCard;
       'product.use-cases-section': ProductUseCasesSection;

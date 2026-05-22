@@ -3,20 +3,50 @@
   "info": {
     "displayName": "Specification group",
     "icon": "folder",
-    "description": "One titled block of spec rows (e.g. “Camera & Video”)."
+    "description": "One block of spec rows. Turn on Show heading for a Recommended Components-style block; leave it off for a normal group (GENERAL, PERFORMANCE, etc.)."
   },
   "options": {},
   "attributes": {
+    "showHeading": {
+      "type": "boolean",
+      "default": false,
+      "description": "On = recommendation-style block (centered heading, no uppercase group label). Off = normal specification group."
+    },
+    "heading": {
+      "type": "string",
+      "default": "",
+      "description": "Heading for recommendation-style groups (e.g. Recommended Components).",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "showHeading"
+            },
+            true
+          ]
+        }
+      }
+    },
     "groupTitle": {
       "type": "string",
-      "required": true,
-      "description": "Group heading shown above the list of spec rows."
+      "default": "",
+      "description": "Uppercase group label for normal groups (e.g. GENERAL, PERFORMANCE).",
+      "conditions": {
+        "visible": {
+          "!=": [
+            {
+              "var": "showHeading"
+            },
+            true
+          ]
+        }
+      }
     },
     "rows": {
       "type": "component",
       "repeatable": true,
       "component": "product.spec-value-row",
-      "description": "Label and value pairs inside this group."
+      "description": "Repeatable title and description rows."
     }
   },
   "config": {}

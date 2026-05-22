@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_industry_benefits_blocks",
+  "info": {
+    "displayName": "Benefits Block",
+    "icon": "house"
+  },
+  "options": {},
+  "attributes": {
+    "Image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "Text": {
+      "type": "string"
+    },
+    "ImageAlt": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

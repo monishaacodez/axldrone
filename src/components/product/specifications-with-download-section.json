@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_product_specifications_with_download_sections",
+  "info": {
+    "displayName": "Specifications with download",
+    "icon": "layer",
+    "description": "Specifications section: main heading and subtitle, then one or more tabs. All spec content, extra section, and brochure download live inside each tab."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "",
+      "description": "Main section title shown above the tabs (e.g. Specifications)."
+    },
+    "headingDesc": {
+      "type": "text",
+      "default": "",
+      "description": "Main subtitle shown under the title (e.g. Quad-copter · Carbon Fibre)."
+    },
+    "tabs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.spec-tab",
+      "required": true,
+      "description": "Product variants (e.g. axl 30, axl 30L). Each tab contains image, intro, spec groups, and brochure download."
+    }
+  },
+  "config": {}
+}

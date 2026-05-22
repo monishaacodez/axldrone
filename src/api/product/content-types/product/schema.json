@@ -34,22 +34,34 @@
       "component": "shared.seo",
       "description": "Search and social metadata (title, description, canonical, OG image). Shown in browser tab and link previews."
     },
+    "customCSS": {
+      "type": "component",
+      "repeatable": false,
+      "component": "style.custom-css",
+      "description": "Custom CSS to apply only on this product page (e.g. for A/B testing or unique layouts)."
+    },
+    "additionalSeo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "seo.additional-seo",
+      "description": "Additional SEO fields for advanced use cases, including custom meta tags and JSON-LD schema markup."
+    },
 
     "Blocks": {
       "type": "dynamiczone",
       "components": [
         "product.mini-hero",
+        "product.intro-section",
         "product.icon-feature-item",
         "product.split-reveal-block",
         "product.showcase-section",
         "product.feature-split-row",
         "product.use-cases-section",
         "product.specifications-section",
+        "product.specifications-with-download-section",
         "product.brochure-cta",
         "product.cta-banner-block",
-        "product.logo-slider-section",
-        "seo.additional-seo",
-        "style.custom-css"
+        "product.logo-slider-section"
       ],
       "description": "Optional flexible content blocks to add anywhere in the page (e.g. for custom sections, embeds, or A/B testing)."
     }
