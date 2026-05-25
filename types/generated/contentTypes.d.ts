@@ -597,6 +597,8 @@ export interface ApiComponentPageComponentPage
         'product.cta-banner-block',
         'product.logo-slider-section',
         'product.pdb-section',
+        'product.feature-split-row',
+        'shared.content-html',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -778,6 +780,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
         'product.cta-banner-block',
         'product.logo-slider-section',
         'product.pdb-section',
+        'shared.content-html',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
