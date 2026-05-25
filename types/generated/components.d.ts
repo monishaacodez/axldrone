@@ -1124,6 +1124,17 @@ export interface SharedButton extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedContentHtml extends Struct.ComponentSchema {
+  collectionName: 'components_shared_content_html_s';
+  info: {
+    displayName: 'Content (HTML)';
+    icon: 'code';
+  };
+  attributes: {
+    htmlData: Schema.Attribute.RichText;
+  };
+}
+
 export interface SharedFooterAwardBadge extends Struct.ComponentSchema {
   collectionName: 'components_shared_footer_award_badges';
   info: {
@@ -1551,6 +1562,7 @@ declare module '@strapi/strapi' {
       'product.view-360-config': ProductView360Config;
       'seo.additional-seo': SeoAdditionalSeo;
       'shared.button': SharedButton;
+      'shared.content-html': SharedContentHtml;
       'shared.footer-award-badge': SharedFooterAwardBadge;
       'shared.footer-bottom': SharedFooterBottom;
       'shared.footer-middle': SharedFooterMiddle;

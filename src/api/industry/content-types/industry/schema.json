@@ -38,7 +38,8 @@
         "industry.read-section",
         "product.cta-banner-block",
         "product.logo-slider-section",
-        "product.logo-slide-item"
+        "product.logo-slide-item",
+        "shared.content-html"
       ]
     },
     "customCss": {

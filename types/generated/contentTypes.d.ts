@@ -727,6 +727,7 @@ export interface ApiIndustryIndustry extends Struct.CollectionTypeSchema {
         'product.cta-banner-block',
         'product.logo-slider-section',
         'product.logo-slide-item',
+        'shared.content-html',
       ]
     >;
     Button: Schema.Attribute.Component<'shared.button', false>;

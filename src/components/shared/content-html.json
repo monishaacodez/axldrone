@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_shared_content_html_s",
+  "info": {
+    "displayName": "Content (HTML)",
+    "icon": "code"
+  },
+  "options": {},
+  "attributes": {
+    "htmlData": {
+      "type": "richtext"
+    }
+  },
+  "config": {}
+}
