@@ -3,7 +3,7 @@
   "info": {
     "displayName": "360° showcase",
     "icon": "apps",
-    "description": "Product 360 viewer with optional diagonal watermark text (middle of the product page)."
+    "description": "Product showcase: upload a static image, or enable 360° to use the frame sequence from your public folder."
   },
   "options": {},
   "attributes": {
@@ -17,11 +17,37 @@
       "default": true,
       "description": "Enable subtle parallax on the section when supported by the browser."
     },
+    "enable360": {
+      "type": "boolean",
+      "default": false,
+      "description": "When enabled, show the draggable 360° viewer. When off, the static image below is shown."
+    },
+    "staticImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Still product image when 360° is off (or as fallback if 360° is enabled but not configured)."
+    },
+    "staticImageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the static image."
+    },
     "view360": {
       "type": "component",
       "repeatable": false,
       "component": "product.view-360-config",
-      "description": "Folder and filename pattern for 360 frame images served from the Next public folder."
+      "description": "360° frame folder and pattern (only used when Want 360° view is enabled).",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "enable360"
+            },
+            true
+          ]
+        }
+      }
     }
   },
   "config": {}

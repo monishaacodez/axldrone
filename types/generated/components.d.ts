@@ -879,12 +879,15 @@ export interface ProductMiniHero extends Struct.ComponentSchema {
 export interface ProductShowcaseSection extends Struct.ComponentSchema {
   collectionName: 'components_product_showcase_sections';
   info: {
-    description: 'Product 360 viewer with optional diagonal watermark text (middle of the product page).';
+    description: 'Product showcase: upload a static image, or enable 360\u00B0 to use the frame sequence from your public folder.';
     displayName: '360\u00B0 showcase';
     icon: 'apps';
   };
   attributes: {
+    enable360: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     parallax: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    staticImage: Schema.Attribute.Media<'images'>;
+    staticImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     view360: Schema.Attribute.Component<'product.view-360-config', false>;
     watermarkText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };

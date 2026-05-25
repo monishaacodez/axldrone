@@ -54,6 +54,7 @@ function oneviewComponentPagePayload() {
     showcase: {
       watermarkText: '',
       parallax: true,
+      enable360: true,
       view360: {
         folder: '/images/comp360/',
         filenameX: 'view{index}.png',
