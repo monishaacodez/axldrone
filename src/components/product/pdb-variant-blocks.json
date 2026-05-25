@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_product_pdb_variant_blocks",
+  "info": {
+    "displayName": "PDB tab blocks",
+    "icon": "layer",
+    "description": "Blocks shown when this PDB tab is active (same block types as product/component pages)."
+  },
+  "options": {},
+  "attributes": {
+    "slug": {
+      "type": "string",
+      "required": true,
+      "description": "Tab id (e.g. pdb-80a). Used for in-page switching and /pdb/ URLs when link tabs are enabled."
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Tab label in the menu (e.g. PDB 80A)."
+    },
+    "Blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "product.intro-section",
+        "product.icon-feature-item",
+        "product.split-reveal-block",
+        "product.showcase-section",
+        "product.feature-split-row",
+        "product.use-cases-section",
+        "product.specifications-section",
+        "product.specifications-with-download-section",
+        "product.brochure-cta",
+        "product.cta-banner-block",
+        "product.logo-slider-section"
+      ],
+      "description": "Content for this tab — add the same blocks you use elsewhere (intro, icons, showcase, specs, etc.)."
+    }
+  },
+  "config": {}
+}

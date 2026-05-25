@@ -821,6 +821,7 @@ export interface ProductIntroSection extends Struct.ComponentSchema {
     icon: 'layout';
   };
   attributes: {
+    actions: Schema.Attribute.Component<'product.action-button', true>;
     description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
     heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     imageLeft: Schema.Attribute.Media<'images'>;
@@ -873,6 +874,71 @@ export interface ProductMiniHero extends Struct.ComponentSchema {
     title: Schema.Attribute.String;
     titleTag: Schema.Attribute.Enumeration<['h1', 'h2', 'div']> &
       Schema.Attribute.DefaultTo<'h1'>;
+  };
+}
+
+export interface ProductPdbSection extends Struct.ComponentSchema {
+  collectionName: 'components_product_pdb_sections';
+  info: {
+    description: 'Tab menu only \u2014 each tab loads its own blocks (intro, icons, showcase, specs, etc.). No banner.';
+    displayName: 'PDB product line (tabs)';
+    icon: 'apps';
+  };
+  attributes: {
+    ariaLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'PDB product line'>;
+    tabBasePath: Schema.Attribute.String & Schema.Attribute.DefaultTo<'/pdb/'>;
+    tabNavId: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'pdb-product-tabs'>;
+    useLinkTabs: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    variants: Schema.Attribute.Component<'product.pdb-variant-blocks', true>;
+  };
+}
+
+export interface ProductPdbVariantBlocks extends Struct.ComponentSchema {
+  collectionName: 'components_product_pdb_variant_blocks';
+  info: {
+    description: 'Blocks shown when this PDB tab is active (same block types as product/component pages).';
+    displayName: 'PDB tab blocks';
+    icon: 'layer';
+  };
+  attributes: {
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'product.intro-section',
+        'product.icon-feature-item',
+        'product.split-reveal-block',
+        'product.showcase-section',
+        'product.feature-split-row',
+        'product.use-cases-section',
+        'product.specifications-section',
+        'product.specifications-with-download-section',
+        'product.brochure-cta',
+        'product.cta-banner-block',
+        'product.logo-slider-section',
+      ]
+    >;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    slug: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ProductPdbVariantIntro extends Struct.ComponentSchema {
+  collectionName: 'components_product_pdb_variant_intros';
+  info: {
+    description: 'Heading, description, optional CTA buttons, and up to two product images for one PDB tab.';
+    displayName: 'PDB variant intro';
+    icon: 'layout';
+  };
+  attributes: {
+    actions: Schema.Attribute.Component<'product.action-button', true>;
+    description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageLeft: Schema.Attribute.Media<'images'>;
+    imageLeftAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageRight: Schema.Attribute.Media<'images'>;
+    imageRightAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    subHead: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
@@ -1470,6 +1536,9 @@ declare module '@strapi/strapi' {
       'product.logo-slide-item': ProductLogoSlideItem;
       'product.logo-slider-section': ProductLogoSliderSection;
       'product.mini-hero': ProductMiniHero;
+      'product.pdb-section': ProductPdbSection;
+      'product.pdb-variant-blocks': ProductPdbVariantBlocks;
+      'product.pdb-variant-intro': ProductPdbVariantIntro;
       'product.showcase-section': ProductShowcaseSection;
       'product.spec-group': ProductSpecGroup;
       'product.spec-tab': ProductSpecTab;

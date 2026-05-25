@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_product_pdb_sections",
+  "info": {
+    "displayName": "PDB product line (tabs)",
+    "icon": "apps",
+    "description": "Tab menu only — each tab loads its own blocks (intro, icons, showcase, specs, etc.). No banner."
+  },
+  "options": {},
+  "attributes": {
+    "tabNavId": {
+      "type": "string",
+      "default": "pdb-product-tabs",
+      "description": "HTML id for the tab navigation."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "default": "PDB product line",
+      "description": "Accessible name for the tab list."
+    },
+    "useLinkTabs": {
+      "type": "boolean",
+      "default": false,
+      "description": "Leave OFF on product/component pages. Tabs then use /products/{slug}/{tab}/ automatically. Only enable for the legacy standalone /pdb/ page."
+    },
+    "tabBasePath": {
+      "type": "string",
+      "default": "/pdb/",
+      "description": "Only used with Use link tabs on the standalone /pdb/ page. Ignored when the block is on a product or component page."
+    },
+    "variants": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.pdb-variant-blocks",
+      "description": "One row per tab (PDB 80A, 400A, …). Add blocks inside each variant."
+    }
+  },
+  "config": {}
+}

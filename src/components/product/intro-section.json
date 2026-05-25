@@ -22,6 +22,12 @@
       "required": false,
       "default": ""
     },
+    "actions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.action-button",
+      "description": "Optional buttons under the intro (e.g. Buy Now)."
+    },
     "imageLeft": {
       "type": "media",
       "multiple": false,

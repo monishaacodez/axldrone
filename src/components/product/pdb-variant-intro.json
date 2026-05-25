@@ -1,0 +1,48 @@
+{
+  "collectionName": "components_product_pdb_variant_intros",
+  "info": {
+    "displayName": "PDB variant intro",
+    "icon": "layout",
+    "description": "Heading, description, optional CTA buttons, and up to two product images for one PDB tab."
+  },
+  "options": {},
+  "attributes": {
+    "subHead": {
+      "type": "string",
+      "default": ""
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "description": {
+      "type": "text",
+      "default": ""
+    },
+    "actions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.action-button",
+      "description": "Optional buttons (e.g. Buy Now) shown under the intro copy."
+    },
+    "imageLeft": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imageLeftAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "imageRight": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imageRightAlt": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "config": {}
+}
