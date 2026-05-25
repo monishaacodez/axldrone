@@ -69,4 +69,4 @@ jobs:
           key: ${{ secrets.DEMO_SSH_PRIVATE_KEY }}
           script: |
             cd /home/acodez/AXLDRONE/
-            ./run.sh strapi.env
+            bash ./run.sh strapi.env
