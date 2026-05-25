@@ -448,6 +448,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    customCss: Schema.Attribute.Text;
     description: Schema.Attribute.Text &
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 80;
@@ -557,6 +558,7 @@ export interface ApiComponentPageComponentPage
         'product.brochure-cta',
         'product.cta-banner-block',
         'product.logo-slider-section',
+        'shared.content-html',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -664,6 +666,52 @@ export interface ApiHomeHome extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiIndustryIndustry extends Struct.CollectionTypeSchema {
+  collectionName: 'industries';
+  info: {
+    displayName: 'Industry';
+    pluralName: 'industries';
+    singularName: 'industry';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    BenefitItem: Schema.Attribute.Component<'industry.benefits-block', true>;
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'industry.image-banner',
+        'industry.tab-view-use-cases',
+        'industry.feature-product',
+        'industry.full-width-slider',
+        'industry.media-container',
+        'industry.read-section',
+        'product.cta-banner-block',
+        'product.logo-slider-section',
+        'product.logo-slide-item',
+        'shared.content-html',
+      ]
+    >;
+    Button: Schema.Attribute.Component<'shared.button', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    customCss: Schema.Attribute.Text;
+    Description: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::industry.industry'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   collectionName: 'products';
   info: {
@@ -690,6 +738,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
         'product.brochure-cta',
         'product.cta-banner-block',
         'product.logo-slider-section',
+        'shared.content-html',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -1317,6 +1366,7 @@ declare module '@strapi/strapi' {
       'api::component-page.component-page': ApiComponentPageComponentPage;
       'api::global.global': ApiGlobalGlobal;
       'api::home.home': ApiHomeHome;
+      'api::industry.industry': ApiIndustryIndustry;
       'api::product.product': ApiProductProduct;
       'api::software.software': ApiSoftwareSoftware;
       'plugin::content-releases.release': PluginContentReleasesRelease;

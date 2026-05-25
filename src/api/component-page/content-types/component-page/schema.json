@@ -14,27 +14,22 @@
   "attributes": {
     "title": {
       "type": "string",
-      "required": true,
-      "description": "Internal name and fallback browser title when SEO title is empty."
+      "required": true
     },
     "slug": {
       "type": "uid",
       "targetField": "title",
-      "required": true,
-      "description": "URL segment after /component/ (e.g. `component` → /component/component/)."
+      "required": true
     },
     "metaKeywords": {
       "type": "text",
-      "maxLength": 500,
-      "description": "Comma-separated meta keywords for the HTML meta keywords tag."
+      "maxLength": 500
     },
     "seo": {
       "type": "component",
-      "repeatable": false,
       "component": "shared.seo",
-      "description": "Search and social metadata."
+      "repeatable": false
     },
-
     "Blocks": {
       "type": "dynamiczone",
       "components": [
@@ -47,9 +42,9 @@
         "product.specifications-section",
         "product.brochure-cta",
         "product.cta-banner-block",
-        "product.logo-slider-section"
-      ],
-      "description": "Optional flexible content blocks to add anywhere in the page (e.g. for custom sections, embeds, or A/B testing)."
+        "product.logo-slider-section",
+        "shared.content-html"
+      ]
     }
   }
 }

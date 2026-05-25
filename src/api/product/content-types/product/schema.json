@@ -14,39 +14,32 @@
   "attributes": {
     "title": {
       "type": "string",
-      "required": true,
-      "description": "Product name shown in admin and used as the default source for the URL slug. Also used for page title fallbacks when SEO title is empty."
+      "required": true
     },
     "slug": {
       "type": "uid",
       "targetField": "title",
-      "required": true,
-      "description": "URL segment only: must match the address bar path (e.g. peregrine → /products/peregrine/). Regenerate from title if the page 404s."
+      "required": true
     },
     "metaKeywords": {
       "type": "text",
-      "maxLength": 500,
-      "description": "Comma-separated keywords for the HTML meta keywords tag on this product page."
+      "maxLength": 500
     },
     "seo": {
       "type": "component",
-      "repeatable": false,
       "component": "shared.seo",
-      "description": "Search and social metadata (title, description, canonical, OG image). Shown in browser tab and link previews."
+      "repeatable": false
     },
     "customCSS": {
       "type": "component",
-      "repeatable": false,
       "component": "style.custom-css",
-      "description": "Custom CSS to apply only on this product page (e.g. for A/B testing or unique layouts)."
+      "repeatable": false
     },
     "additionalSeo": {
       "type": "component",
-      "repeatable": false,
       "component": "seo.additional-seo",
-      "description": "Additional SEO fields for advanced use cases, including custom meta tags and JSON-LD schema markup."
+      "repeatable": false
     },
-
     "Blocks": {
       "type": "dynamiczone",
       "components": [
@@ -60,9 +53,9 @@
         "product.specifications-section",
         "product.brochure-cta",
         "product.cta-banner-block",
-        "product.logo-slider-section"
-      ],
-      "description": "Optional flexible content blocks to add anywhere in the page (e.g. for custom sections, embeds, or A/B testing)."
+        "product.logo-slider-section",
+        "shared.content-html"
+      ]
     }
   }
 }

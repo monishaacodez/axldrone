@@ -458,6 +458,163 @@ export interface HomeTestimonialItem extends Struct.ComponentSchema {
   };
 }
 
+export interface IndustryBenefitsBlock extends Struct.ComponentSchema {
+  collectionName: 'components_industry_benefits_blocks';
+  info: {
+    displayName: 'Benefits Block';
+    icon: 'house';
+  };
+  attributes: {
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+    Text: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryFeatureProduct extends Struct.ComponentSchema {
+  collectionName: 'components_industry_feature_products';
+  info: {
+    displayName: 'Feature Product';
+    icon: 'star';
+  };
+  attributes: {
+    Card: Schema.Attribute.Component<'industry.product-card', true>;
+    Description: Schema.Attribute.Text;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryFullWidthSlider extends Struct.ComponentSchema {
+  collectionName: 'components_industry_full_width_sliders';
+  info: {
+    displayName: 'Full Width Slider';
+    icon: 'slideshow';
+  };
+  attributes: {
+    Button: Schema.Attribute.Component<'shared.button', false>;
+    Description: Schema.Attribute.Text;
+    Slider: Schema.Attribute.Component<'industry.slider-media', true>;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryImageBanner extends Struct.ComponentSchema {
+  collectionName: 'components_industry_image_banners';
+  info: {
+    displayName: 'Image Banner';
+    icon: 'landscape';
+  };
+  attributes: {
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryIntroSection extends Struct.ComponentSchema {
+  collectionName: 'components_industry_intro_sections';
+  info: {
+    displayName: 'Intro Section';
+    icon: 'chartCircle';
+  };
+  attributes: {};
+}
+
+export interface IndustryMediaContainer extends Struct.ComponentSchema {
+  collectionName: 'components_industry_media_containers';
+  info: {
+    displayName: 'Media Container';
+    icon: 'quote';
+  };
+  attributes: {
+    Button: Schema.Attribute.Component<'shared.button', false>;
+    Description: Schema.Attribute.Text;
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryProductCard extends Struct.ComponentSchema {
+  collectionName: 'components_industry_product_cards';
+  info: {
+    displayName: 'Product Card';
+    icon: 'file';
+  };
+  attributes: {
+    Button: Schema.Attribute.Component<'shared.button', false>;
+    Description: Schema.Attribute.Text;
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryReadItems extends Struct.ComponentSchema {
+  collectionName: 'components_industry_read_items';
+  info: {
+    displayName: 'Read Items';
+    icon: 'layer';
+  };
+  attributes: {
+    Date: Schema.Attribute.String;
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+    Link: Schema.Attribute.String;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryReadSection extends Struct.ComponentSchema {
+  collectionName: 'components_industry_read_sections';
+  info: {
+    displayName: 'Read Section';
+    icon: 'book';
+  };
+  attributes: {
+    Description: Schema.Attribute.String;
+    Items: Schema.Attribute.Component<'industry.read-items', true>;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustrySliderMedia extends Struct.ComponentSchema {
+  collectionName: 'components_industry_slider_medias';
+  info: {
+    displayName: 'Slider Media';
+    icon: 'cast';
+  };
+  attributes: {
+    Text: Schema.Attribute.Text;
+    Video: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+  };
+}
+
+export interface IndustryTabViewItem extends Struct.ComponentSchema {
+  collectionName: 'components_industry_tab_view_items';
+  info: {
+    displayName: 'Tab View Item';
+    icon: 'archive';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text;
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface IndustryTabViewUseCases extends Struct.ComponentSchema {
+  collectionName: 'components_industry_tab_view_use_cases_s';
+  info: {
+    displayName: 'Tab View(Use-cases)';
+    icon: 'seed';
+  };
+  attributes: {
+    Items: Schema.Attribute.Component<'industry.tab-view-item', true>;
+    Label: Schema.Attribute.String;
+  };
+}
+
 export interface NavigationFooterColumn extends Struct.ComponentSchema {
   collectionName: 'components_navigation_footer_columns';
   info: {
@@ -791,6 +948,17 @@ export interface SharedButton extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedContentHtml extends Struct.ComponentSchema {
+  collectionName: 'components_shared_content_html_s';
+  info: {
+    displayName: 'Content (HTML)';
+    icon: 'code';
+  };
+  attributes: {
+    htmlData: Schema.Attribute.RichText;
+  };
+}
+
 export interface SharedFooterAwardBadge extends Struct.ComponentSchema {
   collectionName: 'components_shared_footer_award_badges';
   info: {
@@ -1070,6 +1238,18 @@ declare module '@strapi/strapi' {
       'home.solution-item': HomeSolutionItem;
       'home.story-item': HomeStoryItem;
       'home.testimonial-item': HomeTestimonialItem;
+      'industry.benefits-block': IndustryBenefitsBlock;
+      'industry.feature-product': IndustryFeatureProduct;
+      'industry.full-width-slider': IndustryFullWidthSlider;
+      'industry.image-banner': IndustryImageBanner;
+      'industry.intro-section': IndustryIntroSection;
+      'industry.media-container': IndustryMediaContainer;
+      'industry.product-card': IndustryProductCard;
+      'industry.read-items': IndustryReadItems;
+      'industry.read-section': IndustryReadSection;
+      'industry.slider-media': IndustrySliderMedia;
+      'industry.tab-view-item': IndustryTabViewItem;
+      'industry.tab-view-use-cases': IndustryTabViewUseCases;
       'navigation.footer-column': NavigationFooterColumn;
       'navigation.mega-panel': NavigationMegaPanel;
       'product.action-button': ProductActionButton;
@@ -1091,6 +1271,7 @@ declare module '@strapi/strapi' {
       'product.view-360-config': ProductView360Config;
       'seo.additional-seo': SeoAdditionalSeo;
       'shared.button': SharedButton;
+      'shared.content-html': SharedContentHtml;
       'shared.footer-award-badge': SharedFooterAwardBadge;
       'shared.footer-bottom': SharedFooterBottom;
       'shared.footer-middle': SharedFooterMiddle;
