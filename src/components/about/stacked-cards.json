@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_about_stacked_cards",
+  "info": {
+    "displayName": "Stacked Cards",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "text"
+    },
+    "Cards": {
+      "type": "component",
+      "component": "about.card",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

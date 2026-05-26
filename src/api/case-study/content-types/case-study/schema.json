@@ -36,6 +36,9 @@
         "case-study.latest-posts",
         "case-study.listing-grid"
       ]
+    },
+    "customCss": {
+      "type": "text"
     }
   }
 }

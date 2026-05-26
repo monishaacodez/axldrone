@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_about_global_presences",
+  "info": {
+    "displayName": "Global Presence",
+    "icon": "puzzle"
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

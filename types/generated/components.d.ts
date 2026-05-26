@@ -1,5 +1,122 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface AboutCard extends Struct.ComponentSchema {
+  collectionName: 'components_about_cards';
+  info: {
+    displayName: 'Card';
+    icon: 'file';
+  };
+  attributes: {
+    CardDescription: Schema.Attribute.Text;
+    CardImage: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    CardImageAlt: Schema.Attribute.String;
+    CardTitle: Schema.Attribute.String;
+  };
+}
+
+export interface AboutGlobalPresence extends Struct.ComponentSchema {
+  collectionName: 'components_about_global_presences';
+  info: {
+    displayName: 'Global Presence';
+    icon: 'puzzle';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface AboutGridCard extends Struct.ComponentSchema {
+  collectionName: 'components_about_grid_cards';
+  info: {
+    displayName: 'Grid Card';
+    icon: 'archive';
+  };
+  attributes: {
+    CardDescription: Schema.Attribute.String;
+    CardImage: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    CardImageAlt: Schema.Attribute.String;
+    CardLocation: Schema.Attribute.String;
+    CardTitle: Schema.Attribute.String;
+  };
+}
+
+export interface AboutItem extends Struct.ComponentSchema {
+  collectionName: 'components_about_items';
+  info: {
+    displayName: 'item';
+    icon: 'book';
+  };
+  attributes: {
+    label: Schema.Attribute.String;
+    value: Schema.Attribute.String;
+  };
+}
+
+export interface AboutOurStory extends Struct.ComponentSchema {
+  collectionName: 'components_about_our_stories';
+  info: {
+    displayName: 'Our Story';
+    icon: 'envelop';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text;
+    label: Schema.Attribute.String;
+    Stories: Schema.Attribute.Component<'about.story', true>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface AboutStackedCards extends Struct.ComponentSchema {
+  collectionName: 'components_about_stacked_cards';
+  info: {
+    displayName: 'Stacked Cards';
+    icon: 'bulletList';
+  };
+  attributes: {
+    Cards: Schema.Attribute.Component<'about.card', true>;
+    Description: Schema.Attribute.Text;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface AboutStatusCounter extends Struct.ComponentSchema {
+  collectionName: 'components_about_status_counters';
+  info: {
+    displayName: 'Status Counter';
+    icon: 'chartBubble';
+  };
+  attributes: {
+    Items: Schema.Attribute.Component<'about.item', true>;
+  };
+}
+
+export interface AboutStory extends Struct.ComponentSchema {
+  collectionName: 'components_about_stories';
+  info: {
+    displayName: 'Story';
+    icon: 'archive';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text;
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+  };
+}
+
+export interface AboutThreeColumnGrid extends Struct.ComponentSchema {
+  collectionName: 'components_about_three_column_grids';
+  info: {
+    displayName: 'Three Column Grid';
+    icon: 'dashboard';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text;
+    GridCards: Schema.Attribute.Component<'about.grid-card', true>;
+    Title: Schema.Attribute.String;
+  };
+}
+
 export interface BlocksBuildSection extends Struct.ComponentSchema {
   collectionName: 'components_blocks_build_sections';
   info: {
@@ -1278,6 +1395,15 @@ export interface StyleCustomCss extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'about.card': AboutCard;
+      'about.global-presence': AboutGlobalPresence;
+      'about.grid-card': AboutGridCard;
+      'about.item': AboutItem;
+      'about.our-story': AboutOurStory;
+      'about.stacked-cards': AboutStackedCards;
+      'about.status-counter': AboutStatusCounter;
+      'about.story': AboutStory;
+      'about.three-column-grid': AboutThreeColumnGrid;
       'blocks.build-section': BlocksBuildSection;
       'blocks.cta-section': BlocksCtaSection;
       'blocks.drone-card': BlocksDroneCard;

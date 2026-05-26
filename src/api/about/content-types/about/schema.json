@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "abouts",
+  "info": {
+    "singularName": "about",
+    "pluralName": "abouts",
+    "displayName": "About"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "BannerTitle": {
+      "type": "string"
+    },
+    "BannerDescription": {
+      "type": "text"
+    },
+    "CardYear": {
+      "type": "string"
+    },
+    "CardTitle": {
+      "type": "string"
+    },
+    "CardDescription": {
+      "type": "text"
+    },
+    "imageBanner": {
+      "type": "component",
+      "component": "industry.image-banner",
+      "repeatable": true
+    },
+    "Blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "about.global-presence",
+        "about.status-counter",
+        "about.our-story",
+        "about.stacked-cards",
+        "about.three-column-grid",
+        "shared.content-html"
+      ]
+    },
+    "customCss": {
+      "type": "string"
+    }
+  }
+}

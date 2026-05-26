@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_about_stories",
+  "info": {
+    "displayName": "Story",
+    "icon": "archive"
+  },
+  "options": {},
+  "attributes": {
+    "Description": {
+      "type": "text"
+    },
+    "Image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "ImageAlt": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

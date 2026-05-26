@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_about_status_counters",
+  "info": {
+    "displayName": "Status Counter",
+    "icon": "chartBubble"
+  },
+  "options": {},
+  "attributes": {
+    "Items": {
+      "type": "component",
+      "component": "about.item",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}
