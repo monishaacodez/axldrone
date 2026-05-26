@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_case_study_list_items",
+  "info": {
+    "displayName": "List Items",
+    "icon": "dashboard"
+  },
+  "options": {},
+  "attributes": {
+    "itemTitle": {
+      "type": "string"
+    },
+    "itemDescription": {
+      "type": "text"
+    },
+    "itemDate": {
+      "type": "string"
+    },
+    "itemTags": {
+      "type": "string"
+    },
+    "itemImage": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "itemImageAlt": {
+      "type": "string"
+    },
+    "buttonText": {
+      "type": "string"
+    },
+    "buttonLink": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

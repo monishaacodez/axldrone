@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_component_page_posts",
+  "info": {
+    "displayName": "Post"
+  },
+  "options": {},
+  "attributes": {
+    "postTilte": {
+      "type": "string"
+    },
+    "postDescription": {
+      "type": "text"
+    },
+    "postImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "postImageAlt": {
+      "type": "string"
+    },
+    "Link": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

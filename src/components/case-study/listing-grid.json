@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_case_study_listing_grids",
+  "info": {
+    "displayName": "Listing Grid",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "listGridTitle": {
+      "type": "string"
+    },
+    "listItem": {
+      "type": "component",
+      "component": "case-study.list-items",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}
