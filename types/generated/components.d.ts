@@ -1392,6 +1392,54 @@ export interface StyleCustomCss extends Struct.ComponentSchema {
   };
 }
 
+export interface TeamMainTeamMembers extends Struct.ComponentSchema {
+  collectionName: 'components_team_main_team_members';
+  info: {
+    displayName: 'Main Team Members';
+    icon: 'emotionHappy';
+  };
+  attributes: {
+    Members: Schema.Attribute.Component<'team.member', true>;
+  };
+}
+
+export interface TeamMember extends Struct.ComponentSchema {
+  collectionName: 'components_team_members';
+  info: {
+    displayName: 'Member';
+    icon: 'emotionHappy';
+  };
+  attributes: {
+    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    LinkedInUrl: Schema.Attribute.String;
+    name: Schema.Attribute.String;
+    position: Schema.Attribute.String;
+  };
+}
+
+export interface TeamTeamMembers extends Struct.ComponentSchema {
+  collectionName: 'components_team_team_members';
+  info: {
+    displayName: 'Team Members';
+    icon: 'emotionHappy';
+  };
+  attributes: {
+    Members: Schema.Attribute.Component<'team.member', true>;
+  };
+}
+
+export interface TeamTeamStrip extends Struct.ComponentSchema {
+  collectionName: 'components_team_team_strips';
+  info: {
+    displayName: 'Team Strip';
+    icon: 'layout';
+  };
+  attributes: {
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageDescription: Schema.Attribute.Text;
+  };
+}
+
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
@@ -1488,6 +1536,10 @@ declare module '@strapi/strapi' {
       'shared.seo': SharedSeo;
       'shared.slider': SharedSlider;
       'style.custom-css': StyleCustomCss;
+      'team.main-team-members': TeamMainTeamMembers;
+      'team.member': TeamMember;
+      'team.team-members': TeamTeamMembers;
+      'team.team-strip': TeamTeamStrip;
     }
   }
 }

@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_team_team_strips",
+  "info": {
+    "displayName": "Team Strip",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "ImageDescription": {
+      "type": "text"
+    },
+    "Image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  },
+  "config": {}
+}
