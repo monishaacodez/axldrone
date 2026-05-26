@@ -68,5 +68,5 @@ jobs:
           username: ${{ vars.DEMO_SERVER_USER }}
           key: ${{ secrets.DEMO_SSH_PRIVATE_KEY }}
           script: |
-            cd /home/tets
-            ./run.sh strapi.env
+            cd /home/acodez/AXLDRONE/
+            bash ./run.sh strapi.env
