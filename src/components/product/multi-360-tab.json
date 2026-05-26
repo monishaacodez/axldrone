@@ -1,0 +1,54 @@
+{
+  "collectionName": "components_product_multi_360_tabs",
+  "info": {
+    "displayName": "360° variant tab",
+    "icon": "picture",
+    "description": "One tab in the multi 360° viewer (e.g. axl 30, axl 30L). Each tab has its own 360° frames or static image."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Tab label shown above the viewer (e.g. axl 30)."
+    },
+    "watermarkText": {
+      "type": "string",
+      "default": "",
+      "description": "Large watermark behind the viewer for this tab."
+    },
+    "splitRevealText": {
+      "type": "text",
+      "default": "",
+      "description": "Optional intro line above the viewer for this tab. Use *highlight* markers for orange emphasis (same as Split reveal block)."
+    },
+    "enable360": {
+      "type": "boolean",
+      "default": true,
+      "description": "When on, show draggable 360° using frames below. When off, show the static image."
+    },
+    "staticImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Still image when 360° is off for this tab."
+    },
+    "staticImageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the static image."
+    },
+    "view360": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.view-360-config",
+      "description": "360° frame uploads for this tab (only when 360° is on).",
+      "conditions": {
+        "visible": {
+          "==": [{ "var": "enable360" }, true]
+        }
+      }
+    }
+  },
+  "config": {}
+}

@@ -3,7 +3,7 @@
   "info": {
     "displayName": "360° showcase",
     "icon": "apps",
-    "description": "Product showcase: upload a static image, or enable 360° to use the frame sequence from your public folder."
+    "description": "Product showcase: static image when 360° is off; upload frames under 360° frames when 360° is on."
   },
   "options": {},
   "attributes": {
@@ -11,11 +11,6 @@
       "type": "string",
       "default": "",
       "description": "Large watermark text over the viewer (often the product name, e.g. Peregrine)."
-    },
-    "parallax": {
-      "type": "boolean",
-      "default": true,
-      "description": "Enable subtle parallax on the section when supported by the browser."
     },
     "enable360": {
       "type": "boolean",
@@ -37,7 +32,7 @@
       "type": "component",
       "repeatable": false,
       "component": "product.view-360-config",
-      "description": "360° frame folder and pattern (only used when Want 360° view is enabled).",
+      "description": "Upload 360° frames in order (only when 360° is enabled).",
       "conditions": {
         "visible": {
           "==": [

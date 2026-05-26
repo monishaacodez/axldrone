@@ -877,6 +877,45 @@ export interface ProductMiniHero extends Struct.ComponentSchema {
   };
 }
 
+export interface ProductMulti360Section extends Struct.ComponentSchema {
+  collectionName: 'components_product_multi_360_sections';
+  info: {
+    description: 'Tabbed 360\u00B0 / static product viewer (e.g. axl 30, axl 30L, axl 30XL). Each tab has its own media.';
+    displayName: 'Multi 360\u00B0 showcase';
+    icon: 'apps';
+  };
+  attributes: {
+    introHeadline: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    tabs: Schema.Attribute.Component<'product.multi-360-tab', true> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    watermarkText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductMulti360Tab extends Struct.ComponentSchema {
+  collectionName: 'components_product_multi_360_tabs';
+  info: {
+    description: 'One tab in the multi 360\u00B0 viewer (e.g. axl 30, axl 30L). Each tab has its own 360\u00B0 frames or static image.';
+    displayName: '360\u00B0 variant tab';
+    icon: 'picture';
+  };
+  attributes: {
+    enable360: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    splitRevealText: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    staticImage: Schema.Attribute.Media<'images'>;
+    staticImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    view360: Schema.Attribute.Component<'product.view-360-config', false>;
+    watermarkText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
 export interface ProductPdbSection extends Struct.ComponentSchema {
   collectionName: 'components_product_pdb_sections';
   info: {
@@ -909,6 +948,7 @@ export interface ProductPdbVariantBlocks extends Struct.ComponentSchema {
         'product.icon-feature-item',
         'product.split-reveal-block',
         'product.showcase-section',
+        'product.multi-360-section',
         'product.feature-split-row',
         'product.use-cases-section',
         'product.specifications-section',
@@ -945,13 +985,12 @@ export interface ProductPdbVariantIntro extends Struct.ComponentSchema {
 export interface ProductShowcaseSection extends Struct.ComponentSchema {
   collectionName: 'components_product_showcase_sections';
   info: {
-    description: 'Product showcase: upload a static image, or enable 360\u00B0 to use the frame sequence from your public folder.';
+    description: 'Product showcase: static image when 360\u00B0 is off; upload frames under 360\u00B0 frames when 360\u00B0 is on.';
     displayName: '360\u00B0 showcase';
     icon: 'apps';
   };
   attributes: {
     enable360: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    parallax: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     staticImage: Schema.Attribute.Media<'images'>;
     staticImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     view360: Schema.Attribute.Component<'product.view-360-config', false>;
@@ -1082,15 +1121,12 @@ export interface ProductUseCasesSection extends Struct.ComponentSchema {
 export interface ProductView360Config extends Struct.ComponentSchema {
   collectionName: 'components_product_view_360_configs';
   info: {
-    description: 'Tells the frontend where to load numbered frames for the draggable 360\u00B0 view (paths under Next public/).';
-    displayName: '360\u00B0 image sequence';
+    description: 'Upload all 360\u00B0 images in order (drag to reorder). The site uses these uploads only \u2014 no folder paths or frame counts to configure.';
+    displayName: '360\u00B0 frames';
     icon: 'landscape';
   };
   attributes: {
-    amountX: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<10>;
-    filenameX: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'view{index}.png'>;
-    folder: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    section: Schema.Attribute.Media<'images', true>;
   };
 }
 
@@ -1547,6 +1583,8 @@ declare module '@strapi/strapi' {
       'product.logo-slide-item': ProductLogoSlideItem;
       'product.logo-slider-section': ProductLogoSliderSection;
       'product.mini-hero': ProductMiniHero;
+      'product.multi-360-section': ProductMulti360Section;
+      'product.multi-360-tab': ProductMulti360Tab;
       'product.pdb-section': ProductPdbSection;
       'product.pdb-variant-blocks': ProductPdbVariantBlocks;
       'product.pdb-variant-intro': ProductPdbVariantIntro;
