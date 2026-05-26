@@ -3,20 +3,10 @@
   "info": {
     "displayName": "Multi 360° showcase",
     "icon": "apps",
-    "description": "Tabbed 360° / static product viewer (e.g. axl 30, axl 30L, axl 30XL). Each tab has its own media."
+    "description": "Tabbed 360° showcase: each tab uses the same fields as the 360° showcase block (watermark, static image, 360° frames, optional split text)."
   },
   "options": {},
   "attributes": {
-    "watermarkText": {
-      "type": "string",
-      "default": "",
-      "description": "Default watermark if a tab does not set its own."
-    },
-    "introHeadline": {
-      "type": "text",
-      "default": "",
-      "description": "Optional intro above the tabs for the whole section. Use *highlight* for emphasis."
-    },
     "tabs": {
       "type": "component",
       "repeatable": true,

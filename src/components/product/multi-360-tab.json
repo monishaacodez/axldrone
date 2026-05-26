@@ -3,35 +3,35 @@
   "info": {
     "displayName": "360° variant tab",
     "icon": "picture",
-    "description": "One tab in the multi 360° viewer (e.g. axl 30, axl 30L). Each tab has its own 360° frames or static image."
+    "description": "Same fields as the 360° showcase block, plus tab label and optional split text. Empty optional fields are hidden on the site."
   },
   "options": {},
   "attributes": {
     "label": {
       "type": "string",
       "required": true,
-      "description": "Tab label shown above the viewer (e.g. axl 30)."
-    },
-    "watermarkText": {
-      "type": "string",
-      "default": "",
-      "description": "Large watermark behind the viewer for this tab."
+      "description": "Tab label above the viewer (e.g. axl 30)."
     },
     "splitRevealText": {
       "type": "text",
       "default": "",
-      "description": "Optional intro line above the viewer for this tab. Use *highlight* markers for orange emphasis (same as Split reveal block)."
+      "description": "Optional animated intro for this tab only. Use *highlight* for orange emphasis. Leave empty to hide."
+    },
+    "watermarkText": {
+      "type": "string",
+      "default": "",
+      "description": "Large watermark behind the viewer for this tab. Leave empty to hide."
     },
     "enable360": {
       "type": "boolean",
-      "default": true,
-      "description": "When on, show draggable 360° using frames below. When off, show the static image."
+      "default": false,
+      "description": "When enabled, show the draggable 360° viewer. When off, the static image is shown."
     },
     "staticImage": {
       "type": "media",
       "multiple": false,
       "allowedTypes": ["images"],
-      "description": "Still image when 360° is off for this tab."
+      "description": "Still image when 360° is off (or fallback when 360° is enabled but frames are missing)."
     },
     "staticImageAlt": {
       "type": "string",
@@ -42,10 +42,15 @@
       "type": "component",
       "repeatable": false,
       "component": "product.view-360-config",
-      "description": "360° frame uploads for this tab (only when 360° is on).",
+      "description": "Upload 360° frames in order (only when 360° is enabled).",
       "conditions": {
         "visible": {
-          "==": [{ "var": "enable360" }, true]
+          "==": [
+            {
+              "var": "enable360"
+            },
+            true
+          ]
         }
       }
     }

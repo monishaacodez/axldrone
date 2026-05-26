@@ -880,12 +880,11 @@ export interface ProductMiniHero extends Struct.ComponentSchema {
 export interface ProductMulti360Section extends Struct.ComponentSchema {
   collectionName: 'components_product_multi_360_sections';
   info: {
-    description: 'Tabbed 360\u00B0 / static product viewer (e.g. axl 30, axl 30L, axl 30XL). Each tab has its own media.';
+    description: 'Tabbed 360\u00B0 showcase: each tab uses the same fields as the 360\u00B0 showcase block (watermark, static image, 360\u00B0 frames, optional split text).';
     displayName: 'Multi 360\u00B0 showcase';
     icon: 'apps';
   };
   attributes: {
-    introHeadline: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
     tabs: Schema.Attribute.Component<'product.multi-360-tab', true> &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMax<
@@ -894,19 +893,18 @@ export interface ProductMulti360Section extends Struct.ComponentSchema {
         },
         number
       >;
-    watermarkText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
 export interface ProductMulti360Tab extends Struct.ComponentSchema {
   collectionName: 'components_product_multi_360_tabs';
   info: {
-    description: 'One tab in the multi 360\u00B0 viewer (e.g. axl 30, axl 30L). Each tab has its own 360\u00B0 frames or static image.';
+    description: 'Same fields as the 360\u00B0 showcase block, plus tab label and optional split text. Empty optional fields are hidden on the site.';
     displayName: '360\u00B0 variant tab';
     icon: 'picture';
   };
   attributes: {
-    enable360: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    enable360: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     label: Schema.Attribute.String & Schema.Attribute.Required;
     splitRevealText: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
     staticImage: Schema.Attribute.Media<'images'>;
