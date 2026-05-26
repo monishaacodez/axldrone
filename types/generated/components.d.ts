@@ -1516,6 +1516,7 @@ export interface SupportResourceItem extends Struct.ComponentSchema {
     description: Schema.Attribute.Text;
     externalLink: Schema.Attribute.String;
     file: Schema.Attribute.Media<'files' | 'images'>;
+    isExternal: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };

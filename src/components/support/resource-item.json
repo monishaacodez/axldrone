@@ -9,27 +9,50 @@
   "attributes": {
     "title": {
       "type": "string",
-      "required": true,
-      "description": "Resource title (e.g. User Manual)."
+      "required": true
     },
     "description": {
-      "type": "text",
-      "description": "Short description shown under the title."
+      "type": "text"
     },
     "file": {
       "type": "media",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "isExternal"
+            },
+            false
+          ]
+        }
+      },
       "multiple": false,
-      "allowedTypes": ["files", "images"],
-      "description": "Upload a PDF or document. Used when External link is empty."
+      "required": false,
+      "allowedTypes": [
+        "files",
+        "images"
+      ]
     },
     "externalLink": {
       "type": "string",
-      "description": "Optional full URL or site path (e.g. /documents/manual.pdf). Overrides the uploaded file when set."
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "isExternal"
+            },
+            true
+          ]
+        }
+      }
     },
     "openInNewTab": {
       "type": "boolean",
-      "default": true,
-      "description": "Open the download in a new browser tab."
+      "default": true
+    },
+    "isExternal": {
+      "type": "boolean",
+      "default": false
     }
   },
   "config": {}
