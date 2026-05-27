@@ -34,7 +34,8 @@
       "type": "dynamiczone",
       "components": [
         "case-study.latest-posts",
-        "case-study.listing-grid"
+        "case-study.listing-grid",
+        "shared.content-html"
       ]
     },
     "customCss": {

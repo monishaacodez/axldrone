@@ -560,7 +560,11 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     BannerImageAlt: Schema.Attribute.String;
     BannerTitle: Schema.Attribute.String;
     Blocks: Schema.Attribute.DynamicZone<
-      ['case-study.latest-posts', 'case-study.listing-grid']
+      [
+        'case-study.latest-posts',
+        'case-study.listing-grid',
+        'shared.content-html',
+      ]
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -642,6 +646,7 @@ export interface ApiComponentPageComponentPage
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    customCss: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',

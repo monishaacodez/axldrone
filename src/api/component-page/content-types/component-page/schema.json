@@ -45,6 +45,9 @@
         "product.logo-slider-section",
         "shared.content-html"
       ]
+    },
+    "customCss": {
+      "type": "text"
     }
   }
 }
