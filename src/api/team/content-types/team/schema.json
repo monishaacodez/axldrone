@@ -30,6 +30,9 @@
     "BannerImageAlt": {
       "type": "string"
     },
+    "customCss": {
+      "type": "text"
+    },
     "Blocks": {
       "type": "dynamiczone",
       "components": [
@@ -38,9 +41,6 @@
         "team.team-members",
         "shared.content-html"
       ]
-    },
-    "customCss": {
-      "type": "text"
     }
   }
 }
