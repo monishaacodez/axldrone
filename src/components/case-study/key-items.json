@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_case_study_key_items",
+  "info": {
+    "displayName": "Key Items",
+    "icon": "cog"
+  },
+  "options": {},
+  "attributes": {
+    "Value": {
+      "type": "string"
+    },
+    "Label": {
+      "type": "string"
+    },
+    "IsNumber": {
+      "type": "boolean"
+    }
+  },
+  "config": {}
+}

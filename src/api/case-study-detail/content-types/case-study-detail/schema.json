@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "case_study_details",
+  "info": {
+    "singularName": "case-study-detail",
+    "pluralName": "case-study-details",
+    "displayName": "Case Study Detail"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "bannerTitle": {
+      "type": "string"
+    },
+    "bannerLabel": {
+      "type": "string"
+    },
+    "bannerDescription": {
+      "type": "text"
+    },
+    "bannerImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "bannerImageAlt": {
+      "type": "string"
+    },
+    "Blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "case-study.key-highlights",
+        "shared.content-html",
+        "case-study.case-study-video",
+        "case-study.case-study-gallery",
+        "case-study.applications",
+        "case-study.share-section",
+        "case-study.download-section"
+      ]
+    }
+  }
+}

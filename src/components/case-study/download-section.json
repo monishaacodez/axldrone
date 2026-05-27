@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_case_study_download_sections",
+  "info": {
+    "displayName": "Download Section",
+    "icon": "archive"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "pdfUrl": {
+      "type": "string"
+    },
+    "pdfLabel": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

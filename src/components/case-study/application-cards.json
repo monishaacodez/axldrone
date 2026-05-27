@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_case_study_application_cards",
+  "info": {
+    "displayName": "Application Cards",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "cardTitle": {
+      "type": "string"
+    },
+    "cardDescription": {
+      "type": "text"
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  },
+  "config": {}
+}

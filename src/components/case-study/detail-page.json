@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_case_study_detail_pages",
+  "info": {
+    "displayName": "Detail Page",
+    "icon": "earth"
+  },
+  "options": {},
+  "attributes": {
+    "bannerLabel": {
+      "type": "string"
+    },
+    "bannerTitle": {
+      "type": "string"
+    },
+    "bannerDescription": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "bannerImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "bannerImageAlt": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}
