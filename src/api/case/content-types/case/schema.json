@@ -1,9 +1,9 @@
 {
-  "kind": "collectionType",
-  "collectionName": "case_studies",
+  "kind": "singleType",
+  "collectionName": "cases",
   "info": {
-    "singularName": "case-study",
-    "pluralName": "case-studies",
+    "singularName": "case",
+    "pluralName": "cases",
     "displayName": "Case study"
   },
   "options": {
@@ -19,7 +19,7 @@
     },
     "BannerImage": {
       "type": "media",
-      "multiple": false,
+      "multiple": true,
       "allowedTypes": [
         "images",
         "files",
@@ -34,7 +34,8 @@
       "type": "dynamiczone",
       "components": [
         "case-study.latest-posts",
-        "case-study.listing-grid"
+        "case-study.listing-grid",
+        "shared.content-html"
       ]
     },
     "customCss": {

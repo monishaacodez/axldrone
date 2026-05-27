@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_case_study_case_study_videos",
+  "info": {
+    "displayName": "Case Study Video",
+    "icon": "play"
+  },
+  "options": {},
+  "attributes": {
+    "VideoURL": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

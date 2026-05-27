@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_case_study_case_study_galleries",
+  "info": {
+    "displayName": "Case Study Gallery",
+    "icon": "landscape"
+  },
+  "options": {},
+  "attributes": {
+    "mainImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "secondaryImages": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  },
+  "config": {}
+}

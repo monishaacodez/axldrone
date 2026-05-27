@@ -579,12 +579,58 @@ export interface ApiAuthorAuthor extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
-  collectionName: 'case_studies';
+export interface ApiCaseStudyDetailCaseStudyDetail
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'case_study_details';
+  info: {
+    displayName: 'Case Study Detail';
+    pluralName: 'case-study-details';
+    singularName: 'case-study-detail';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    bannerDescription: Schema.Attribute.Text;
+    bannerImage: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    bannerImageAlt: Schema.Attribute.String;
+    bannerLabel: Schema.Attribute.String;
+    bannerTitle: Schema.Attribute.String;
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'case-study.key-highlights',
+        'shared.content-html',
+        'case-study.case-study-video',
+        'case-study.case-study-gallery',
+        'case-study.applications',
+        'case-study.share-section',
+        'case-study.download-section',
+      ]
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::case-study-detail.case-study-detail'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiCaseCase extends Struct.SingleTypeSchema {
+  collectionName: 'cases';
   info: {
     displayName: 'Case study';
-    pluralName: 'case-studies';
-    singularName: 'case-study';
+    pluralName: 'cases';
+    singularName: 'case';
   };
   options: {
     draftAndPublish: true;
@@ -592,22 +638,24 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
   attributes: {
     BannerDescription: Schema.Attribute.Text;
     BannerImage: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios'
+      'images' | 'files' | 'videos' | 'audios',
+      true
     >;
     BannerImageAlt: Schema.Attribute.String;
     BannerTitle: Schema.Attribute.String;
     Blocks: Schema.Attribute.DynamicZone<
-      ['case-study.latest-posts', 'case-study.listing-grid']
+      [
+        'case-study.latest-posts',
+        'case-study.listing-grid',
+        'shared.content-html',
+      ]
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     customCss: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::case-study.case-study'
-    > &
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::case.case'> &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
@@ -1565,7 +1613,8 @@ declare module '@strapi/strapi' {
       'api::about.about': ApiAboutAbout;
       'api::article.article': ApiArticleArticle;
       'api::author.author': ApiAuthorAuthor;
-      'api::case-study.case-study': ApiCaseStudyCaseStudy;
+      'api::case-study-detail.case-study-detail': ApiCaseStudyDetailCaseStudyDetail;
+      'api::case.case': ApiCaseCase;
       'api::category.category': ApiCategoryCategory;
       'api::component-page.component-page': ApiComponentPageComponentPage;
       'api::global.global': ApiGlobalGlobal;

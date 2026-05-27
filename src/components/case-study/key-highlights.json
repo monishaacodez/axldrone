@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_case_study_key_highlights",
+  "info": {
+    "displayName": "Key Highlights",
+    "icon": "archive"
+  },
+  "options": {},
+  "attributes": {
+    "Item": {
+      "type": "component",
+      "component": "case-study.key-items",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

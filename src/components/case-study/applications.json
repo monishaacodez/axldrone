@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_case_study_applications",
+  "info": {
+    "displayName": "Applications",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "Cards": {
+      "type": "component",
+      "component": "case-study.application-cards",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

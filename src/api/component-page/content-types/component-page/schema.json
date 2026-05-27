@@ -51,6 +51,9 @@
 
       ],
       "description": "Optional flexible content blocks to add anywhere in the page (e.g. for custom sections, embeds, or A/B testing)."
+    },
+    "customCss": {
+      "type": "text"
     }
   }
 }

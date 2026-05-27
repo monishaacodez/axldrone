@@ -61,6 +61,7 @@ export interface AboutOurStory extends Struct.ComponentSchema {
   };
   attributes: {
     Description: Schema.Attribute.Text;
+    highlightTitle: Schema.Attribute.String;
     label: Schema.Attribute.String;
     Stories: Schema.Attribute.Component<'about.story', true>;
     title: Schema.Attribute.String;
@@ -471,6 +472,113 @@ export interface BlocksTestimonialsSection extends Struct.ComponentSchema {
   };
 }
 
+export interface CaseStudyApplicationCards extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_application_cards';
+  info: {
+    displayName: 'Application Cards';
+    icon: 'apps';
+  };
+  attributes: {
+    cardDescription: Schema.Attribute.Text;
+    cardTitle: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    imageAlt: Schema.Attribute.String;
+  };
+}
+
+export interface CaseStudyApplications extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_applications';
+  info: {
+    displayName: 'Applications';
+    icon: 'apps';
+  };
+  attributes: {
+    Cards: Schema.Attribute.Component<'case-study.application-cards', true>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface CaseStudyCaseStudyGallery extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_case_study_galleries';
+  info: {
+    displayName: 'Case Study Gallery';
+    icon: 'landscape';
+  };
+  attributes: {
+    mainImage: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    secondaryImages: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
+  };
+}
+
+export interface CaseStudyCaseStudyVideo extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_case_study_videos';
+  info: {
+    displayName: 'Case Study Video';
+    icon: 'play';
+  };
+  attributes: {
+    VideoURL: Schema.Attribute.String;
+  };
+}
+
+export interface CaseStudyDetailPage extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_detail_pages';
+  info: {
+    displayName: 'Detail Page';
+    icon: 'earth';
+  };
+  attributes: {
+    bannerDescription: Schema.Attribute.String;
+    bannerImage: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    bannerImageAlt: Schema.Attribute.String;
+    bannerLabel: Schema.Attribute.String;
+    bannerTitle: Schema.Attribute.String;
+    slug: Schema.Attribute.String;
+  };
+}
+
+export interface CaseStudyDownloadSection extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_download_sections';
+  info: {
+    displayName: 'Download Section';
+    icon: 'archive';
+  };
+  attributes: {
+    pdfLabel: Schema.Attribute.String;
+    pdfUrl: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface CaseStudyKeyHighlights extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_key_highlights';
+  info: {
+    displayName: 'Key Highlights';
+    icon: 'archive';
+  };
+  attributes: {
+    Item: Schema.Attribute.Component<'case-study.key-items', true>;
+  };
+}
+
+export interface CaseStudyKeyItems extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_key_items';
+  info: {
+    displayName: 'Key Items';
+    icon: 'cog';
+  };
+  attributes: {
+    IsNumber: Schema.Attribute.Boolean;
+    Label: Schema.Attribute.String;
+    Value: Schema.Attribute.String;
+  };
+}
+
 export interface CaseStudyLatestPosts extends Struct.ComponentSchema {
   collectionName: 'components_case_study_latest_posts';
   info: {
@@ -492,6 +600,10 @@ export interface CaseStudyListItems extends Struct.ComponentSchema {
   attributes: {
     buttonLink: Schema.Attribute.String;
     buttonText: Schema.Attribute.String;
+    case_study_detail: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::case-study-detail.case-study-detail'
+    >;
     itemDate: Schema.Attribute.String;
     itemDescription: Schema.Attribute.Text;
     itemImage: Schema.Attribute.Media<
@@ -513,6 +625,19 @@ export interface CaseStudyListingGrid extends Struct.ComponentSchema {
   attributes: {
     listGridTitle: Schema.Attribute.String;
     listItem: Schema.Attribute.Component<'case-study.list-items', true>;
+  };
+}
+
+export interface CaseStudyShareSection extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_share_sections';
+  info: {
+    displayName: 'Share Section';
+    icon: 'thumbUp';
+  };
+  attributes: {
+    facebookUrl: Schema.Attribute.String;
+    linkedInUrl: Schema.Attribute.String;
+    xUrl: Schema.Attribute.String;
   };
 }
 
@@ -1790,9 +1915,18 @@ declare module '@strapi/strapi' {
       'blocks.support-product-showcase': BlocksSupportProductShowcase;
       'blocks.support-resources-section': BlocksSupportResourcesSection;
       'blocks.testimonials-section': BlocksTestimonialsSection;
+      'case-study.application-cards': CaseStudyApplicationCards;
+      'case-study.applications': CaseStudyApplications;
+      'case-study.case-study-gallery': CaseStudyCaseStudyGallery;
+      'case-study.case-study-video': CaseStudyCaseStudyVideo;
+      'case-study.detail-page': CaseStudyDetailPage;
+      'case-study.download-section': CaseStudyDownloadSection;
+      'case-study.key-highlights': CaseStudyKeyHighlights;
+      'case-study.key-items': CaseStudyKeyItems;
       'case-study.latest-posts': CaseStudyLatestPosts;
       'case-study.list-items': CaseStudyListItems;
       'case-study.listing-grid': CaseStudyListingGrid;
+      'case-study.share-section': CaseStudyShareSection;
       'case-study.test': CaseStudyTest;
       'component-page.icon-feature-item': ComponentPageIconFeatureItem;
       'component-page.post': ComponentPagePost;
