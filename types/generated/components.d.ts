@@ -472,6 +472,93 @@ export interface BlocksTestimonialsSection extends Struct.ComponentSchema {
   };
 }
 
+export interface CareerBannerSection extends Struct.ComponentSchema {
+  collectionName: 'components_career_banner_sections';
+  info: {
+    description: 'Career hero banner';
+    displayName: 'Banner section';
+    icon: 'layout';
+  };
+  attributes: {
+    Button: Schema.Attribute.Component<'shared.button', false>;
+    Description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<"Join us in building intelligent drone systems that solve real-world challenges. At Axldrone, you'll work on cutting-edge technology, take ownership of meaningful projects, and collaborate with a team driven to push boundaries every day.">;
+    Image: Schema.Attribute.Media<'images'>;
+    ImageAlt: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Axldrone team and drone'>;
+    Title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Shape the Future of Flight'>;
+  };
+}
+
+export interface CareerIntroSection extends Struct.ComponentSchema {
+  collectionName: 'components_career_intro_sections';
+  info: {
+    description: 'Life at Axldrone intro';
+    displayName: 'Intro section';
+    icon: 'apps';
+  };
+  attributes: {
+    Body: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<"At Axldrone, you'll take ownership of meaningful work and collaborate with driven teams to solve real-world challenges across hardware, software, and intelligence. You'll learn by building--testing ideas, refining systems, and creating technology that operates beyond screens and into the field. It's a fast-paced, hands-on environment where curiosity is encouraged, initiative is valued, and every challenge becomes an opportunity to grow.">;
+    Eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'LIFE @AXLDRONE'>;
+    Image: Schema.Attribute.Media<'images'>;
+    ImageAlt: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Life at Axldrone team collaboration'>;
+    Title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Take ownership, learn continuously, and build technology that works in the real world.'>;
+  };
+}
+
+export interface CareerJobCard extends Struct.ComponentSchema {
+  collectionName: 'components_career_job_cards';
+  info: {
+    description: 'Single open position card';
+    displayName: 'Job card';
+    icon: 'briefcase';
+  };
+  attributes: {
+    Link: Schema.Attribute.String;
+    Location: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Kochi, Kerala'>;
+    Slug: Schema.Attribute.UID<'Title'> & Schema.Attribute.Required;
+    Title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Business Development Manager (Retail Sales)'>;
+  };
+}
+
+export interface CareerOpenPositionsSection extends Struct.ComponentSchema {
+  collectionName: 'components_career_open_positions_sections';
+  info: {
+    description: 'Open positions heading and cards';
+    displayName: 'Open positions section';
+    icon: 'bulletList';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Explore current opportunities to build drone technology with impact.'>;
+    Jobs: Schema.Attribute.Component<'career.job-card', true>;
+    Title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Open Positions'>;
+  };
+}
+
+export interface CareerSplitRevealBlock extends Struct.ComponentSchema {
+  collectionName: 'components_career_split_reveal_blocks';
+  info: {
+    description: 'Career split reveal text';
+    displayName: 'Split reveal block';
+    icon: 'paragraph';
+  };
+  attributes: {
+    HeadlineText: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Growth at Axldrone comes from solving real-world challenges {across hardware, software, and intelligence} --where you take ownership, gain hands-on experience, and keep pushing boundaries.'>;
+    showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
+}
+
 export interface CaseStudyApplicationCards extends Struct.ComponentSchema {
   collectionName: 'components_case_study_application_cards';
   info: {
@@ -1909,6 +1996,11 @@ declare module '@strapi/strapi' {
       'blocks.support-product-showcase': BlocksSupportProductShowcase;
       'blocks.support-resources-section': BlocksSupportResourcesSection;
       'blocks.testimonials-section': BlocksTestimonialsSection;
+      'career.banner-section': CareerBannerSection;
+      'career.intro-section': CareerIntroSection;
+      'career.job-card': CareerJobCard;
+      'career.open-positions-section': CareerOpenPositionsSection;
+      'career.split-reveal-block': CareerSplitRevealBlock;
       'case-study.application-cards': CaseStudyApplicationCards;
       'case-study.applications': CaseStudyApplications;
       'case-study.case-study-gallery': CaseStudyCaseStudyGallery;

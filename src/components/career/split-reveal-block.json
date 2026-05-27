@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_career_split_reveal_blocks",
+  "info": {
+    "displayName": "Split reveal block",
+    "icon": "paragraph",
+    "description": "Career split reveal text"
+  },
+  "options": {},
+  "attributes": {
+    "HeadlineText": {
+      "type": "text",
+      "default": "Growth at Axldrone comes from solving real-world challenges {across hardware, software, and intelligence} --where you take ownership, gain hands-on experience, and keep pushing boundaries."
+    },
+    "showHeading": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

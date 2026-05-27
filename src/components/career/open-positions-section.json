@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_career_open_positions_sections",
+  "info": {
+    "displayName": "Open positions section",
+    "icon": "bulletList",
+    "description": "Open positions heading and cards"
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "string",
+      "default": "Open Positions"
+    },
+    "Description": {
+      "type": "text",
+      "default": "Explore current opportunities to build drone technology with impact."
+    },
+    "Jobs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "career.job-card"
+    }
+  }
+}

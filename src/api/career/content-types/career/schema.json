@@ -1,0 +1,43 @@
+{
+  "kind": "singleType",
+  "collectionName": "careers",
+  "info": {
+    "singularName": "career",
+    "pluralName": "careers",
+    "displayName": "Career"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": "Careers"
+    },
+    "metaKeywords": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "customCss": {
+      "type": "text"
+    },
+    "Blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "career.banner-section",
+        "career.split-reveal-block",
+        "career.intro-section",
+        "career.open-positions-section",
+        "product.cta-banner-block",
+        "shared.content-html"
+      ]
+    }
+  }
+}
