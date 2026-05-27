@@ -1233,12 +1233,6 @@ export interface ProductPdbSection extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
-    ariaLabel: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'PDB product line'>;
-    tabBasePath: Schema.Attribute.String & Schema.Attribute.DefaultTo<'/pdb/'>;
-    tabNavId: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'pdb-product-tabs'>;
-    useLinkTabs: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     variants: Schema.Attribute.Component<'product.pdb-variant-blocks', true>;
   };
 }
