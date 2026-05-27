@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_about_our_stories",
+  "info": {
+    "displayName": "Our Story",
+    "icon": "envelop"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "text"
+    },
+    "Stories": {
+      "type": "component",
+      "component": "about.story",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

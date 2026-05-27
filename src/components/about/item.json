@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_about_items",
+  "info": {
+    "displayName": "item",
+    "icon": "book"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

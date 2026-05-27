@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_about_three_column_grids",
+  "info": {
+    "displayName": "Three Column Grid",
+    "icon": "dashboard"
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "text"
+    },
+    "GridCards": {
+      "type": "component",
+      "component": "about.grid-card",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

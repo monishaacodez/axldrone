@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_team_main_team_members",
+  "info": {
+    "displayName": "Main Team Members",
+    "icon": "emotionHappy"
+  },
+  "options": {},
+  "attributes": {
+    "Members": {
+      "type": "component",
+      "component": "team.member",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

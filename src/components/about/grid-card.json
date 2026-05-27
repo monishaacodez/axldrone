@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_about_grid_cards",
+  "info": {
+    "displayName": "Grid Card",
+    "icon": "archive"
+  },
+  "options": {},
+  "attributes": {
+    "CardTitle": {
+      "type": "string"
+    },
+    "CardDescription": {
+      "type": "string"
+    },
+    "CardLocation": {
+      "type": "string"
+    },
+    "CardImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "CardImageAlt": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

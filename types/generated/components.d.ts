@@ -1,5 +1,122 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface AboutCard extends Struct.ComponentSchema {
+  collectionName: 'components_about_cards';
+  info: {
+    displayName: 'Card';
+    icon: 'file';
+  };
+  attributes: {
+    CardDescription: Schema.Attribute.Text;
+    CardImage: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    CardImageAlt: Schema.Attribute.String;
+    CardTitle: Schema.Attribute.String;
+  };
+}
+
+export interface AboutGlobalPresence extends Struct.ComponentSchema {
+  collectionName: 'components_about_global_presences';
+  info: {
+    displayName: 'Global Presence';
+    icon: 'puzzle';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface AboutGridCard extends Struct.ComponentSchema {
+  collectionName: 'components_about_grid_cards';
+  info: {
+    displayName: 'Grid Card';
+    icon: 'archive';
+  };
+  attributes: {
+    CardDescription: Schema.Attribute.String;
+    CardImage: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    CardImageAlt: Schema.Attribute.String;
+    CardLocation: Schema.Attribute.String;
+    CardTitle: Schema.Attribute.String;
+  };
+}
+
+export interface AboutItem extends Struct.ComponentSchema {
+  collectionName: 'components_about_items';
+  info: {
+    displayName: 'item';
+    icon: 'book';
+  };
+  attributes: {
+    label: Schema.Attribute.String;
+    value: Schema.Attribute.String;
+  };
+}
+
+export interface AboutOurStory extends Struct.ComponentSchema {
+  collectionName: 'components_about_our_stories';
+  info: {
+    displayName: 'Our Story';
+    icon: 'envelop';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text;
+    label: Schema.Attribute.String;
+    Stories: Schema.Attribute.Component<'about.story', true>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface AboutStackedCards extends Struct.ComponentSchema {
+  collectionName: 'components_about_stacked_cards';
+  info: {
+    displayName: 'Stacked Cards';
+    icon: 'bulletList';
+  };
+  attributes: {
+    Cards: Schema.Attribute.Component<'about.card', true>;
+    Description: Schema.Attribute.Text;
+    Title: Schema.Attribute.String;
+  };
+}
+
+export interface AboutStatusCounter extends Struct.ComponentSchema {
+  collectionName: 'components_about_status_counters';
+  info: {
+    displayName: 'Status Counter';
+    icon: 'chartBubble';
+  };
+  attributes: {
+    Items: Schema.Attribute.Component<'about.item', true>;
+  };
+}
+
+export interface AboutStory extends Struct.ComponentSchema {
+  collectionName: 'components_about_stories';
+  info: {
+    displayName: 'Story';
+    icon: 'archive';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text;
+    Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ImageAlt: Schema.Attribute.String;
+  };
+}
+
+export interface AboutThreeColumnGrid extends Struct.ComponentSchema {
+  collectionName: 'components_about_three_column_grids';
+  info: {
+    displayName: 'Three Column Grid';
+    icon: 'dashboard';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text;
+    GridCards: Schema.Attribute.Component<'about.grid-card', true>;
+    Title: Schema.Attribute.String;
+  };
+}
+
 export interface BlocksBuildSection extends Struct.ComponentSchema {
   collectionName: 'components_blocks_build_sections';
   info: {
@@ -354,6 +471,61 @@ export interface BlocksTestimonialsSection extends Struct.ComponentSchema {
   };
 }
 
+export interface CaseStudyLatestPosts extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_latest_posts';
+  info: {
+    displayName: 'Latest Posts';
+    icon: 'folder';
+  };
+  attributes: {
+    Posts: Schema.Attribute.Component<'component-page.post', true>;
+    postTitle: Schema.Attribute.String;
+  };
+}
+
+export interface CaseStudyListItems extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_list_items';
+  info: {
+    displayName: 'List Items';
+    icon: 'dashboard';
+  };
+  attributes: {
+    buttonLink: Schema.Attribute.String;
+    buttonText: Schema.Attribute.String;
+    itemDate: Schema.Attribute.String;
+    itemDescription: Schema.Attribute.Text;
+    itemImage: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
+    itemImageAlt: Schema.Attribute.String;
+    itemTags: Schema.Attribute.String;
+    itemTitle: Schema.Attribute.String;
+  };
+}
+
+export interface CaseStudyListingGrid extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_listing_grids';
+  info: {
+    displayName: 'Listing Grid';
+    icon: 'apps';
+  };
+  attributes: {
+    listGridTitle: Schema.Attribute.String;
+    listItem: Schema.Attribute.Component<'case-study.list-items', true>;
+  };
+}
+
+export interface CaseStudyTest extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_tests';
+  info: {
+    displayName: 'test';
+  };
+  attributes: {
+    listGridTitle: Schema.Attribute.String;
+  };
+}
+
 export interface ComponentPageIconFeatureItem extends Struct.ComponentSchema {
   collectionName: 'components_component_page_icon_feature_items';
   info: {
@@ -365,6 +537,20 @@ export interface ComponentPageIconFeatureItem extends Struct.ComponentSchema {
     icon: Schema.Attribute.Media<'images'>;
     iconAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     title: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ComponentPagePost extends Struct.ComponentSchema {
+  collectionName: 'components_component_page_posts';
+  info: {
+    displayName: 'Post';
+  };
+  attributes: {
+    Link: Schema.Attribute.String;
+    postDescription: Schema.Attribute.Text;
+    postImage: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    postImageAlt: Schema.Attribute.String;
+    postTilte: Schema.Attribute.String;
   };
 }
 
@@ -1525,6 +1711,15 @@ export interface SupportResourceItem extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'about.card': AboutCard;
+      'about.global-presence': AboutGlobalPresence;
+      'about.grid-card': AboutGridCard;
+      'about.item': AboutItem;
+      'about.our-story': AboutOurStory;
+      'about.stacked-cards': AboutStackedCards;
+      'about.status-counter': AboutStatusCounter;
+      'about.story': AboutStory;
+      'about.three-column-grid': AboutThreeColumnGrid;
       'blocks.build-section': BlocksBuildSection;
       'blocks.cta-section': BlocksCtaSection;
       'blocks.drone-card': BlocksDroneCard;
@@ -1547,7 +1742,12 @@ declare module '@strapi/strapi' {
       'blocks.support-product-showcase': BlocksSupportProductShowcase;
       'blocks.support-resources-section': BlocksSupportResourcesSection;
       'blocks.testimonials-section': BlocksTestimonialsSection;
+      'case-study.latest-posts': CaseStudyLatestPosts;
+      'case-study.list-items': CaseStudyListItems;
+      'case-study.listing-grid': CaseStudyListingGrid;
+      'case-study.test': CaseStudyTest;
       'component-page.icon-feature-item': ComponentPageIconFeatureItem;
+      'component-page.post': ComponentPagePost;
       'home.banner': HomeBanner;
       'home.drone-component-item': HomeDroneComponentItem;
       'home.faq-item': HomeFaqItem;

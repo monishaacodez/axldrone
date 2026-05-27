@@ -64,7 +64,7 @@ jobs:
       - name: Run deploy script on demo server
         uses: appleboy/ssh-action@v1.2.2
         with:
-          host: ${{ vars.DEMO_SERVER_HOST }}
+          host: ${{ secrets.DEMO_SERVER_HOST }}
           username: ${{ vars.DEMO_SERVER_USER }}
           key: ${{ secrets.DEMO_SSH_PRIVATE_KEY }}
           script: |

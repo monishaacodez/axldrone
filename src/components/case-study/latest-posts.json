@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_case_study_latest_posts",
+  "info": {
+    "displayName": "Latest Posts",
+    "icon": "folder"
+  },
+  "options": {},
+  "attributes": {
+    "postTitle": {
+      "type": "string"
+    },
+    "Posts": {
+      "type": "component",
+      "component": "component-page.post",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}
