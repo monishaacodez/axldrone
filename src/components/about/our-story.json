@@ -19,6 +19,9 @@
       "type": "component",
       "component": "about.story",
       "repeatable": true
+    },
+    "highlightTitle": {
+      "type": "string"
     }
   },
   "config": {}

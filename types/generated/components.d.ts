@@ -61,6 +61,7 @@ export interface AboutOurStory extends Struct.ComponentSchema {
   };
   attributes: {
     Description: Schema.Attribute.Text;
+    highlightTitle: Schema.Attribute.String;
     label: Schema.Attribute.String;
     Stories: Schema.Attribute.Component<'about.story', true>;
     title: Schema.Attribute.String;
