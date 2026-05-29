@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_rent_drone_split_reveal_blocks",
+  "info": {
+    "displayName": "Split reveal block",
+    "icon": "paragraph",
+    "description": "Rent a drone split reveal text with highlight span"
+  },
+  "options": {},
+  "attributes": {
+    "TextBefore": {
+      "type": "text"
+    },
+    "Highlight": {
+      "type": "string"
+    },
+    "TextAfter": {
+      "type": "text"
+    },
+    "showHeading": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

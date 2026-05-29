@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_rent_drone_services_sections",
+  "info": {
+    "displayName": "Services section",
+    "icon": "apps",
+    "description": "Grid of rent-a-drone service cards"
+  },
+  "options": {},
+  "attributes": {
+    "Items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "rent-drone.service-item"
+    }
+  }
+}

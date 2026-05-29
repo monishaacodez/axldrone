@@ -1144,6 +1144,9 @@ export interface ProductActionButton extends Struct.ComponentSchema {
     link: Schema.Attribute.String;
     openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     text: Schema.Attribute.String & Schema.Attribute.Required;
+    type: Schema.Attribute.Enumeration<['border-btn', 'filled-btn', 'link']> &
+      Schema.Attribute.DefaultTo<'border-btn'>;
+    variant: Schema.Attribute.String;
   };
 }
 
@@ -1528,6 +1531,123 @@ export interface ProductView360Config extends Struct.ComponentSchema {
   };
   attributes: {
     section: Schema.Attribute.Media<'images', true>;
+  };
+}
+
+export interface RentDroneBentoItem extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_bento_items';
+  info: {
+    description: 'Pick a grid slot (layout is fixed on the website). Upload an image for image slots, or fill title/description for the CTA slot. One entry per slot only.';
+    displayName: 'Bento grid item';
+    icon: 'picture';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    icon: Schema.Attribute.Media<'images'>;
+    image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String;
+    layoutSlot: Schema.Attribute.Enumeration<
+      [
+        'slot_1',
+        'slot_2',
+        'slot_3',
+        'slot_4',
+        'slot_5',
+        'slot_cta',
+        'slot_6',
+        'slot_7',
+        'slot_8',
+      ]
+    > &
+      Schema.Attribute.Required;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface RentDroneBottomBannerSection extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_bottom_banner_sections';
+  info: {
+    description: 'Parallax CTA banner. Button style is fixed on the site; only label and link are editable (max 2 buttons, in order).';
+    displayName: 'Bottom banner section';
+    icon: 'landscape';
+  };
+  attributes: {
+    Actions: Schema.Attribute.Component<'shared.button', true>;
+    Heading: Schema.Attribute.String;
+    Image: Schema.Attribute.Media<'images'>;
+    ImageAlt: Schema.Attribute.String;
+    Logo: Schema.Attribute.Media<'images'>;
+  };
+}
+
+export interface RentDroneIntroSection extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_intro_sections';
+  info: {
+    description: 'Hero heading and bento image grid';
+    displayName: 'Intro section';
+    icon: 'layout';
+  };
+  attributes: {
+    Actions: Schema.Attribute.Component<'shared.button', true>;
+    BentoItems: Schema.Attribute.Component<'rent-drone.bento-item', true>;
+    Description: Schema.Attribute.Text;
+    Heading: Schema.Attribute.Text;
+  };
+}
+
+export interface RentDroneServiceItem extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_service_items';
+  info: {
+    description: 'Rent a drone service grid card';
+    displayName: 'Service card';
+    icon: 'picture';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    itemKey: Schema.Attribute.String & Schema.Attribute.Required;
+    link: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface RentDroneServicesSection extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_services_sections';
+  info: {
+    description: 'Grid of rent-a-drone service cards';
+    displayName: 'Services section';
+    icon: 'apps';
+  };
+  attributes: {
+    Items: Schema.Attribute.Component<'rent-drone.service-item', true>;
+  };
+}
+
+export interface RentDroneSplitRevealBlock extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_split_reveal_blocks';
+  info: {
+    description: 'Rent a drone split reveal text with highlight span';
+    displayName: 'Split reveal block';
+    icon: 'paragraph';
+  };
+  attributes: {
+    Highlight: Schema.Attribute.String;
+    showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    TextAfter: Schema.Attribute.Text;
+    TextBefore: Schema.Attribute.Text;
+  };
+}
+
+export interface RentDroneTextBlockSection extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_text_block_sections';
+  info: {
+    description: 'Heading and body paragraphs';
+    displayName: 'Text block section';
+    icon: 'bulletList';
+  };
+  attributes: {
+    Heading: Schema.Attribute.String;
+    Paragraphs: Schema.Attribute.Component<'career.text-line', true>;
   };
 }
 
@@ -2077,6 +2197,13 @@ declare module '@strapi/strapi' {
       'product.use-case-card': ProductUseCaseCard;
       'product.use-cases-section': ProductUseCasesSection;
       'product.view-360-config': ProductView360Config;
+      'rent-drone.bento-item': RentDroneBentoItem;
+      'rent-drone.bottom-banner-section': RentDroneBottomBannerSection;
+      'rent-drone.intro-section': RentDroneIntroSection;
+      'rent-drone.service-item': RentDroneServiceItem;
+      'rent-drone.services-section': RentDroneServicesSection;
+      'rent-drone.split-reveal-block': RentDroneSplitRevealBlock;
+      'rent-drone.text-block-section': RentDroneTextBlockSection;
       'seo.additional-seo': SeoAdditionalSeo;
       'shared.button': SharedButton;
       'shared.content-html': SharedContentHtml;

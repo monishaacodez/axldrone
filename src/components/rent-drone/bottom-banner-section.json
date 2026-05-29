@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_rent_drone_bottom_banner_sections",
+  "info": {
+    "displayName": "Bottom banner section",
+    "icon": "landscape",
+    "description": "Parallax CTA banner. Button style is fixed on the site; only label and link are editable (max 2 buttons, in order)."
+  },
+  "options": {},
+  "attributes": {
+    "Image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "ImageAlt": {
+      "type": "string"
+    },
+    "Logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "Heading": {
+      "type": "string"
+    },
+    "Actions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.button"
+    }
+  }
+}

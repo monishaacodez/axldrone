@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_rent_drone_intro_sections",
+  "info": {
+    "displayName": "Intro section",
+    "icon": "layout",
+    "description": "Hero heading and bento image grid"
+  },
+  "options": {},
+  "attributes": {
+    "Heading": {
+      "type": "text"
+    },
+    "Description": {
+      "type": "text"
+    },
+    "Actions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.button"
+    },
+    "BentoItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "rent-drone.bento-item"
+    }
+  }
+}

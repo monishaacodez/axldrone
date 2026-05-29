@@ -20,6 +20,8 @@
     "seed:support:permissions": "node ./scripts/seed-support-permissions.js",
     "seed:career:jobs": "node ./scripts/seed-career-jobs.js",
     "seed:career:permissions": "node ./scripts/seed-career-job-permissions.js",
+    "seed:rent-a-drone": "node ./scripts/seed-rent-a-drone.js",
+    "seed:rent-a-drone:permissions": "node ./scripts/seed-rent-a-drone-permissions.js",
     "migrate:software:collection": "node ./scripts/migrate-software-single-to-collection.js",
     "fix:software:slug": "node ./scripts/ensure-software-admin-layout-run.js",
     "seed:footer:menu": "node ./scripts/seed-footer-menu-wireframe.js",

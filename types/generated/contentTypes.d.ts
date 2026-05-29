@@ -1025,6 +1025,51 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiRentADroneRentADrone extends Struct.SingleTypeSchema {
+  collectionName: 'rent_a_drones';
+  info: {
+    description: 'Rent a Drone page (/rent-a-drone/)';
+    displayName: 'Rent a Drone';
+    pluralName: 'rent-a-drones';
+    singularName: 'rent-a-drone';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'rent-drone.intro-section',
+        'rent-drone.split-reveal-block',
+        'rent-drone.services-section',
+        'rent-drone.text-block-section',
+        'rent-drone.bottom-banner-section',
+        'product.cta-banner-block',
+      ]
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    customCss: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::rent-a-drone.rent-a-drone'
+    > &
+      Schema.Attribute.Private;
+    metaKeywords: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 500;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Rent a Drone'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiSoftwareSoftware extends Struct.CollectionTypeSchema {
   collectionName: 'softwares';
   info: {
@@ -1712,6 +1757,7 @@ declare module '@strapi/strapi' {
       'api::home.home': ApiHomeHome;
       'api::industry.industry': ApiIndustryIndustry;
       'api::product.product': ApiProductProduct;
+      'api::rent-a-drone.rent-a-drone': ApiRentADroneRentADrone;
       'api::software.software': ApiSoftwareSoftware;
       'api::support.support': ApiSupportSupport;
       'api::team.team': ApiTeamTeam;
