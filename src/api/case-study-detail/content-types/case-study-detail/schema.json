@@ -42,7 +42,8 @@
         "case-study.case-study-gallery",
         "case-study.applications",
         "case-study.share-section",
-        "case-study.download-section"
+        "case-study.download-section",
+        "product.cta-banner-block"
       ]
     }
   }

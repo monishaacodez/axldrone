@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_partner_partner_listing_blocks",
+  "info": {
+    "displayName": "Partner Listing Block",
+    "icon": "dashboard"
+  },
+  "options": {},
+  "attributes": {},
+  "config": {}
+}
