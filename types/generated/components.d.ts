@@ -539,7 +539,6 @@ export interface CareerOpenPositionsSection extends Struct.ComponentSchema {
   attributes: {
     Description: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<'Explore current opportunities to build drone technology with impact.'>;
-    Jobs: Schema.Attribute.Component<'career.job-card', true>;
     Title: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Open Positions'>;
   };
@@ -556,6 +555,18 @@ export interface CareerSplitRevealBlock extends Struct.ComponentSchema {
     HeadlineText: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<'Growth at Axldrone comes from solving real-world challenges {across hardware, software, and intelligence} --where you take ownership, gain hands-on experience, and keep pushing boundaries.'>;
     showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
+}
+
+export interface CareerTextLine extends Struct.ComponentSchema {
+  collectionName: 'components_career_text_lines';
+  info: {
+    description: 'Single bullet line for qualifications or soft skills';
+    displayName: 'Text line';
+    icon: 'bulletList';
+  };
+  attributes: {
+    text: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -2001,6 +2012,7 @@ declare module '@strapi/strapi' {
       'career.job-card': CareerJobCard;
       'career.open-positions-section': CareerOpenPositionsSection;
       'career.split-reveal-block': CareerSplitRevealBlock;
+      'career.text-line': CareerTextLine;
       'case-study.application-cards': CaseStudyApplicationCards;
       'case-study.applications': CaseStudyApplications;
       'case-study.case-study-gallery': CaseStudyCaseStudyGallery;

@@ -14,11 +14,6 @@
     "Description": {
       "type": "text",
       "default": "Explore current opportunities to build drone technology with impact."
-    },
-    "Jobs": {
-      "type": "component",
-      "repeatable": true,
-      "component": "career.job-card"
     }
   }
 }

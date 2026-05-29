@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_career_text_lines",
+  "info": {
+    "displayName": "Text line",
+    "icon": "bulletList",
+    "description": "Single bullet line for qualifications or soft skills"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

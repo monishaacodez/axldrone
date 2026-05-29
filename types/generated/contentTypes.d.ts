@@ -579,6 +579,45 @@ export interface ApiAuthorAuthor extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCareerJobCareerJob extends Struct.CollectionTypeSchema {
+  collectionName: 'career_jobs';
+  info: {
+    description: 'One entry per job detail page (/career/[slug]/).';
+    displayName: 'Career Job';
+    pluralName: 'career-jobs';
+    singularName: 'career-job';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    applyLink: Schema.Attribute.String;
+    banner: Schema.Attribute.Component<'career.banner-section', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    experience: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::career-job.career-job'
+    > &
+      Schema.Attribute.Private;
+    location: Schema.Attribute.String;
+    objectives: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    qualifications: Schema.Attribute.Component<'career.text-line', true>;
+    reportsTo: Schema.Attribute.String;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    softSkills: Schema.Attribute.Component<'career.text-line', true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCareerCareer extends Struct.SingleTypeSchema {
   collectionName: 'careers';
   info: {
@@ -1660,6 +1699,7 @@ declare module '@strapi/strapi' {
       'api::about.about': ApiAboutAbout;
       'api::article.article': ApiArticleArticle;
       'api::author.author': ApiAuthorAuthor;
+      'api::career-job.career-job': ApiCareerJobCareerJob;
       'api::career.career': ApiCareerCareer;
       'api::case-study-detail.case-study-detail': ApiCaseStudyDetailCaseStudyDetail;
       'api::case.case': ApiCaseCase;

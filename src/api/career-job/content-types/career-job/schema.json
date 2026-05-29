@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "career_jobs",
+  "info": {
+    "singularName": "career-job",
+    "pluralName": "career-jobs",
+    "displayName": "Career Job",
+    "description": "One entry per job detail page (/career/[slug]/)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "location": {
+      "type": "string"
+    },
+    "reportsTo": {
+      "type": "string"
+    },
+    "experience": {
+      "type": "string"
+    },
+    "objectives": {
+      "type": "text"
+    },
+    "applyLink": {
+      "type": "string"
+    },
+    "banner": {
+      "type": "component",
+      "repeatable": false,
+      "component": "career.banner-section"
+    },
+    "qualifications": {
+      "type": "component",
+      "repeatable": true,
+      "component": "career.text-line"
+    },
+    "softSkills": {
+      "type": "component",
+      "repeatable": true,
+      "component": "career.text-line"
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}
