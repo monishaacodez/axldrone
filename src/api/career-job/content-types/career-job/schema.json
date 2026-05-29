@@ -36,10 +36,15 @@
     "applyLink": {
       "type": "string"
     },
-    "banner": {
-      "type": "component",
-      "repeatable": false,
-      "component": "career.banner-section"
+    "bannerDescription": {
+      "type": "text"
+    },
+    "showBannerButton": {
+      "type": "boolean",
+      "default": false
+    },
+    "bannerButtonText": {
+      "type": "string"
     },
     "qualifications": {
       "type": "component",

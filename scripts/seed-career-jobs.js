@@ -26,6 +26,10 @@ const CAREER_JOBS = [
       'Tech Enthusiast: Must be able to explain complex drone specs (flight time, payload, sensor types) in simple retail terms.',
     ],
     applyLink: '#apply',
+    showBannerButton: true,
+    bannerButtonText: 'Back to listing',
+    bannerDescription:
+      "Join us in building intelligent drone systems that solve real-world challenges. At Axldrone, you'll work on cutting-edge technology, take ownership of meaningful projects, and collaborate with a team driven to push boundaries every day.",
   },
   {
     slug: 'senior-electronics-engineer',
@@ -42,6 +46,8 @@ const CAREER_JOBS = [
       'Ability to work effectively in a team-oriented environment.',
     ],
     applyLink: '#apply',
+    showBannerButton: true,
+    bannerButtonText: 'Back to listing',
   },
   {
     slug: 'marketing-director',
@@ -58,6 +64,8 @@ const CAREER_JOBS = [
       'Ability to drive marketing initiatives and campaigns.',
     ],
     applyLink: '#apply',
+    showBannerButton: true,
+    bannerButtonText: 'Back to listing',
   },
   {
     slug: 'assembly-technician',
@@ -74,6 +82,8 @@ const CAREER_JOBS = [
       'Ability to follow instructions and work in a structured environment.',
     ],
     applyLink: '#apply',
+    showBannerButton: true,
+    bannerButtonText: 'Back to listing',
   },
   {
     slug: 'zoho-administrator',
@@ -90,6 +100,8 @@ const CAREER_JOBS = [
       'Ability to provide technical support and training to users.',
     ],
     applyLink: '#apply',
+    showBannerButton: true,
+    bannerButtonText: 'Back to listing',
   },
   {
     slug: 'production-factory-manager',
@@ -106,23 +118,14 @@ const CAREER_JOBS = [
       'Commitment to safety, quality, and continuous improvement.',
     ],
     applyLink: '#apply',
+    showBannerButton: true,
+    bannerButtonText: 'Back to listing',
   },
 ];
 
 function toTextLines(lines) {
   return (lines || []).map((text) => ({ text }));
 }
-
-const DEFAULT_DETAIL_BANNER = {
-  Title: 'Shape the Future of Flight',
-  Description:
-    "Join us in building intelligent drone systems that solve real-world challenges. At Axldrone, you'll work on cutting-edge technology, take ownership of meaningful projects, and collaborate with a team driven to push boundaries every day.",
-  ImageAlt: 'Axldrone team and drone',
-  Button: {
-    text: 'Back to listing',
-    link: '/career',
-  },
-};
 
 function buildPayload(job) {
   return {
@@ -133,7 +136,9 @@ function buildPayload(job) {
     experience: job.experience || '',
     objectives: job.objectives || '',
     applyLink: job.applyLink || '#apply',
-    banner: job.banner || DEFAULT_DETAIL_BANNER,
+    bannerDescription: job.bannerDescription || '',
+    showBannerButton: job.showBannerButton ?? true,
+    bannerButtonText: job.bannerButtonText || 'Back to listing',
     qualifications: toTextLines(job.qualifications),
     softSkills: toTextLines(job.softSkills),
   };

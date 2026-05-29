@@ -592,7 +592,8 @@ export interface ApiCareerJobCareerJob extends Struct.CollectionTypeSchema {
   };
   attributes: {
     applyLink: Schema.Attribute.String;
-    banner: Schema.Attribute.Component<'career.banner-section', false>;
+    bannerButtonText: Schema.Attribute.String;
+    bannerDescription: Schema.Attribute.Text;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -609,6 +610,8 @@ export interface ApiCareerJobCareerJob extends Struct.CollectionTypeSchema {
     qualifications: Schema.Attribute.Component<'career.text-line', true>;
     reportsTo: Schema.Attribute.String;
     seo: Schema.Attribute.Component<'shared.seo', false>;
+    showBannerButton: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     softSkills: Schema.Attribute.Component<'career.text-line', true>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
