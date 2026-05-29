@@ -695,6 +695,7 @@ export interface ApiCaseStudyDetailCaseStudyDetail
         'case-study.applications',
         'case-study.share-section',
         'case-study.download-section',
+        'product.cta-banner-block',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -963,6 +964,42 @@ export interface ApiIndustryIndustry extends Struct.CollectionTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     slug: Schema.Attribute.UID<'Title'> & Schema.Attribute.Required;
     Title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
+  collectionName: 'partners';
+  info: {
+    displayName: 'Partner';
+    pluralName: 'partners';
+    singularName: 'partner';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    bannerDescription: Schema.Attribute.Text;
+    bannerImage: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    bannerImageAlt: Schema.Attribute.String;
+    bannerTitle: Schema.Attribute.String;
+    Blocks: Schema.Attribute.DynamicZone<['partner.partner-listing']>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::partner.partner'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.String;
+    tabTitle: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1756,6 +1793,7 @@ declare module '@strapi/strapi' {
       'api::global.global': ApiGlobalGlobal;
       'api::home.home': ApiHomeHome;
       'api::industry.industry': ApiIndustryIndustry;
+      'api::partner.partner': ApiPartnerPartner;
       'api::product.product': ApiProductProduct;
       'api::rent-a-drone.rent-a-drone': ApiRentADroneRentADrone;
       'api::software.software': ApiSoftwareSoftware;

@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_partner_partner_listings",
+  "info": {
+    "displayName": "Partner Listing",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "logos": {
+      "type": "component",
+      "component": "partner.partner-logo-listing",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

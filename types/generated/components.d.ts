@@ -1133,6 +1133,42 @@ export interface NavigationMegaPanel extends Struct.ComponentSchema {
   };
 }
 
+export interface PartnerPartnerListing extends Struct.ComponentSchema {
+  collectionName: 'components_partner_partner_listings';
+  info: {
+    displayName: 'Partner Listing';
+    icon: 'apps';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    imageAlt: Schema.Attribute.String;
+    logos: Schema.Attribute.Component<'partner.partner-logo-listing', true>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface PartnerPartnerListingBlock extends Struct.ComponentSchema {
+  collectionName: 'components_partner_partner_listing_blocks';
+  info: {
+    displayName: 'Partner Listing Block';
+    icon: 'dashboard';
+  };
+  attributes: {};
+}
+
+export interface PartnerPartnerLogoListing extends Struct.ComponentSchema {
+  collectionName: 'components_partner_partner_logo_listings';
+  info: {
+    displayName: 'Partner Logo Listing';
+    icon: 'bulletList';
+  };
+  attributes: {
+    logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    logoAlt: Schema.Attribute.String;
+  };
+}
+
 export interface ProductActionButton extends Struct.ComponentSchema {
   collectionName: 'components_product_action_buttons';
   info: {
@@ -2172,6 +2208,9 @@ declare module '@strapi/strapi' {
       'industry.tab-view-use-cases': IndustryTabViewUseCases;
       'navigation.footer-column': NavigationFooterColumn;
       'navigation.mega-panel': NavigationMegaPanel;
+      'partner.partner-listing': PartnerPartnerListing;
+      'partner.partner-listing-block': PartnerPartnerListingBlock;
+      'partner.partner-logo-listing': PartnerPartnerLogoListing;
       'product.action-button': ProductActionButton;
       'product.brochure-cta': ProductBrochureCta;
       'product.cta-banner-block': ProductCtaBannerBlock;
