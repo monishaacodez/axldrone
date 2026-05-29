@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_career_intro_sections",
+  "info": {
+    "displayName": "Intro section",
+    "icon": "apps",
+    "description": "Life at Axldrone intro"
+  },
+  "options": {},
+  "attributes": {
+    "Eyebrow": {
+      "type": "string",
+      "default": "LIFE @AXLDRONE"
+    },
+    "Title": {
+      "type": "string",
+      "default": "Take ownership, learn continuously, and build technology that works in the real world."
+    },
+    "Body": {
+      "type": "text",
+      "default": "At Axldrone, you'll take ownership of meaningful work and collaborate with driven teams to solve real-world challenges across hardware, software, and intelligence. You'll learn by building--testing ideas, refining systems, and creating technology that operates beyond screens and into the field. It's a fast-paced, hands-on environment where curiosity is encouraged, initiative is valued, and every challenge becomes an opportunity to grow."
+    },
+    "Image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "ImageAlt": {
+      "type": "string",
+      "default": "Life at Axldrone team collaboration"
+    }
+  }
+}

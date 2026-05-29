@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_product_multi_360_sections",
+  "info": {
+    "displayName": "Multi 360° showcase",
+    "icon": "apps",
+    "description": "Tabbed 360° showcase: each tab uses the same fields as the 360° showcase block (watermark, static image, 360° frames, optional split text)."
+  },
+  "options": {},
+  "attributes": {
+    "tabs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.multi-360-tab",
+      "required": true,
+      "min": 1,
+      "description": "Variant tabs; each tab switches 360° frames or static image."
+    }
+  },
+  "config": {}
+}

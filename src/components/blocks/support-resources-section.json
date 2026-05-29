@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_blocks_support_resources_sections",
+  "info": {
+    "displayName": "Support — Downloads list",
+    "icon": "file",
+    "description": "List of manuals and documents on a Support product detail page."
+  },
+  "options": {},
+  "attributes": {
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "support.resource-item",
+      "description": "Add each downloadable resource (PDF, policy, registration form, etc.)."
+    }
+  },
+  "config": {}
+}

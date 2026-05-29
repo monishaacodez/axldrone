@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_product_spec_tabs",
+  "info": {
+    "displayName": "Tab",
+    "icon": "layer",
+    "description": "One tab: image and intro at the top, repeatable spec groups (each can have a section heading and/or group title), then brochure download."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Tab label in the tab bar (e.g. axl 30)."
+    },
+    "tabImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Product image shown at the top of this tab."
+    },
+    "tabImageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the tab image."
+    },
+    "description": {
+      "type": "text",
+      "default": "",
+      "description": "Intro paragraph beside the image at the top of this tab."
+    },
+    "groups": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.spec-group",
+      "description": "Repeatable groups. Toggle Show heading on a group for Recommended Components style; leave off for normal GENERAL / PERFORMANCE groups."
+    },
+    "brochure": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.brochure-cta",
+      "description": "Brochure / manual download CTA at the bottom of this tab."
+    }
+  },
+  "config": {}
+}

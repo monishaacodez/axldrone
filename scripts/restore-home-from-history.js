@@ -46,7 +46,8 @@ function normalizeHistoryHome(data) {
     title: b.title || '',
     description: b.description || '',
     backgroundVideoUrl: b.backgroundVideoUrl || '',
-    droneImage: rel(b.droneImage),
+    backgroundImage: rel(b.backgroundImage) || rel(b.droneImage),
+    backgroundImageAlt: b.backgroundImageAlt || b.droneImageAlt || '',
     buttons: (b.buttons || []).map(normalizeButton).filter(Boolean),
   }));
 
@@ -59,7 +60,6 @@ function normalizeHistoryHome(data) {
         title: d.title || '',
         description: d.description || '',
         image: rel(d.image),
-        variant: d.variant || 'small',
         theme: d.theme || 'dark',
         links: (d.links || []).map(normalizeButton).filter(Boolean),
       }));

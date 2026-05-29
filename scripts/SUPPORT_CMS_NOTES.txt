@@ -1,0 +1,59 @@
+Support CMS (Strapi)
+====================
+
+Content type
+------------
+Support (single type) — /support listing and all product detail pages
+
+Fields
+------
+- SEO
+- Download popup (fixed field — not in Blocks)
+- Blocks:
+  • Support — Hero
+  • Support — Product catalog  ← tabs + ALL product cards here
+  • Bottom CTA banner
+
+Product catalog block (editor workflow)
+---------------------------------------
+Open Support → Blocks → “Support — Product catalog”:
+
+A) Categories (tabs)
+   - Category key (e.g. drones) + Label (e.g. Drones)
+
+B) Products (repeatable “Product card + detail page”)
+   Each product has two parts:
+
+   CARD (grid on /support)
+   - Category key — must match a tab above
+   - Title — product name on the card
+   - Slug — URL /support/{slug}/ (after Download → Verify)
+   - Card description — short text under title
+   - Card image — thumbnail (required)
+   - Card image alt
+   - Download button label — default “Download”
+
+   DETAIL PAGE (nested “Detail page” component)
+   - SEO
+   - Hero: title, subtitle, image, back link options
+   - Showcase: title, long description, watermark word, large image
+   - Downloads: repeatable resources (PDF / external link)
+   - CTA banner (optional; uses listing CTA if empty)
+
+User flow on site
+-----------------
+1. Visitor sees tabbed grid (card image, title, description, Download button)
+2. Download opens popup (from Support → Download popup field)
+3. Verify → navigates to /support/{slug}
+4. Detail page: Hero + back link, Product showcase, Downloads list, CTA
+
+Setup
+-----
+cd axldrone
+npm run develop
+npm run seed:support:permissions
+npm run seed:support:static   # fills catalog products + detail sections
+
+Publish Support single type after editing.
+
+Frontend maps SupportDetailClient from the nested Detail page fields.

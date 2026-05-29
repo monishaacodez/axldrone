@@ -4,4 +4,5 @@
 
 import { factories } from '@strapi/strapi';
 
-export default factories.createCoreRouter('api::team.team');
+// See `controllers/team.ts` for rationale.
+export default factories.createCoreRouter('api::team.team' as any);

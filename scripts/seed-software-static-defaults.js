@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Publishes Software single type to match frontend backup:
+ * Publishes Software collection entry (slug: software) to match frontend backup:
  * `frontend/axldrone/src/lib/softwarePageStaticBackup.js`
  *
  * Media: uploads from `frontend/axldrone/public/images` (or placeholders when paths missing).
@@ -136,6 +136,7 @@ async function uploadLocalPublicImages(strapi) {
 function buildSoftwarePayload(I) {
   return {
     title: 'Software',
+    slug: 'software',
     Blocks: [
       {
         __component: 'blocks.software-app-intro',
@@ -299,20 +300,24 @@ async function seedStaticSoftware(strapi) {
   const ids = await uploadLocalPublicImages(strapi);
   const payload = buildSoftwarePayload(ids);
 
-  const row = await strapi.db.query('api::software.software').findOne({ where: {} });
-  if (!row) {
-    await strapi.documents('api::software.software').create({
+  const uid = 'api::software.software';
+  const row =
+    (await strapi.db.query(uid).findOne({ where: { slug: 'software' } })) ||
+    (await strapi.db.query(uid).findOne({ where: {} }));
+
+  if (!row?.documentId) {
+    await strapi.documents(uid).create({
       data: payload,
       status: 'published',
     });
-    console.log('Software: created and published.');
+    console.log('Software: created and published (slug: software).');
   } else {
-    await strapi.documents('api::software.software').update({
+    await strapi.documents(uid).update({
       documentId: row.documentId,
       data: payload,
       status: 'published',
     });
-    console.log('Software: updated and published.');
+    console.log(`Software: updated and published (documentId: ${row.documentId}).`);
   }
 }
 

@@ -48,14 +48,18 @@
         "product.icon-feature-item",
         "product.split-reveal-block",
         "product.showcase-section",
+        "product.multi-360-section",
         "product.feature-split-row",
         "product.use-cases-section",
         "product.specifications-section",
+        "product.specifications-with-download-section",
         "product.brochure-cta",
         "product.cta-banner-block",
         "product.logo-slider-section",
+        "product.pdb-section",
         "shared.content-html"
-      ]
+      ],
+      "description": "Optional flexible content blocks to add anywhere in the page (e.g. for custom sections, embeds, or A/B testing)."
     }
   }
 }

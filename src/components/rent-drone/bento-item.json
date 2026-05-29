@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_rent_drone_bento_items",
+  "info": {
+    "displayName": "Bento grid item",
+    "icon": "picture",
+    "description": "Pick a grid slot (layout is fixed on the website). Upload an image for image slots, or fill title/description for the CTA slot. One entry per slot only."
+  },
+  "options": {},
+  "attributes": {
+    "layoutSlot": {
+      "type": "enumeration",
+      "enum": [
+        "slot_1",
+        "slot_2",
+        "slot_3",
+        "slot_4",
+        "slot_5",
+        "slot_cta",
+        "slot_6",
+        "slot_7",
+        "slot_8"
+      ],
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

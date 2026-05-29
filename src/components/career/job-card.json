@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_career_job_cards",
+  "info": {
+    "displayName": "Job card",
+    "icon": "briefcase",
+    "description": "Single open position card"
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "string",
+      "required": true,
+      "default": "Business Development Manager (Retail Sales)"
+    },
+    "Location": {
+      "type": "string",
+      "default": "Kochi, Kerala"
+    },
+    "Slug": {
+      "type": "uid",
+      "targetField": "Title",
+      "required": true
+    },
+    "Link": {
+      "type": "string"
+    }
+  }
+}

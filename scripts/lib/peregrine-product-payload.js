@@ -63,6 +63,7 @@ function peregrineProductPayload() {
     showcase: {
       watermarkText: 'Peregrine',
       parallax: true,
+      enable360: true,
       view360: {
         folder: '/images/product360/',
         filenameX: 'view{index}.png',

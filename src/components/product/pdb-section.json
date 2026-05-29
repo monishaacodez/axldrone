@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_product_pdb_sections",
+  "info": {
+    "displayName": "PDB product line (tabs)",
+    "icon": "apps",
+    "description": "Tab menu only — each tab loads its own blocks (intro, icons, showcase, specs, etc.). No banner."
+  },
+  "options": {},
+  "attributes": {
+    "variants": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.pdb-variant-blocks",
+      "description": "One row per tab (PDB 80A, 400A, …). Add blocks inside each variant."
+    }
+  },
+  "config": {}
+}

@@ -107,6 +107,43 @@ export interface AdminApiTokenPermission extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface AdminAuditLog extends Struct.CollectionTypeSchema {
+  collectionName: 'strapi_audit_logs';
+  info: {
+    displayName: 'Audit Log';
+    pluralName: 'audit-logs';
+    singularName: 'audit-log';
+  };
+  options: {
+    draftAndPublish: false;
+    timestamps: false;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
+  };
+  attributes: {
+    action: Schema.Attribute.String & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    date: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'admin::audit-log'> &
+      Schema.Attribute.Private;
+    payload: Schema.Attribute.JSON;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    user: Schema.Attribute.Relation<'oneToOne', 'admin::user'>;
+  };
+}
+
 export interface AdminPermission extends Struct.CollectionTypeSchema {
   collectionName: 'admin_permissions';
   info: {
@@ -542,6 +579,94 @@ export interface ApiAuthorAuthor extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCareerJobCareerJob extends Struct.CollectionTypeSchema {
+  collectionName: 'career_jobs';
+  info: {
+    description: 'One entry per job detail page (/career/[slug]/).';
+    displayName: 'Career Job';
+    pluralName: 'career-jobs';
+    singularName: 'career-job';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    applyLink: Schema.Attribute.String;
+    bannerButtonText: Schema.Attribute.String;
+    bannerDescription: Schema.Attribute.Text;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    experience: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::career-job.career-job'
+    > &
+      Schema.Attribute.Private;
+    location: Schema.Attribute.String;
+    objectives: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    qualifications: Schema.Attribute.Component<'career.text-line', true>;
+    reportsTo: Schema.Attribute.String;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    showBannerButton: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    softSkills: Schema.Attribute.Component<'career.text-line', true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiCareerCareer extends Struct.SingleTypeSchema {
+  collectionName: 'careers';
+  info: {
+    displayName: 'Career';
+    pluralName: 'careers';
+    singularName: 'career';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'career.banner-section',
+        'career.split-reveal-block',
+        'career.intro-section',
+        'career.open-positions-section',
+        'product.cta-banner-block',
+        'shared.content-html',
+      ]
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    customCss: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::career.career'
+    > &
+      Schema.Attribute.Private;
+    metaKeywords: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 500;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Careers'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCaseStudyDetailCaseStudyDetail
   extends Struct.CollectionTypeSchema {
   collectionName: 'case_study_details';
@@ -680,11 +805,15 @@ export interface ApiComponentPageComponentPage
         'product.icon-feature-item',
         'product.split-reveal-block',
         'product.showcase-section',
+        'product.multi-360-section',
         'product.use-cases-section',
         'product.specifications-section',
+        'product.specifications-with-download-section',
         'product.brochure-cta',
         'product.cta-banner-block',
         'product.logo-slider-section',
+        'product.pdb-section',
+        'product.feature-split-row',
         'shared.content-html',
       ]
     >;
@@ -833,6 +962,7 @@ export interface ApiIndustryIndustry extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'Title'> & Schema.Attribute.Required;
     Title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -896,12 +1026,15 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
         'product.icon-feature-item',
         'product.split-reveal-block',
         'product.showcase-section',
+        'product.multi-360-section',
         'product.feature-split-row',
         'product.use-cases-section',
         'product.specifications-section',
+        'product.specifications-with-download-section',
         'product.brochure-cta',
         'product.cta-banner-block',
         'product.logo-slider-section',
+        'product.pdb-section',
         'shared.content-html',
       ]
     >;
@@ -929,9 +1062,55 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiSoftwareSoftware extends Struct.SingleTypeSchema {
+export interface ApiRentADroneRentADrone extends Struct.SingleTypeSchema {
+  collectionName: 'rent_a_drones';
+  info: {
+    description: 'Rent a Drone page (/rent-a-drone/)';
+    displayName: 'Rent a Drone';
+    pluralName: 'rent-a-drones';
+    singularName: 'rent-a-drone';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'rent-drone.intro-section',
+        'rent-drone.split-reveal-block',
+        'rent-drone.services-section',
+        'rent-drone.text-block-section',
+        'rent-drone.bottom-banner-section',
+        'product.cta-banner-block',
+      ]
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    customCss: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::rent-a-drone.rent-a-drone'
+    > &
+      Schema.Attribute.Private;
+    metaKeywords: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 500;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Rent a Drone'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSoftwareSoftware extends Struct.CollectionTypeSchema {
   collectionName: 'softwares';
   info: {
+    description: 'Software landing pages. Each entry is one page (use slug for the URL). Blocks and SEO work the same as before.';
     displayName: 'Software';
     pluralName: 'softwares';
     singularName: 'software';
@@ -961,7 +1140,45 @@ export interface ApiSoftwareSoftware extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
-    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Software'>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSupportSupport extends Struct.SingleTypeSchema {
+  collectionName: 'supports';
+  info: {
+    description: 'Support listing page (/support): hero, tabs, product cards (with nested detail pages), download popup, and footer CTA.';
+    displayName: 'Support';
+    pluralName: 'supports';
+    singularName: 'support';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'blocks.support-hero',
+        'blocks.support-catalog',
+        'product.cta-banner-block',
+      ]
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    downloadModal: Schema.Attribute.Component<'support.download-modal', false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::support.support'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Support'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1557,6 +1774,7 @@ declare module '@strapi/strapi' {
     export interface ContentTypeSchemas {
       'admin::api-token': AdminApiToken;
       'admin::api-token-permission': AdminApiTokenPermission;
+      'admin::audit-log': AdminAuditLog;
       'admin::permission': AdminPermission;
       'admin::role': AdminRole;
       'admin::session': AdminSession;
@@ -1566,6 +1784,8 @@ declare module '@strapi/strapi' {
       'api::about.about': ApiAboutAbout;
       'api::article.article': ApiArticleArticle;
       'api::author.author': ApiAuthorAuthor;
+      'api::career-job.career-job': ApiCareerJobCareerJob;
+      'api::career.career': ApiCareerCareer;
       'api::case-study-detail.case-study-detail': ApiCaseStudyDetailCaseStudyDetail;
       'api::case.case': ApiCaseCase;
       'api::category.category': ApiCategoryCategory;
@@ -1575,7 +1795,9 @@ declare module '@strapi/strapi' {
       'api::industry.industry': ApiIndustryIndustry;
       'api::partner.partner': ApiPartnerPartner;
       'api::product.product': ApiProductProduct;
+      'api::rent-a-drone.rent-a-drone': ApiRentADroneRentADrone;
       'api::software.software': ApiSoftwareSoftware;
+      'api::support.support': ApiSupportSupport;
       'api::team.team': ApiTeamTeam;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

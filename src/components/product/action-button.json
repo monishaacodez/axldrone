@@ -17,6 +17,15 @@
     "openInNewTab": {
       "type": "boolean",
       "default": false
+    },
+    "variant": {
+      "type": "string",
+      "description": "CSS modifier classes for ActionButton (e.g. orange-border arrow-btn-blk)"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["border-btn", "filled-btn", "link"],
+      "default": "border-btn"
     }
   },
   "config": {}

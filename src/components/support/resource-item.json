@@ -1,0 +1,59 @@
+{
+  "collectionName": "components_support_resource_items",
+  "info": {
+    "displayName": "Download resource",
+    "icon": "file",
+    "description": "One downloadable file row on a Support product detail page."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "file": {
+      "type": "media",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "isExternal"
+            },
+            false
+          ]
+        }
+      },
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "files",
+        "images"
+      ]
+    },
+    "externalLink": {
+      "type": "string",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "isExternal"
+            },
+            true
+          ]
+        }
+      }
+    },
+    "openInNewTab": {
+      "type": "boolean",
+      "default": true
+    },
+    "isExternal": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}

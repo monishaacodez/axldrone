@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_career_banner_sections",
+  "info": {
+    "displayName": "Banner section",
+    "icon": "layout",
+    "description": "Career hero banner"
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "string",
+      "default": "Shape the Future of Flight"
+    },
+    "Description": {
+      "type": "text",
+      "default": "Join us in building intelligent drone systems that solve real-world challenges. At Axldrone, you'll work on cutting-edge technology, take ownership of meaningful projects, and collaborate with a team driven to push boundaries every day."
+    },
+    "Image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "ImageAlt": {
+      "type": "string",
+      "default": "Axldrone team and drone"
+    },
+    "Button": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button"
+    }
+  }
+}

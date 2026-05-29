@@ -1,21 +1,21 @@
 {
   "collectionName": "components_product_spec_value_rows",
   "info": {
-    "displayName": "Specification row",
+    "displayName": "Title and description",
     "icon": "bulletList",
-    "description": "One line in a spec table: label (left) and value (right)."
+    "description": "One row: title on the left, description on the right."
   },
   "options": {},
   "attributes": {
     "label": {
       "type": "string",
       "required": true,
-      "description": "Spec name (e.g. Weight, Range)."
+      "description": "Title (left column), e.g. Weight or Payload."
     },
     "valueText": {
       "type": "text",
       "default": "",
-      "description": "Spec value shown next to the label."
+      "description": "Description (right column), e.g. 5.07 lbs or axl OneView."
     }
   },
   "config": {}

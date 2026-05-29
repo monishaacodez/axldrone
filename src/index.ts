@@ -55,7 +55,6 @@ const HOME_SEED: any = {
         {
           title: "Peregrine",
           description: "Precision-crafted platform for endurance and stable industrial operations",
-          variant: "large",
           theme: "dark",
           links: [
             { text: "Learn More", link: "#", variant: "secondary" },
@@ -65,7 +64,6 @@ const HOME_SEED: any = {
         {
           title: "F400",
           description: "Payload-ready drone optimized for rugged terrain missions",
-          variant: "small",
           theme: "dark",
           links: [
             { text: "Learn More", link: "#", variant: "secondary" },
@@ -331,11 +329,45 @@ async function ensureHomeTitle(strapi: Core.Strapi) {
   });
 }
 
+async function ensurePublicSupportReadPermissions(strapi: Core.Strapi) {
+  const publicRole = await strapi.query("plugin::users-permissions.role").findOne({
+    where: { type: "public" },
+  });
+  if (!publicRole?.id) return;
+
+  const actions = ["api::support.support.find"];
+
+  for (const action of actions) {
+    const existing = await strapi.query("plugin::users-permissions.permission").findOne({
+      where: { role: publicRole.id, action },
+    });
+    if (!existing) {
+      await strapi.query("plugin::users-permissions.permission").create({
+        data: { role: publicRole.id, action },
+      });
+    }
+  }
+}
+
+async function ensureSoftwareSlugAndAdminLayout(strapi: Core.Strapi) {
+  try {
+    const path = require("path");
+    const scriptPath = path.join(strapi.dirs.app.root, "scripts", "ensure-software-admin-layout");
+    const { ensureSoftwareAdminLayoutAndSlugs } = require(scriptPath);
+    await ensureSoftwareAdminLayoutAndSlugs(strapi);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    strapi.log.warn(`Software admin layout / slug setup skipped: ${msg}`);
+  }
+}
+
 export default {
   register() {},
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await ensurePublicHomeReadPermission(strapi);
+    await ensurePublicSupportReadPermissions(strapi);
+    await ensureSoftwareSlugAndAdminLayout(strapi);
     // Home content is not auto-seeded on boot (avoids overwriting CMS). Use:
     // npm run seed:home:static — copy from frontend defaultHomePayload.js + uploads.
     // Optional: AXLDRONE_BOOTSTRAP_HOME_SEED=1 to run ensureHomeSeedData on startup.

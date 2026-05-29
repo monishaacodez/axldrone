@@ -175,7 +175,6 @@ const PRODUCT_GRID = {
       description:
         'Precision Crafted for Enduring Performance and Impeccable Flight Stability',
       imageKey: 'product-prd1',
-      variant: 'large',
       theme: 'dark',
       links: [
         { text: 'Learn More', link: '#', variant: 'secondary' },
@@ -186,7 +185,6 @@ const PRODUCT_GRID = {
       title: 'F400',
       description: 'Unmatched Payload Versatility and Precision Performance for Rugged Terrain Missions',
       imageKey: 'product-prd2',
-      variant: 'small',
       theme: 'dark',
       links: [
         { text: 'Learn More', link: '#', variant: 'secondary' },
@@ -197,7 +195,6 @@ const PRODUCT_GRID = {
       title: 'axl 30L',
       description: 'Carbon Fiber FPV Quadcopter Airframe that provides durability and lightweight performance',
       imageKey: 'product-prd3',
-      variant: 'small',
       theme: 'light',
       links: [
         { text: 'Learn More', link: '#', variant: 'secondary' },
@@ -483,9 +480,9 @@ function buildHomePayload(I) {
     title: slide.title,
     description: slide.description,
     backgroundVideoUrl: slide.backgroundVideoUrl,
-    droneImage:
+    backgroundImage:
       i === 0 ? m(I['banner-drone-a']) : i === 1 ? m(I['banner-drone-b']) : m(I['banner-drone-c']),
-    droneImageAlt: `${slide.title} hero visual`,
+    backgroundImageAlt: `${slide.title} hero visual`,
     buttons: slide.buttons,
   }));
 
@@ -505,7 +502,6 @@ function buildHomePayload(I) {
           description: d.description,
           image: m(I[d.imageKey]),
           imageAlt: `${d.title} product`,
-          variant: d.variant,
           theme: d.theme,
           links: d.links,
         })),

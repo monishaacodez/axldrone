@@ -9,5 +9,8 @@ export default factories.createCoreRouter('api::software.software', {
     find: {
       middlewares: ['api::software.software-populate'],
     },
+    findOne: {
+      middlewares: ['api::software.software-populate'],
+    },
   },
 });

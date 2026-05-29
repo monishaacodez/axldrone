@@ -7,26 +7,10 @@
   },
   "options": {},
   "attributes": {
-    "heading": {
-      "type": "text"
-    },
-    "body": {
-      "type": "text"
-    },
-    "reverse": {
-      "type": "boolean",
-      "default": false
-    },
-    "image": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "imageAlt": {
-      "type": "string"
+    "featureItems": {
+      "type": "component",
+      "component": "product.featured-rows",
+      "repeatable": true
     }
   },
   "config": {}

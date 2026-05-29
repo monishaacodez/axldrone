@@ -151,7 +151,7 @@ export interface BlocksCtaSection extends Struct.ComponentSchema {
 export interface BlocksDroneCard extends Struct.ComponentSchema {
   collectionName: 'components_blocks_drone_cards';
   info: {
-    description: 'Reusable drone card with media, variants, and CTA links';
+    description: 'One drone product card. Card size (large or small) is set automatically from its position in the Our Drones list\u2014do not reorder unless you intend to change the layout.';
     displayName: 'Drone Card';
     icon: 'apps';
   };
@@ -163,8 +163,6 @@ export interface BlocksDroneCard extends Struct.ComponentSchema {
     theme: Schema.Attribute.Enumeration<['light', 'dark']> &
       Schema.Attribute.DefaultTo<'light'>;
     title: Schema.Attribute.String;
-    variant: Schema.Attribute.Enumeration<['large', 'small']> &
-      Schema.Attribute.DefaultTo<'small'>;
   };
 }
 
@@ -232,7 +230,7 @@ export interface BlocksNewsSection extends Struct.ComponentSchema {
 export interface BlocksOurDrones extends Struct.ComponentSchema {
   collectionName: 'components_blocks_our_drones';
   info: {
-    description: 'Section block containing a repeatable list of drone cards';
+    description: 'Homepage product grid. Card size is automatic from list order (see Drones field).';
     displayName: 'Our Drones';
     icon: 'grid';
   };
@@ -400,6 +398,68 @@ export interface BlocksStorySection extends Struct.ComponentSchema {
   };
 }
 
+export interface BlocksSupportCatalog extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_support_catalogs';
+  info: {
+    description: 'Tabbed product grid: add tab categories, then add each product card with its Detail page section (image, title, description, button, and full detail content).';
+    displayName: 'Support \u2014 Product catalog';
+    icon: 'apps';
+  };
+  attributes: {
+    categories: Schema.Attribute.Component<'support.category', true>;
+    products: Schema.Attribute.Component<'support.catalog-product', true>;
+    sectionNote: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface BlocksSupportHero extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_support_heroes';
+  info: {
+    description: 'Top banner with title, subtitle, and image. On detail pages, enable \u201CShow back link\u201D and set link text / URL.';
+    displayName: 'Support \u2014 Hero';
+    icon: 'picture';
+  };
+  attributes: {
+    backLinkHref: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/support'>;
+    backLinkText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Back to listing'>;
+    image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    showBackLink: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    subtitle: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Support'>;
+  };
+}
+
+export interface BlocksSupportProductShowcase extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_support_product_showcases';
+  info: {
+    description: 'Large product section on Support detail pages: title, description, watermark word, and product image.';
+    displayName: 'Support \u2014 Product showcase';
+    icon: 'layout';
+  };
+  attributes: {
+    backgroundWord: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface BlocksSupportResourcesSection extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_support_resources_sections';
+  info: {
+    description: 'List of manuals and documents on a Support product detail page.';
+    displayName: 'Support \u2014 Downloads list';
+    icon: 'file';
+  };
+  attributes: {
+    items: Schema.Attribute.Component<'support.resource-item', true>;
+  };
+}
+
 export interface BlocksTestimonialsSection extends Struct.ComponentSchema {
   collectionName: 'components_blocks_testimonials_sections';
   info: {
@@ -409,6 +469,104 @@ export interface BlocksTestimonialsSection extends Struct.ComponentSchema {
   };
   attributes: {
     items: Schema.Attribute.Component<'home.testimonial-item', true>;
+  };
+}
+
+export interface CareerBannerSection extends Struct.ComponentSchema {
+  collectionName: 'components_career_banner_sections';
+  info: {
+    description: 'Career hero banner';
+    displayName: 'Banner section';
+    icon: 'layout';
+  };
+  attributes: {
+    Button: Schema.Attribute.Component<'shared.button', false>;
+    Description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<"Join us in building intelligent drone systems that solve real-world challenges. At Axldrone, you'll work on cutting-edge technology, take ownership of meaningful projects, and collaborate with a team driven to push boundaries every day.">;
+    Image: Schema.Attribute.Media<'images'>;
+    ImageAlt: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Axldrone team and drone'>;
+    Title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Shape the Future of Flight'>;
+  };
+}
+
+export interface CareerIntroSection extends Struct.ComponentSchema {
+  collectionName: 'components_career_intro_sections';
+  info: {
+    description: 'Life at Axldrone intro';
+    displayName: 'Intro section';
+    icon: 'apps';
+  };
+  attributes: {
+    Body: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<"At Axldrone, you'll take ownership of meaningful work and collaborate with driven teams to solve real-world challenges across hardware, software, and intelligence. You'll learn by building--testing ideas, refining systems, and creating technology that operates beyond screens and into the field. It's a fast-paced, hands-on environment where curiosity is encouraged, initiative is valued, and every challenge becomes an opportunity to grow.">;
+    Eyebrow: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'LIFE @AXLDRONE'>;
+    Image: Schema.Attribute.Media<'images'>;
+    ImageAlt: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Life at Axldrone team collaboration'>;
+    Title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Take ownership, learn continuously, and build technology that works in the real world.'>;
+  };
+}
+
+export interface CareerJobCard extends Struct.ComponentSchema {
+  collectionName: 'components_career_job_cards';
+  info: {
+    description: 'Single open position card';
+    displayName: 'Job card';
+    icon: 'briefcase';
+  };
+  attributes: {
+    Link: Schema.Attribute.String;
+    Location: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Kochi, Kerala'>;
+    Slug: Schema.Attribute.UID<'Title'> & Schema.Attribute.Required;
+    Title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Business Development Manager (Retail Sales)'>;
+  };
+}
+
+export interface CareerOpenPositionsSection extends Struct.ComponentSchema {
+  collectionName: 'components_career_open_positions_sections';
+  info: {
+    description: 'Open positions heading and cards';
+    displayName: 'Open positions section';
+    icon: 'bulletList';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Explore current opportunities to build drone technology with impact.'>;
+    Title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Open Positions'>;
+  };
+}
+
+export interface CareerSplitRevealBlock extends Struct.ComponentSchema {
+  collectionName: 'components_career_split_reveal_blocks';
+  info: {
+    description: 'Career split reveal text';
+    displayName: 'Split reveal block';
+    icon: 'paragraph';
+  };
+  attributes: {
+    HeadlineText: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Growth at Axldrone comes from solving real-world challenges {across hardware, software, and intelligence} --where you take ownership, gain hands-on experience, and keep pushing boundaries.'>;
+    showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
+}
+
+export interface CareerTextLine extends Struct.ComponentSchema {
+  collectionName: 'components_career_text_lines';
+  info: {
+    description: 'Single bullet line for qualifications or soft skills';
+    displayName: 'Text line';
+    icon: 'bulletList';
+  };
+  attributes: {
+    text: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -622,16 +780,17 @@ export interface ComponentPagePost extends Struct.ComponentSchema {
 export interface HomeBanner extends Struct.ComponentSchema {
   collectionName: 'components_home_banners';
   info: {
-    description: 'Homepage hero with optional video background, media, and CTAs';
+    description: 'Homepage hero: background image (overrides video when set), optional video URL, title, copy, and CTAs.';
     displayName: 'Home Banner';
     icon: 'picture';
   };
   attributes: {
+    backgroundImage: Schema.Attribute.Media<'images'>;
+    backgroundImageAlt: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<''>;
     backgroundVideoUrl: Schema.Attribute.String;
     buttons: Schema.Attribute.Component<'shared.button', true>;
     description: Schema.Attribute.Text;
-    droneImage: Schema.Attribute.Media<'images'>;
-    droneImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     title: Schema.Attribute.String;
   };
 }
@@ -689,8 +848,7 @@ export interface HomeNewsItem extends Struct.ComponentSchema {
     button: Schema.Attribute.Component<'shared.button', false>;
     desc: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
-    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    link: Schema.Attribute.String;
+    imageAlt: Schema.Attribute.String;
     title: Schema.Attribute.String;
   };
 }
@@ -1022,6 +1180,9 @@ export interface ProductActionButton extends Struct.ComponentSchema {
     link: Schema.Attribute.String;
     openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     text: Schema.Attribute.String & Schema.Attribute.Required;
+    type: Schema.Attribute.Enumeration<['border-btn', 'filled-btn', 'link']> &
+      Schema.Attribute.DefaultTo<'border-btn'>;
+    variant: Schema.Attribute.String;
   };
 }
 
@@ -1037,6 +1198,7 @@ export interface ProductBrochureCta extends Struct.ComponentSchema {
     brochureDownloadFilename: Schema.Attribute.String;
     brochureImage: Schema.Attribute.Media<'images'>;
     brochurePdfUrl: Schema.Attribute.String;
+    buttons: Schema.Attribute.Component<'product.action-button', true>;
     downloadButtonText: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Download Brochure'>;
     headingId: Schema.Attribute.String &
@@ -1068,11 +1230,22 @@ export interface ProductFeatureSplitRow extends Struct.ComponentSchema {
     icon: 'layer';
   };
   attributes: {
+    featureItems: Schema.Attribute.Component<'product.featured-rows', true>;
+  };
+}
+
+export interface ProductFeaturedRows extends Struct.ComponentSchema {
+  collectionName: 'components_product_featured_rows';
+  info: {
+    displayName: 'Featured Rows';
+    icon: 'apps';
+  };
+  attributes: {
     body: Schema.Attribute.Text;
-    heading: Schema.Attribute.Text;
-    image: Schema.Attribute.Media<'images'>;
+    heading: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     imageAlt: Schema.Attribute.String;
-    reverse: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    reverse: Schema.Attribute.Boolean;
   };
 }
 
@@ -1096,6 +1269,7 @@ export interface ProductIntroSection extends Struct.ComponentSchema {
     icon: 'layout';
   };
   attributes: {
+    actions: Schema.Attribute.Component<'product.action-button', true>;
     description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
     heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     imageLeft: Schema.Attribute.Media<'images'>;
@@ -1151,15 +1325,114 @@ export interface ProductMiniHero extends Struct.ComponentSchema {
   };
 }
 
+export interface ProductMulti360Section extends Struct.ComponentSchema {
+  collectionName: 'components_product_multi_360_sections';
+  info: {
+    description: 'Tabbed 360\u00B0 showcase: each tab uses the same fields as the 360\u00B0 showcase block (watermark, static image, 360\u00B0 frames, optional split text).';
+    displayName: 'Multi 360\u00B0 showcase';
+    icon: 'apps';
+  };
+  attributes: {
+    tabs: Schema.Attribute.Component<'product.multi-360-tab', true> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+  };
+}
+
+export interface ProductMulti360Tab extends Struct.ComponentSchema {
+  collectionName: 'components_product_multi_360_tabs';
+  info: {
+    description: 'Same fields as the 360\u00B0 showcase block, plus tab label and optional split text. Empty optional fields are hidden on the site.';
+    displayName: '360\u00B0 variant tab';
+    icon: 'picture';
+  };
+  attributes: {
+    enable360: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    splitRevealText: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    staticImage: Schema.Attribute.Media<'images'>;
+    staticImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    view360: Schema.Attribute.Component<'product.view-360-config', false>;
+    watermarkText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductPdbSection extends Struct.ComponentSchema {
+  collectionName: 'components_product_pdb_sections';
+  info: {
+    description: 'Tab menu only \u2014 each tab loads its own blocks (intro, icons, showcase, specs, etc.). No banner.';
+    displayName: 'PDB product line (tabs)';
+    icon: 'apps';
+  };
+  attributes: {
+    variants: Schema.Attribute.Component<'product.pdb-variant-blocks', true>;
+  };
+}
+
+export interface ProductPdbVariantBlocks extends Struct.ComponentSchema {
+  collectionName: 'components_product_pdb_variant_blocks';
+  info: {
+    description: 'Blocks shown when this PDB tab is active (same block types as product/component pages).';
+    displayName: 'PDB tab blocks';
+    icon: 'layer';
+  };
+  attributes: {
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'product.intro-section',
+        'product.icon-feature-item',
+        'product.split-reveal-block',
+        'product.showcase-section',
+        'product.multi-360-section',
+        'product.feature-split-row',
+        'product.use-cases-section',
+        'product.specifications-section',
+        'product.specifications-with-download-section',
+        'product.brochure-cta',
+        'product.cta-banner-block',
+        'product.logo-slider-section',
+      ]
+    >;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    slug: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ProductPdbVariantIntro extends Struct.ComponentSchema {
+  collectionName: 'components_product_pdb_variant_intros';
+  info: {
+    description: 'Heading, description, optional CTA buttons, and up to two product images for one PDB tab.';
+    displayName: 'PDB variant intro';
+    icon: 'layout';
+  };
+  attributes: {
+    actions: Schema.Attribute.Component<'product.action-button', true>;
+    description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageLeft: Schema.Attribute.Media<'images'>;
+    imageLeftAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageRight: Schema.Attribute.Media<'images'>;
+    imageRightAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    subHead: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
 export interface ProductShowcaseSection extends Struct.ComponentSchema {
   collectionName: 'components_product_showcase_sections';
   info: {
-    description: 'Product 360 viewer with optional diagonal watermark text (middle of the product page).';
+    description: 'Product showcase: static image when 360\u00B0 is off; upload frames under 360\u00B0 frames when 360\u00B0 is on.';
     displayName: '360\u00B0 showcase';
     icon: 'apps';
   };
   attributes: {
-    parallax: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    enable360: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    staticImage: Schema.Attribute.Media<'images'>;
+    staticImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     view360: Schema.Attribute.Component<'product.view-360-config', false>;
     watermarkText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
@@ -1168,21 +1441,40 @@ export interface ProductShowcaseSection extends Struct.ComponentSchema {
 export interface ProductSpecGroup extends Struct.ComponentSchema {
   collectionName: 'components_product_spec_groups';
   info: {
-    description: 'One titled block of spec rows (e.g. \u201CCamera & Video\u201D).';
+    description: 'One block of spec rows. Turn on Show heading for a Recommended Components-style block; leave it off for a normal group (GENERAL, PERFORMANCE, etc.).';
     displayName: 'Specification group';
     icon: 'folder';
   };
   attributes: {
-    groupTitle: Schema.Attribute.String & Schema.Attribute.Required;
+    groupTitle: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     rows: Schema.Attribute.Component<'product.spec-value-row', true>;
+    showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
+}
+
+export interface ProductSpecTab extends Struct.ComponentSchema {
+  collectionName: 'components_product_spec_tabs';
+  info: {
+    description: 'One tab: image and intro at the top, repeatable spec groups (each can have a section heading and/or group title), then brochure download.';
+    displayName: 'Tab';
+    icon: 'layer';
+  };
+  attributes: {
+    brochure: Schema.Attribute.Component<'product.brochure-cta', false>;
+    description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    groups: Schema.Attribute.Component<'product.spec-group', true>;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    tabImage: Schema.Attribute.Media<'images'>;
+    tabImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
 export interface ProductSpecValueRow extends Struct.ComponentSchema {
   collectionName: 'components_product_spec_value_rows';
   info: {
-    description: 'One line in a spec table: label (left) and value (right).';
-    displayName: 'Specification row';
+    description: 'One row: title on the left, description on the right.';
+    displayName: 'Title and description';
     icon: 'bulletList';
   };
   attributes: {
@@ -1202,6 +1494,22 @@ export interface ProductSpecificationsSection extends Struct.ComponentSchema {
     groups: Schema.Attribute.Component<'product.spec-group', true>;
     introDesc: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
     introHeading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
+export interface ProductSpecificationsWithDownloadSection
+  extends Struct.ComponentSchema {
+  collectionName: 'components_product_specifications_with_download_sections';
+  info: {
+    description: 'Specifications section: main heading and subtitle, then one or more tabs. All spec content, extra section, and brochure download live inside each tab.';
+    displayName: 'Specifications with download';
+    icon: 'layer';
+  };
+  attributes: {
+    heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    headingDesc: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    tabs: Schema.Attribute.Component<'product.spec-tab', true> &
+      Schema.Attribute.Required;
   };
 }
 
@@ -1253,15 +1561,129 @@ export interface ProductUseCasesSection extends Struct.ComponentSchema {
 export interface ProductView360Config extends Struct.ComponentSchema {
   collectionName: 'components_product_view_360_configs';
   info: {
-    description: 'Tells the frontend where to load numbered frames for the draggable 360\u00B0 view (paths under Next public/).';
-    displayName: '360\u00B0 image sequence';
+    description: 'Upload all 360\u00B0 images in order (drag to reorder). The site uses these uploads only \u2014 no folder paths or frame counts to configure.';
+    displayName: '360\u00B0 frames';
     icon: 'landscape';
   };
   attributes: {
-    amountX: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<10>;
-    filenameX: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'view{index}.png'>;
-    folder: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    section: Schema.Attribute.Media<'images', true>;
+  };
+}
+
+export interface RentDroneBentoItem extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_bento_items';
+  info: {
+    description: 'Pick a grid slot (layout is fixed on the website). Upload an image for image slots, or fill title/description for the CTA slot. One entry per slot only.';
+    displayName: 'Bento grid item';
+    icon: 'picture';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    icon: Schema.Attribute.Media<'images'>;
+    image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String;
+    layoutSlot: Schema.Attribute.Enumeration<
+      [
+        'slot_1',
+        'slot_2',
+        'slot_3',
+        'slot_4',
+        'slot_5',
+        'slot_cta',
+        'slot_6',
+        'slot_7',
+        'slot_8',
+      ]
+    > &
+      Schema.Attribute.Required;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface RentDroneBottomBannerSection extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_bottom_banner_sections';
+  info: {
+    description: 'Parallax CTA banner. Button style is fixed on the site; only label and link are editable (max 2 buttons, in order).';
+    displayName: 'Bottom banner section';
+    icon: 'landscape';
+  };
+  attributes: {
+    Actions: Schema.Attribute.Component<'shared.button', true>;
+    Heading: Schema.Attribute.String;
+    Image: Schema.Attribute.Media<'images'>;
+    ImageAlt: Schema.Attribute.String;
+    Logo: Schema.Attribute.Media<'images'>;
+  };
+}
+
+export interface RentDroneIntroSection extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_intro_sections';
+  info: {
+    description: 'Hero heading and bento image grid';
+    displayName: 'Intro section';
+    icon: 'layout';
+  };
+  attributes: {
+    Actions: Schema.Attribute.Component<'shared.button', true>;
+    BentoItems: Schema.Attribute.Component<'rent-drone.bento-item', true>;
+    Description: Schema.Attribute.Text;
+    Heading: Schema.Attribute.Text;
+  };
+}
+
+export interface RentDroneServiceItem extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_service_items';
+  info: {
+    description: 'Rent a drone service grid card';
+    displayName: 'Service card';
+    icon: 'picture';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    itemKey: Schema.Attribute.String & Schema.Attribute.Required;
+    link: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface RentDroneServicesSection extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_services_sections';
+  info: {
+    description: 'Grid of rent-a-drone service cards';
+    displayName: 'Services section';
+    icon: 'apps';
+  };
+  attributes: {
+    Items: Schema.Attribute.Component<'rent-drone.service-item', true>;
+  };
+}
+
+export interface RentDroneSplitRevealBlock extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_split_reveal_blocks';
+  info: {
+    description: 'Rent a drone split reveal text with highlight span';
+    displayName: 'Split reveal block';
+    icon: 'paragraph';
+  };
+  attributes: {
+    Highlight: Schema.Attribute.String;
+    showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    TextAfter: Schema.Attribute.Text;
+    TextBefore: Schema.Attribute.Text;
+  };
+}
+
+export interface RentDroneTextBlockSection extends Struct.ComponentSchema {
+  collectionName: 'components_rent_drone_text_block_sections';
+  info: {
+    description: 'Heading and body paragraphs';
+    displayName: 'Text block section';
+    icon: 'bulletList';
+  };
+  attributes: {
+    Heading: Schema.Attribute.String;
+    Paragraphs: Schema.Attribute.Component<'career.text-line', true>;
   };
 }
 
@@ -1553,6 +1975,112 @@ export interface StyleCustomCss extends Struct.ComponentSchema {
   };
 }
 
+export interface SupportCatalogProduct extends Struct.ComponentSchema {
+  collectionName: 'components_support_catalog_products';
+  info: {
+    description: 'One product in the Support grid: card (image, title, description, Download button) and the full detail page opened after Verify in the popup.';
+    displayName: 'Product card + detail page';
+    icon: 'grid';
+  };
+  attributes: {
+    cardDescription: Schema.Attribute.Text & Schema.Attribute.Required;
+    cardImage: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    cardImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    categoryKey: Schema.Attribute.String & Schema.Attribute.Required;
+    detailPage: Schema.Attribute.Component<
+      'support.product-detail-page',
+      false
+    > &
+      Schema.Attribute.Required;
+    downloadButtonLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Download'>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SupportCategory extends Struct.ComponentSchema {
+  collectionName: 'components_support_categories';
+  info: {
+    description: 'One tab on the Support listing page (e.g. Drones, Batteries). The Category key must match the Category key on each catalog product in this block.';
+    displayName: 'Support tab category';
+    icon: 'filter';
+  };
+  attributes: {
+    categoryKey: Schema.Attribute.String & Schema.Attribute.Required;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SupportDownloadModal extends Struct.ComponentSchema {
+  collectionName: 'components_support_download_modals';
+  info: {
+    description: 'Content for the download popup on Support listing cards (left panel + form labels). Shown when a visitor clicks Download on a product card.';
+    displayName: 'Download popup';
+    icon: 'window';
+  };
+  attributes: {
+    emailLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Email*'>;
+    formHeading: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Enter Your Information'>;
+    formIntro: Schema.Attribute.Text;
+    mobileLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Mobile'>;
+    nameLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Name'>;
+    panelHeading: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<"We're Here to Help!">;
+    panelLogo: Schema.Attribute.Media<'images'>;
+    panelLogoAlt: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'AXL Drone'>;
+    panelText: Schema.Attribute.Text;
+    submitButtonText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Verify'>;
+  };
+}
+
+export interface SupportProductDetailPage extends Struct.ComponentSchema {
+  collectionName: 'components_support_product_detail_pages';
+  info: {
+    description: 'Content shown after the visitor clicks Download \u2192 Verify on the card. Matches /support/{slug}: hero, product showcase, downloads list, and footer CTA.';
+    displayName: 'Detail page';
+    icon: 'file';
+  };
+  attributes: {
+    backgroundWord: Schema.Attribute.String;
+    backLinkHref: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/support'>;
+    backLinkText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Back to listing'>;
+    ctaBanner: Schema.Attribute.Component<'product.cta-banner-block', false>;
+    downloads: Schema.Attribute.Component<'support.resource-item', true>;
+    heroImage: Schema.Attribute.Media<'images'>;
+    heroSubtitle: Schema.Attribute.Text;
+    heroTitle: Schema.Attribute.String;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    showBackLink: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    showcaseDescription: Schema.Attribute.Text;
+    showcaseImage: Schema.Attribute.Media<'images'>;
+    showcaseImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    showcaseTitle: Schema.Attribute.String;
+  };
+}
+
+export interface SupportResourceItem extends Struct.ComponentSchema {
+  collectionName: 'components_support_resource_items';
+  info: {
+    description: 'One downloadable file row on a Support product detail page.';
+    displayName: 'Download resource';
+    icon: 'file';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    externalLink: Schema.Attribute.String;
+    file: Schema.Attribute.Media<'files' | 'images'>;
+    isExternal: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface TeamMainTeamMembers extends Struct.ComponentSchema {
   collectionName: 'components_team_main_team_members';
   info: {
@@ -1630,7 +2158,17 @@ declare module '@strapi/strapi' {
       'blocks.solutions-section': BlocksSolutionsSection;
       'blocks.split-reveal-section': BlocksSplitRevealSection;
       'blocks.story-section': BlocksStorySection;
+      'blocks.support-catalog': BlocksSupportCatalog;
+      'blocks.support-hero': BlocksSupportHero;
+      'blocks.support-product-showcase': BlocksSupportProductShowcase;
+      'blocks.support-resources-section': BlocksSupportResourcesSection;
       'blocks.testimonials-section': BlocksTestimonialsSection;
+      'career.banner-section': CareerBannerSection;
+      'career.intro-section': CareerIntroSection;
+      'career.job-card': CareerJobCard;
+      'career.open-positions-section': CareerOpenPositionsSection;
+      'career.split-reveal-block': CareerSplitRevealBlock;
+      'career.text-line': CareerTextLine;
       'case-study.application-cards': CaseStudyApplicationCards;
       'case-study.applications': CaseStudyApplications;
       'case-study.case-study-gallery': CaseStudyCaseStudyGallery;
@@ -1677,19 +2215,34 @@ declare module '@strapi/strapi' {
       'product.brochure-cta': ProductBrochureCta;
       'product.cta-banner-block': ProductCtaBannerBlock;
       'product.feature-split-row': ProductFeatureSplitRow;
+      'product.featured-rows': ProductFeaturedRows;
       'product.icon-feature-item': ProductIconFeatureItem;
       'product.intro-section': ProductIntroSection;
       'product.logo-slide-item': ProductLogoSlideItem;
       'product.logo-slider-section': ProductLogoSliderSection;
       'product.mini-hero': ProductMiniHero;
+      'product.multi-360-section': ProductMulti360Section;
+      'product.multi-360-tab': ProductMulti360Tab;
+      'product.pdb-section': ProductPdbSection;
+      'product.pdb-variant-blocks': ProductPdbVariantBlocks;
+      'product.pdb-variant-intro': ProductPdbVariantIntro;
       'product.showcase-section': ProductShowcaseSection;
       'product.spec-group': ProductSpecGroup;
+      'product.spec-tab': ProductSpecTab;
       'product.spec-value-row': ProductSpecValueRow;
       'product.specifications-section': ProductSpecificationsSection;
+      'product.specifications-with-download-section': ProductSpecificationsWithDownloadSection;
       'product.split-reveal-block': ProductSplitRevealBlock;
       'product.use-case-card': ProductUseCaseCard;
       'product.use-cases-section': ProductUseCasesSection;
       'product.view-360-config': ProductView360Config;
+      'rent-drone.bento-item': RentDroneBentoItem;
+      'rent-drone.bottom-banner-section': RentDroneBottomBannerSection;
+      'rent-drone.intro-section': RentDroneIntroSection;
+      'rent-drone.service-item': RentDroneServiceItem;
+      'rent-drone.services-section': RentDroneServicesSection;
+      'rent-drone.split-reveal-block': RentDroneSplitRevealBlock;
+      'rent-drone.text-block-section': RentDroneTextBlockSection;
       'seo.additional-seo': SeoAdditionalSeo;
       'shared.button': SharedButton;
       'shared.content-html': SharedContentHtml;
@@ -1709,6 +2262,11 @@ declare module '@strapi/strapi' {
       'shared.seo': SharedSeo;
       'shared.slider': SharedSlider;
       'style.custom-css': StyleCustomCss;
+      'support.catalog-product': SupportCatalogProduct;
+      'support.category': SupportCategory;
+      'support.download-modal': SupportDownloadModal;
+      'support.product-detail-page': SupportProductDetailPage;
+      'support.resource-item': SupportResourceItem;
       'team.main-team-members': TeamMainTeamMembers;
       'team.member': TeamMember;
       'team.team-members': TeamTeamMembers;

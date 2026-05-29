@@ -1,0 +1,43 @@
+{
+  "kind": "singleType",
+  "collectionName": "rent_a_drones",
+  "info": {
+    "singularName": "rent-a-drone",
+    "pluralName": "rent-a-drones",
+    "displayName": "Rent a Drone",
+    "description": "Rent a Drone page (/rent-a-drone/)"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Rent a Drone"
+    },
+    "metaKeywords": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "customCss": {
+      "type": "text"
+    },
+    "Blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "rent-drone.intro-section",
+        "rent-drone.split-reveal-block",
+        "rent-drone.services-section",
+        "rent-drone.text-block-section",
+        "rent-drone.bottom-banner-section",
+        "product.cta-banner-block"
+      ]
+    }
+  }
+}

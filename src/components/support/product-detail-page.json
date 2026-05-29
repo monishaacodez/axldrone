@@ -1,0 +1,82 @@
+{
+  "collectionName": "components_support_product_detail_pages",
+  "info": {
+    "displayName": "Detail page",
+    "icon": "file",
+    "description": "Content shown after the visitor clicks Download → Verify on the card. Matches /support/{slug}: hero, product showcase, downloads list, and footer CTA."
+  },
+  "options": {},
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "description": "SEO for this product detail page only."
+    },
+    "heroTitle": {
+      "type": "string",
+      "description": "Hero heading on the detail page. Leave empty to use the listing page hero title."
+    },
+    "heroSubtitle": {
+      "type": "text",
+      "description": "Hero subtitle on the detail page."
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Hero banner image on the detail page."
+    },
+    "showBackLink": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show “Back to listing” link under the hero on the detail page."
+    },
+    "backLinkText": {
+      "type": "string",
+      "default": "Back to listing",
+      "description": "Label for the back link."
+    },
+    "backLinkHref": {
+      "type": "string",
+      "default": "/support",
+      "description": "URL for the back link (usually /support)."
+    },
+    "showcaseTitle": {
+      "type": "string",
+      "description": "Large product title in the showcase section. Leave empty to use the card title."
+    },
+    "showcaseDescription": {
+      "type": "text",
+      "description": "Long product description beside the showcase image."
+    },
+    "backgroundWord": {
+      "type": "string",
+      "description": "Watermark text behind the showcase (e.g. PEREGRINE)."
+    },
+    "showcaseImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Large product image in the showcase. Leave empty for the site default drone image."
+    },
+    "showcaseImageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the showcase image."
+    },
+    "downloads": {
+      "type": "component",
+      "repeatable": true,
+      "component": "support.resource-item",
+      "description": "Manuals and documents listed on the detail page (User Manual, policies, etc.)."
+    },
+    "ctaBanner": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.cta-banner-block",
+      "description": "Bottom call-to-action on the detail page. Leave empty to use the Support listing CTA."
+    }
+  },
+  "config": {}
+}

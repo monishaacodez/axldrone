@@ -1,0 +1,59 @@
+{
+  "collectionName": "components_product_multi_360_tabs",
+  "info": {
+    "displayName": "360° variant tab",
+    "icon": "picture",
+    "description": "Same fields as the 360° showcase block, plus tab label and optional split text. Empty optional fields are hidden on the site."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Tab label above the viewer (e.g. axl 30)."
+    },
+    "splitRevealText": {
+      "type": "text",
+      "default": "",
+      "description": "Optional animated intro for this tab only. Use *highlight* for orange emphasis. Leave empty to hide."
+    },
+    "watermarkText": {
+      "type": "string",
+      "default": "",
+      "description": "Large watermark behind the viewer for this tab. Leave empty to hide."
+    },
+    "enable360": {
+      "type": "boolean",
+      "default": false,
+      "description": "When enabled, show the draggable 360° viewer. When off, the static image is shown."
+    },
+    "staticImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Still image when 360° is off (or fallback when 360° is enabled but frames are missing)."
+    },
+    "staticImageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the static image."
+    },
+    "view360": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.view-360-config",
+      "description": "Upload 360° frames in order (only when 360° is enabled).",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "enable360"
+            },
+            true
+          ]
+        }
+      }
+    }
+  },
+  "config": {}
+}

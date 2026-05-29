@@ -1,25 +1,45 @@
-Software CMS (single type api::software.software)
-========================================
+Software CMS (collection type api::software.software)
+=====================================================
+
+Changed from single type to collection type. Existing rows stay in the
+`softwares` table; Blocks, SEO, and all block components are unchanged.
+
+Main site page `/software` redirects to `/software/software` (entry slug: software).
+New entries use `/software/{slug}` (e.g. `/software/aakash`).
+
+After pulling schema changes
+----------------------------
+1. Stop Strapi if it is running.
+2. Run once:
+     cd axldrone
+     npm run migrate:software:collection
+3. Start Strapi: npm run develop
+4. If slug is missing in Admin, run: npm run fix:software:slug
+5. Admin → Content Manager → Software — slug appears next to Title.
+6. Open the entry and confirm slug is `software` (edit if needed), then Publish.
 
 Public API access
 -----------------
-For the Next.js app to read `/api/software` without a token:
+Settings → Users & Permissions → Roles → Public → Software:
+  - find
+  - findOne
 
-1. Strapi Admin → Settings → Users & Permissions plugin → Roles → Public
-2. Under Software, enable `find` (and `findOne` if shown)
+The Next.js app requests per page:
+  GET /api/softwares?filters[slug][$eq]={slug}&pagination[limit]=1
+
+Adding more Software pages
+--------------------------
+Create a new Software entry with a unique slug (e.g. aakash, viman) and the
+same Blocks field. The page is served at `/software/{slug}`. Rebuild the
+frontend static export after adding slugs if using `output: "export"`.
 
 Seeding
 -------
-From the Strapi repo root:
-
   cd axldrone
   npm run seed:software:static
 
-Requires `frontend/axldrone/public/images` (script falls back to `home/*.svg` when a referenced file is missing).
+Updates the entry with slug `software` (or the first row if slug is missing).
 
 Frontend backup
-----------------
-Pre-CMS static Software page content is archived in:
+---------------
 `frontend/axldrone/src/lib/softwarePageStaticBackup.js`
-
-The live `/software` route does not use that file as a runtime fallback when Strapi fails; the app shows a sync-unavailable panel instead.

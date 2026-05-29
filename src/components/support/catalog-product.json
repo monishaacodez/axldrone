@@ -1,0 +1,57 @@
+{
+  "collectionName": "components_support_catalog_products",
+  "info": {
+    "displayName": "Product card + detail page",
+    "icon": "grid",
+    "description": "One product in the Support grid: card (image, title, description, Download button) and the full detail page opened after Verify in the popup."
+  },
+  "options": {},
+  "attributes": {
+    "categoryKey": {
+      "type": "string",
+      "required": true,
+      "description": "Tab this card belongs to — must match a Category key in this block (e.g. drones, batteries)."
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "description": "Product name on the card and default title on the detail page."
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true,
+      "description": "URL for the detail page: /support/{slug}/ (opened after Download → Verify)."
+    },
+    "cardDescription": {
+      "type": "text",
+      "required": true,
+      "description": "Short description under the title on the grid card."
+    },
+    "cardImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "required": true,
+      "description": "Image on the grid card."
+    },
+    "cardImageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the card image."
+    },
+    "downloadButtonLabel": {
+      "type": "string",
+      "default": "Download",
+      "description": "Text on the card button (opens the download popup)."
+    },
+    "detailPage": {
+      "type": "component",
+      "repeatable": false,
+      "component": "support.product-detail-page",
+      "required": true,
+      "description": "Detail page content shown at /support/{slug} after the visitor completes the popup form."
+    }
+  },
+  "config": {}
+}

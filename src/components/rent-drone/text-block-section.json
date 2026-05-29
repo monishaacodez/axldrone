@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_rent_drone_text_block_sections",
+  "info": {
+    "displayName": "Text block section",
+    "icon": "bulletList",
+    "description": "Heading and body paragraphs"
+  },
+  "options": {},
+  "attributes": {
+    "Heading": {
+      "type": "string"
+    },
+    "Paragraphs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "career.text-line"
+    }
+  }
+}
