@@ -34,6 +34,26 @@
     "playStoreLink": {
       "type": "string"
     },
+    "appStoreBadge": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "App Store badge image."
+    },
+    "appStoreBadgeAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "playStoreBadge": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Google Play badge image."
+    },
+    "playStoreBadgeAlt": {
+      "type": "string",
+      "default": ""
+    },
     "downloadButton": {
       "type": "component",
       "repeatable": false,

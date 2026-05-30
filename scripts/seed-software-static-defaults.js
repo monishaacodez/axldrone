@@ -277,6 +277,10 @@ function buildSoftwarePayload(I) {
         imageAlt: 'Axl Viman Is Now Available On',
         appStoreLink: '#',
         playStoreLink: '#',
+        appStoreBadge: m(I['sw-store1']),
+        appStoreBadgeAlt: 'Download on App Store',
+        playStoreBadge: m(I['sw-store2']),
+        playStoreBadgeAlt: 'Get it on Google Play',
         downloadButton: {
           text: 'Download Now',
           link: '#',

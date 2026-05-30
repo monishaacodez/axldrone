@@ -297,12 +297,16 @@ export interface BlocksSoftwareAppLaunchBanner extends Struct.ComponentSchema {
     icon: 'picture';
   };
   attributes: {
+    appStoreBadge: Schema.Attribute.Media<'images'>;
+    appStoreBadgeAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     appStoreLink: Schema.Attribute.String;
     downloadButton: Schema.Attribute.Component<'shared.button', false>;
     extraText: Schema.Attribute.String;
     highlight: Schema.Attribute.String;
     image: Schema.Attribute.Media<'images'>;
     imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    playStoreBadge: Schema.Attribute.Media<'images'>;
+    playStoreBadgeAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     playStoreLink: Schema.Attribute.String;
     title: Schema.Attribute.String;
   };
@@ -1013,7 +1017,7 @@ export interface HomeTestimonialItem extends Struct.ComponentSchema {
     image: Schema.Attribute.Media<'images'>;
     imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     name: Schema.Attribute.String;
-    quote: Schema.Attribute.Text;
+    quote: Schema.Attribute.Text & Schema.Attribute.Required;
     role: Schema.Attribute.String;
   };
 }
