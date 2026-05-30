@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_contact_info_items",
+  "info": {
+    "displayName": "Info item",
+    "icon": "phone",
+    "description": "Sidebar contact detail (address, phone, or email)"
+  },
+  "options": {},
+  "attributes": {
+    "itemType": {
+      "type": "enumeration",
+      "enum": ["address", "phone", "email"],
+      "required": true,
+      "default": "address"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "lines": {
+      "type": "component",
+      "repeatable": true,
+      "component": "contact.text-line"
+    },
+    "linkValue": {
+      "type": "string"
+    },
+    "linkText": {
+      "type": "string"
+    },
+    "mapLinkText": {
+      "type": "string",
+      "default": "View On Map"
+    }
+  }
+}

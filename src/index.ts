@@ -1,4 +1,5 @@
 import type { Core } from "@strapi/strapi";
+import { sendContactInquiryEmail } from "./utils/contactInquiryEmail";
 
 /** Public sample MP4s used when optional bootstrap seeds home from `HOME_SEED`. */
 const SAMPLE_VIDEO_URLS = {
@@ -362,7 +363,26 @@ async function ensureSoftwareSlugAndAdminLayout(strapi: Core.Strapi) {
 }
 
 export default {
-  register() {},
+  register({ strapi }: { strapi: Core.Strapi }) {
+    strapi.documents.use(async (context, next) => {
+      const result = await next();
+
+      if (
+        context.uid === "api::contact-inquiry.contact-inquiry" &&
+        context.action === "create" &&
+        result &&
+        typeof result === "object"
+      ) {
+        try {
+          await sendContactInquiryEmail(strapi, result as Record<string, unknown>);
+        } catch (error) {
+          strapi.log.error("Failed to send contact inquiry notification email", error);
+        }
+      }
+
+      return result;
+    });
+  },
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await ensurePublicHomeReadPermission(strapi);

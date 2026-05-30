@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_contact_banner_sections",
+  "info": {
+    "displayName": "Banner section",
+    "icon": "layout",
+    "description": "Contact page hero banner"
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "string",
+      "default": "Contact Us"
+    },
+    "Description": {
+      "type": "text",
+      "default": "Whether you're curious or ready to deploy drones, we're here to help. Drop us your details, and we'll connect with you."
+    },
+    "Image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "ImageAlt": {
+      "type": "string",
+      "default": "Contact Axldrone"
+    }
+  }
+}

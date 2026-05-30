@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_contact_text_lines",
+  "info": {
+    "displayName": "Text line",
+    "icon": "bulletList",
+    "description": "Single line of text for contact address or location"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

@@ -777,6 +777,96 @@ export interface ComponentPagePost extends Struct.ComponentSchema {
   };
 }
 
+export interface ContactBannerSection extends Struct.ComponentSchema {
+  collectionName: 'components_contact_banner_sections';
+  info: {
+    description: 'Contact page hero banner';
+    displayName: 'Banner section';
+    icon: 'layout';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<"Whether you're curious or ready to deploy drones, we're here to help. Drop us your details, and we'll connect with you.">;
+    Image: Schema.Attribute.Media<'images'>;
+    ImageAlt: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Contact Axldrone'>;
+    Title: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Contact Us'>;
+  };
+}
+
+export interface ContactInfoItem extends Struct.ComponentSchema {
+  collectionName: 'components_contact_info_items';
+  info: {
+    description: 'Sidebar contact detail (address, phone, or email)';
+    displayName: 'Info item';
+    icon: 'phone';
+  };
+  attributes: {
+    itemType: Schema.Attribute.Enumeration<['address', 'phone', 'email']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'address'>;
+    lines: Schema.Attribute.Component<'contact.text-line', true>;
+    linkText: Schema.Attribute.String;
+    linkValue: Schema.Attribute.String;
+    mapLinkText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'View On Map'>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ContactLocationCard extends Struct.ComponentSchema {
+  collectionName: 'components_contact_location_cards';
+  info: {
+    description: 'Office or location card in the footer grid';
+    displayName: 'Location card';
+    icon: 'pinMap';
+  };
+  attributes: {
+    lines: Schema.Attribute.Component<'contact.text-line', true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ContactLocationsSection extends Struct.ComponentSchema {
+  collectionName: 'components_contact_locations_sections';
+  info: {
+    description: 'Grid of office and location cards';
+    displayName: 'Locations section';
+    icon: 'globe';
+  };
+  attributes: {
+    Locations: Schema.Attribute.Component<'contact.location-card', true>;
+  };
+}
+
+export interface ContactMainSection extends Struct.ComponentSchema {
+  collectionName: 'components_contact_main_sections';
+  info: {
+    description: 'Contact form heading and sidebar info items';
+    displayName: 'Main section';
+    icon: 'layer';
+  };
+  attributes: {
+    FormHeading: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<"Let's Start a Conversation">;
+    FormSubheading: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Share your details and our team will get back to you within 24 hours.'>;
+    InfoItems: Schema.Attribute.Component<'contact.info-item', true>;
+  };
+}
+
+export interface ContactTextLine extends Struct.ComponentSchema {
+  collectionName: 'components_contact_text_lines';
+  info: {
+    description: 'Single line of text for contact address or location';
+    displayName: 'Text line';
+    icon: 'bulletList';
+  };
+  attributes: {
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface HomeBanner extends Struct.ComponentSchema {
   collectionName: 'components_home_banners';
   info: {
@@ -2184,6 +2274,12 @@ declare module '@strapi/strapi' {
       'case-study.test': CaseStudyTest;
       'component-page.icon-feature-item': ComponentPageIconFeatureItem;
       'component-page.post': ComponentPagePost;
+      'contact.banner-section': ContactBannerSection;
+      'contact.info-item': ContactInfoItem;
+      'contact.location-card': ContactLocationCard;
+      'contact.locations-section': ContactLocationsSection;
+      'contact.main-section': ContactMainSection;
+      'contact.text-line': ContactTextLine;
       'home.banner': HomeBanner;
       'home.drone-component-item': HomeDroneComponentItem;
       'home.faq-item': HomeFaqItem;

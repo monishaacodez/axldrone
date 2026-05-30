@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_contact_locations_sections",
+  "info": {
+    "displayName": "Locations section",
+    "icon": "globe",
+    "description": "Grid of office and location cards"
+  },
+  "options": {},
+  "attributes": {
+    "Locations": {
+      "type": "component",
+      "repeatable": true,
+      "component": "contact.location-card"
+    }
+  }
+}
