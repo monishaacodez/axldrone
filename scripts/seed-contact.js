@@ -16,7 +16,6 @@ function infoItem(itemType, title, options = {}) {
     lines: options.lines || [],
     linkValue: options.linkValue || '',
     linkText: options.linkText || '',
-    mapLinkText: options.mapLinkText || 'View On Map',
   };
 }
 
@@ -44,6 +43,9 @@ function buildContactPayload() {
         FormHeading: "Let's Start a Conversation",
         FormSubheading:
           'Share your details and our team will get back to you within 24 hours.',
+        mapLink:
+          'https://maps.google.com/?q=Kerala+Technology+Innovation+Zone+Kalamassery+Kochi',
+        mapLinkText: 'View On Map',
         InfoItems: [
           infoItem('address', 'Address', {
             lines: [
@@ -54,7 +56,6 @@ function buildContactPayload() {
               ),
               textLine('683503'),
             ],
-            mapLinkText: 'View On Map',
           }),
           infoItem('phone', 'Phone', {
             linkValue: '+919497717654',

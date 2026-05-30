@@ -797,7 +797,7 @@ export interface ContactBannerSection extends Struct.ComponentSchema {
 export interface ContactInfoItem extends Struct.ComponentSchema {
   collectionName: 'components_contact_info_items';
   info: {
-    description: 'Sidebar contact detail (address, phone, or email)';
+    description: 'Sidebar row: address (lines), phone, or email';
     displayName: 'Info item';
     icon: 'phone';
   };
@@ -808,8 +808,6 @@ export interface ContactInfoItem extends Struct.ComponentSchema {
     lines: Schema.Attribute.Component<'contact.text-line', true>;
     linkText: Schema.Attribute.String;
     linkValue: Schema.Attribute.String;
-    mapLinkText: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'View On Map'>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
@@ -842,7 +840,7 @@ export interface ContactLocationsSection extends Struct.ComponentSchema {
 export interface ContactMainSection extends Struct.ComponentSchema {
   collectionName: 'components_contact_main_sections';
   info: {
-    description: 'Contact form heading and sidebar info items';
+    description: 'Contact form heading and sidebar info';
     displayName: 'Main section';
     icon: 'layer';
   };
@@ -852,6 +850,9 @@ export interface ContactMainSection extends Struct.ComponentSchema {
     FormSubheading: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<'Share your details and our team will get back to you within 24 hours.'>;
     InfoItems: Schema.Attribute.Component<'contact.info-item', true>;
+    mapLink: Schema.Attribute.String;
+    mapLinkText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'View On Map'>;
   };
 }
 

@@ -3,7 +3,7 @@
   "info": {
     "displayName": "Info item",
     "icon": "phone",
-    "description": "Sidebar contact detail (address, phone, or email)"
+    "description": "Sidebar row: address (lines), phone, or email"
   },
   "options": {},
   "attributes": {
@@ -20,17 +20,16 @@
     "lines": {
       "type": "component",
       "repeatable": true,
-      "component": "contact.text-line"
+      "component": "contact.text-line",
+      "description": "Address lines only"
     },
     "linkValue": {
-      "type": "string"
+      "type": "string",
+      "description": "Phone (tel) or email (mailto) value — not used for address"
     },
     "linkText": {
-      "type": "string"
-    },
-    "mapLinkText": {
       "type": "string",
-      "default": "View On Map"
+      "description": "Display text for phone or email — not used for address"
     }
   }
 }

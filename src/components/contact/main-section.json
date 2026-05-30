@@ -3,7 +3,7 @@
   "info": {
     "displayName": "Main section",
     "icon": "layer",
-    "description": "Contact form heading and sidebar info items"
+    "description": "Contact form heading and sidebar info"
   },
   "options": {},
   "attributes": {
@@ -14,6 +14,15 @@
     "FormSubheading": {
       "type": "text",
       "default": "Share your details and our team will get back to you within 24 hours."
+    },
+    "mapLink": {
+      "type": "string",
+      "description": "Map URL shown below the address (one link for the whole section)"
+    },
+    "mapLinkText": {
+      "type": "string",
+      "default": "View On Map",
+      "description": "Label for the map link"
     },
     "InfoItems": {
       "type": "component",

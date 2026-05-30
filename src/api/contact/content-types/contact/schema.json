@@ -31,7 +31,8 @@
     "notificationEmail": {
       "type": "email",
       "required": true,
-      "default": "info@axldrone.com"
+      "default": "info@axldrone.com",
+      "description": "Inbox for contact form submissions (not shown on the page)"
     },
     "Blocks": {
       "type": "dynamiczone",
