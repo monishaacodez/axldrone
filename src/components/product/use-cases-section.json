@@ -21,7 +21,7 @@
       "type": "component",
       "repeatable": false,
       "component": "product.use-case-card",
-      "description": "Large featured card (left / top of the grid). Required for this section to appear on the site."
+      "description": "Optional large featured card (left / top of the grid). Section still shows when only intro and/or cases are filled."
     },
     "cases": {
       "type": "component",
