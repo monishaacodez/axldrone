@@ -160,6 +160,7 @@ export interface BlocksDroneCard extends Struct.ComponentSchema {
     image: Schema.Attribute.Media<'images'>;
     imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     links: Schema.Attribute.Component<'shared.button', true>;
+    textLinks: Schema.Attribute.Component<'shared.simple-button', true>;
     theme: Schema.Attribute.Enumeration<['light', 'dark']> &
       Schema.Attribute.DefaultTo<'light'>;
     title: Schema.Attribute.String;
@@ -1473,6 +1474,25 @@ export interface ProductPdbActionButton extends Struct.ComponentSchema {
   };
 }
 
+export interface ProductPdbIntroSection extends Struct.ComponentSchema {
+  collectionName: 'components_product_pdb_intro_sections';
+  info: {
+    description: 'Intro for a PDB tab: heading, copy, optional CTAs, and up to two images. CTAs use the default site button style.';
+    displayName: 'PDB tab intro (heading + images)';
+    icon: 'layout';
+  };
+  attributes: {
+    actions: Schema.Attribute.Component<'product.pdb-action-button', true>;
+    description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
+    heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageLeft: Schema.Attribute.Media<'images'>;
+    imageLeftAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageRight: Schema.Attribute.Media<'images'>;
+    imageRightAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    subHead: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+  };
+}
+
 export interface ProductPdbSection extends Struct.ComponentSchema {
   collectionName: 'components_product_pdb_sections';
   info: {
@@ -1495,6 +1515,7 @@ export interface ProductPdbVariantBlocks extends Struct.ComponentSchema {
   attributes: {
     Blocks: Schema.Attribute.DynamicZone<
       [
+        'product.pdb-intro-section',
         'product.intro-section',
         'product.icon-feature-item',
         'product.split-reveal-block',
@@ -1522,7 +1543,7 @@ export interface ProductPdbVariantIntro extends Struct.ComponentSchema {
     icon: 'layout';
   };
   attributes: {
-    actions: Schema.Attribute.Component<'product.action-button', true>;
+    actions: Schema.Attribute.Component<'product.pdb-action-button', true>;
     description: Schema.Attribute.Text & Schema.Attribute.DefaultTo<''>;
     heading: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     imageLeft: Schema.Attribute.Media<'images'>;
@@ -2061,6 +2082,20 @@ export interface SharedSeo extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedSimpleButton extends Struct.ComponentSchema {
+  collectionName: 'components_shared_simple_buttons';
+  info: {
+    description: 'Text link only (default card/section style). No border or filled button types.';
+    displayName: 'Text link button';
+    icon: 'link';
+  };
+  attributes: {
+    link: Schema.Attribute.String;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedSlider extends Struct.ComponentSchema {
   collectionName: 'components_shared_sliders';
   info: {
@@ -2341,6 +2376,7 @@ declare module '@strapi/strapi' {
       'product.multi-360-section': ProductMulti360Section;
       'product.multi-360-tab': ProductMulti360Tab;
       'product.pdb-action-button': ProductPdbActionButton;
+      'product.pdb-intro-section': ProductPdbIntroSection;
       'product.pdb-section': ProductPdbSection;
       'product.pdb-variant-blocks': ProductPdbVariantBlocks;
       'product.pdb-variant-intro': ProductPdbVariantIntro;
@@ -2378,6 +2414,7 @@ declare module '@strapi/strapi' {
       'shared.quote': SharedQuote;
       'shared.rich-text': SharedRichText;
       'shared.seo': SharedSeo;
+      'shared.simple-button': SharedSimpleButton;
       'shared.slider': SharedSlider;
       'style.custom-css': StyleCustomCss;
       'support.catalog-product': SupportCatalogProduct;

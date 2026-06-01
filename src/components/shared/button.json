@@ -3,7 +3,7 @@
   "info": {
     "displayName": "Button",
     "icon": "cursor",
-    "description": "Reusable CTA link aligned with frontend ActionButton variants"
+    "description": "CTA with optional border/filled styles. Enable “Use button type” to choose border-btn or filled-btn; leave off for default text link."
   },
   "options": {},
   "attributes": {
@@ -39,7 +39,8 @@
     },
     "IsType": {
       "type": "boolean",
-      "default": false
+      "default": false,
+      "description": "When enabled, the Type field controls border / filled / link styling on the frontend."
     }
   },
   "config": {}

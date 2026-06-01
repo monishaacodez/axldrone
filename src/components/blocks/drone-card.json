@@ -30,10 +30,17 @@
       "default": "light",
       "description": "Text overlay style on the card image (light = white title, dark = dark title)."
     },
+    "textLinks": {
+      "type": "component",
+      "component": "shared.simple-button",
+      "repeatable": true,
+      "description": "Default text links on the card (white/dark arrow style). Use when you do not need border or filled buttons."
+    },
     "links": {
       "type": "component",
       "component": "shared.button",
-      "repeatable": true
+      "repeatable": true,
+      "description": "Styled buttons — enable “Use button type” in each entry for border or filled styles."
     }
   },
   "config": {}

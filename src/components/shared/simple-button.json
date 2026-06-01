@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_shared_simple_buttons",
+  "info": {
+    "displayName": "Text link button",
+    "icon": "link",
+    "description": "Text link only (default card/section style). No border or filled button types."
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    },
+    "link": {
+      "type": "string"
+    },
+    "openInNewTab": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}
