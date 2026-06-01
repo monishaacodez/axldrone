@@ -221,6 +221,8 @@ export interface BlocksNewsSection extends Struct.ComponentSchema {
   };
   attributes: {
     ctaLink: Schema.Attribute.String;
+    ctaOpenInNewTab: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
     ctaText: Schema.Attribute.String;
     description: Schema.Attribute.Text;
     heading: Schema.Attribute.String;
@@ -1835,7 +1837,7 @@ export interface SeoAdditionalSeo extends Struct.ComponentSchema {
 export interface SharedButton extends Struct.ComponentSchema {
   collectionName: 'components_shared_buttons';
   info: {
-    description: 'Reusable CTA link aligned with frontend ActionButton variants';
+    description: 'CTA with optional border/filled styles. Enable \u201CUse button type\u201D to choose border-btn or filled-btn; leave off for default text link.';
     displayName: 'Button';
     icon: 'cursor';
   };

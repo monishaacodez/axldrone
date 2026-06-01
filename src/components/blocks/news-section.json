@@ -20,6 +20,11 @@
     "ctaLink": {
       "type": "string"
     },
+    "ctaOpenInNewTab": {
+      "type": "boolean",
+      "default": false,
+      "description": "When enabled, the section “View more” link opens in a new browser tab."
+    },
     "items": {
       "type": "component",
       "repeatable": true,
