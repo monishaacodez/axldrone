@@ -11,7 +11,23 @@
       "type": "string"
     },
     "isLink": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false
+    },
+    "columnTitleUrl": {
+      "type": "string",
+      "default": "",
+      "description": "Link for the column title when isLink is on. Type shop or /shop — saved as /shop on the site.",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "isLink"
+            },
+            true
+          ]
+        }
+      }
     },
     "links": {
       "type": "component",

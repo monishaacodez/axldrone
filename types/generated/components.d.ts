@@ -2009,7 +2009,8 @@ export interface SharedNavigationColumn extends Struct.ComponentSchema {
   };
   attributes: {
     columnTitle: Schema.Attribute.String;
-    isLink: Schema.Attribute.Boolean;
+    columnTitleUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    isLink: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     links: Schema.Attribute.Component<'shared.navigation-link', true>;
   };
 }
