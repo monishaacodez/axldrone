@@ -1,0 +1,55 @@
+{
+  "collectionName": "components_product_pdb_intro_sections",
+  "info": {
+    "displayName": "PDB tab intro (heading + images)",
+    "icon": "layout",
+    "description": "Intro for a PDB tab: heading, copy, optional CTAs, and up to two images. CTAs use the default site button style."
+  },
+  "options": {},
+  "attributes": {
+    "subHead": {
+      "type": "string",
+      "required": false,
+      "default": ""
+    },
+    "heading": {
+      "type": "string",
+      "required": false,
+      "default": ""
+    },
+    "description": {
+      "type": "text",
+      "required": false,
+      "default": ""
+    },
+    "actions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.pdb-action-button",
+      "description": "Optional buttons under the intro (e.g. Buy Now)."
+    },
+    "imageLeft": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "imageLeftAlt": {
+      "type": "string",
+      "required": false,
+      "default": ""
+    },
+    "imageRight": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "imageRightAlt": {
+      "type": "string",
+      "required": false,
+      "default": ""
+    }
+  },
+  "config": {}
+}

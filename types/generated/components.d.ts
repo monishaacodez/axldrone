@@ -1457,6 +1457,22 @@ export interface ProductMulti360Tab extends Struct.ComponentSchema {
   };
 }
 
+export interface ProductPdbActionButton extends Struct.ComponentSchema {
+  collectionName: 'components_product_pdb_action_buttons';
+  info: {
+    description: 'CTA for PDB tab intro blocks. Uses the site default button style (no custom variant classes).';
+    displayName: 'PDB tab CTA button';
+    icon: 'cursor';
+  };
+  attributes: {
+    link: Schema.Attribute.String;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+    type: Schema.Attribute.Enumeration<['border-btn', 'filled-btn', 'link']> &
+      Schema.Attribute.DefaultTo<'border-btn'>;
+  };
+}
+
 export interface ProductPdbSection extends Struct.ComponentSchema {
   collectionName: 'components_product_pdb_sections';
   info: {
@@ -2324,6 +2340,7 @@ declare module '@strapi/strapi' {
       'product.mini-hero': ProductMiniHero;
       'product.multi-360-section': ProductMulti360Section;
       'product.multi-360-tab': ProductMulti360Tab;
+      'product.pdb-action-button': ProductPdbActionButton;
       'product.pdb-section': ProductPdbSection;
       'product.pdb-variant-blocks': ProductPdbVariantBlocks;
       'product.pdb-variant-intro': ProductPdbVariantIntro;

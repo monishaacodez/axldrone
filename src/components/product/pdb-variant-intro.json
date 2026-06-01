@@ -22,7 +22,7 @@
     "actions": {
       "type": "component",
       "repeatable": true,
-      "component": "product.action-button",
+      "component": "product.pdb-action-button",
       "description": "Optional buttons (e.g. Buy Now) shown under the intro copy."
     },
     "imageLeft": {

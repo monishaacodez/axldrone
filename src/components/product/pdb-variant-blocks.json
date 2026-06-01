@@ -20,6 +20,7 @@
     "Blocks": {
       "type": "dynamiczone",
       "components": [
+        "product.pdb-intro-section",
         "product.intro-section",
         "product.icon-feature-item",
         "product.split-reveal-block",

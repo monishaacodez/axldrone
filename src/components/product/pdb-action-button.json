@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_product_pdb_action_buttons",
+  "info": {
+    "displayName": "PDB tab CTA button",
+    "icon": "cursor",
+    "description": "CTA for PDB tab intro blocks. Uses the site default button style (no custom variant classes)."
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    },
+    "link": {
+      "type": "string"
+    },
+    "openInNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["border-btn", "filled-btn", "link"],
+      "default": "border-btn"
+    }
+  },
+  "config": {}
+}
