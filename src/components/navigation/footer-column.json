@@ -13,21 +13,17 @@
     "isLink": {
       "type": "boolean"
     },
-    "slug": {
-      "type": "string",
-      "default": "",
-      "description": "When isLink is on and headingUrl is empty: path segment for the heading link (e.g. home → /home/)."
-    },
     "headingUrl": {
       "type": "string",
       "default": "",
-      "description": "When isLink is on: full path or URL for the heading (e.g. / or /shop/). Overrides slug-based path when set."
+      "description": "When isLink is on: path or URL for the heading. Type shop or /shop — saved as /shop on the site."
     },
     "columnIndex": {
-      "type": "integer",
-      "min": 1,
-      "max": 10,
-      "description": "Which visual footer column this block belongs to (repeat the same number to stack multiple blocks in one column)."
+      "type": "enumeration",
+      "enum": ["1", "2", "3", "4", "5"],
+      "default": "1",
+      "required": true,
+      "description": "Footer layout column (1 = left stack with Home/Shop, 2 = Drones/Components, 3 = Software/Kits, 4 = Solutions, 5 = Insights)."
     },
     "links": {
       "type": "component",

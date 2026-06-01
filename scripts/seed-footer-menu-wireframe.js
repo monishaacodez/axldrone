@@ -13,14 +13,17 @@ function L(label, url = '#') {
   return { label, url, openInNewTab: false };
 }
 
-/** @param {string} heading @param {{ isLink?: boolean, slug?: string, headingUrl?: string, columnIndex?: number, links?: ReturnType<L>[] }} [opts] */
+/** @param {string} heading @param {{ isLink?: boolean, headingUrl?: string, columnIndex?: number, links?: ReturnType<L>[] }} [opts] */
 function col(heading, opts = {}) {
-  const { isLink = false, slug = '', headingUrl = '', links = [], columnIndex } = opts;
+  const { isLink = false, headingUrl = '', links = [], columnIndex = 1 } = opts;
   /** @type {Record<string, unknown>} */
-  const row = { heading, isLink, links };
-  if (slug) row.slug = slug;
+  const row = {
+    heading,
+    isLink,
+    links,
+    columnIndex: String(columnIndex),
+  };
   if (headingUrl) row.headingUrl = headingUrl;
-  if (typeof columnIndex === 'number') row.columnIndex = columnIndex;
   return row;
 }
 

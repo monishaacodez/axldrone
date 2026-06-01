@@ -1190,19 +1190,13 @@ export interface NavigationFooterColumn extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
-    columnIndex: Schema.Attribute.Integer &
-      Schema.Attribute.SetMinMax<
-        {
-          max: 10;
-          min: 1;
-        },
-        number
-      >;
+    columnIndex: Schema.Attribute.Enumeration<['1', '2', '3', '4', '5']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'1'>;
     heading: Schema.Attribute.String;
     headingUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
     isLink: Schema.Attribute.Boolean;
     links: Schema.Attribute.Component<'shared.navigation-link', true>;
-    slug: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
