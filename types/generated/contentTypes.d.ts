@@ -502,6 +502,8 @@ export interface ApiAboutAbout extends Struct.CollectionTypeSchema {
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::about.about'> &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.UID<'BannerTitle'> & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -573,6 +575,101 @@ export interface ApiAuthorAuthor extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     name: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.UID<'name'> & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiBlogDetailBlogDetail extends Struct.CollectionTypeSchema {
+  collectionName: 'blog_details';
+  info: {
+    description: 'One entry per blog post detail page (/blog/[slug]/).';
+    displayName: 'Blog Detail';
+    pluralName: 'blog-details';
+    singularName: 'blog-detail';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    bannerDescription: Schema.Attribute.Text;
+    bannerImage: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    bannerImageAlt: Schema.Attribute.String;
+    bannerLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Blog'>;
+    bannerTitle: Schema.Attribute.String;
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'case-study.key-highlights',
+        'shared.content-html',
+        'case-study.case-study-video',
+        'case-study.case-study-gallery',
+        'case-study.applications',
+        'case-study.share-section',
+        'case-study.download-section',
+        'product.cta-banner-block',
+      ]
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::blog-detail.blog-detail'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.UID<'bannerTitle'> & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiBlogListingBlogListing extends Struct.SingleTypeSchema {
+  collectionName: 'blog_listings';
+  info: {
+    description: 'Blog listing page (/blog/) \u2014 same blocks as Case study listing.';
+    displayName: 'Blog listing';
+    pluralName: 'blog-listings';
+    singularName: 'blog-listing';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    BannerDescription: Schema.Attribute.Text;
+    BannerImage: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
+    BannerImageAlt: Schema.Attribute.String;
+    BannerTitle: Schema.Attribute.String;
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'case-study.latest-posts',
+        'case-study.listing-grid',
+        'shared.content-html',
+      ]
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    customCss: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::blog-listing.blog-listing'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -708,6 +805,8 @@ export interface ApiCaseStudyDetailCaseStudyDetail
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.UID<'bannerTitle'> & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -747,6 +846,7 @@ export interface ApiCaseCase extends Struct.SingleTypeSchema {
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::case.case'> &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -778,7 +878,8 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     name: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.UID;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.UID<'name'> & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -943,6 +1044,7 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    defaultSeo: Schema.Attribute.Component<'shared.seo', false>;
     favicon: Schema.Attribute.Media<'images' | 'files' | 'videos'>;
     footerBottom: Schema.Attribute.Component<'shared.footer-bottom', false>;
     footerColumns: Schema.Attribute.Component<'navigation.footer-column', true>;
@@ -1049,6 +1151,7 @@ export interface ApiIndustryIndustry extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'Title'> & Schema.Attribute.Required;
     Title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
@@ -1085,6 +1188,7 @@ export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.String;
     tabTitle: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
@@ -1247,8 +1351,15 @@ export interface ApiSupportSupport extends Struct.SingleTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    bannerDescription: Schema.Attribute.Text;
+    bannerImage: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    bannerImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    bannerTitle: Schema.Attribute.String;
     Blocks: Schema.Attribute.DynamicZone<
       [
+        'product.mini-hero',
         'blocks.support-hero',
         'blocks.support-catalog',
         'product.cta-banner-block',
@@ -1265,6 +1376,7 @@ export interface ApiSupportSupport extends Struct.SingleTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
     title: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Support'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1305,6 +1417,8 @@ export interface ApiTeamTeam extends Struct.CollectionTypeSchema {
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::team.team'> &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.UID<'BannerTitle'> & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1871,6 +1985,8 @@ declare module '@strapi/strapi' {
       'api::about.about': ApiAboutAbout;
       'api::article.article': ApiArticleArticle;
       'api::author.author': ApiAuthorAuthor;
+      'api::blog-detail.blog-detail': ApiBlogDetailBlogDetail;
+      'api::blog-listing.blog-listing': ApiBlogListingBlogListing;
       'api::career-job.career-job': ApiCareerJobCareerJob;
       'api::career.career': ApiCareerCareer;
       'api::case-study-detail.case-study-detail': ApiCaseStudyDetailCaseStudyDetail;

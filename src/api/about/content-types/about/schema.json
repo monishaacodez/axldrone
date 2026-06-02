@@ -11,6 +11,11 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "BannerTitle",
+      "required": true
+    },
     "BannerTitle": {
       "type": "string"
     },
@@ -41,6 +46,11 @@
         "about.three-column-grid",
         "shared.content-html"
       ]
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
     },
     "customCss": {
       "type": "string"

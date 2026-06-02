@@ -36,6 +36,11 @@
     "slug": {
       "type": "string"
     },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
     "Blocks": {
       "type": "dynamiczone",
       "components": [

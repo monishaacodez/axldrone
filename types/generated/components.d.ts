@@ -703,6 +703,10 @@ export interface CaseStudyListItems extends Struct.ComponentSchema {
     icon: 'dashboard';
   };
   attributes: {
+    blog_detail: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::blog-detail.blog-detail'
+    >;
     buttonLink: Schema.Attribute.String;
     buttonText: Schema.Attribute.String;
     case_study_detail: Schema.Attribute.Relation<

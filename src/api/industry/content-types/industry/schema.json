@@ -47,6 +47,11 @@
         "shared.content-html"
       ]
     },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
     "customCss": {
       "type": "text"
     }

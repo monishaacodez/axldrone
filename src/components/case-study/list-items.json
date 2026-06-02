@@ -41,6 +41,11 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::case-study-detail.case-study-detail"
+    },
+    "blog_detail": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::blog-detail.blog-detail"
     }
   },
   "config": {}

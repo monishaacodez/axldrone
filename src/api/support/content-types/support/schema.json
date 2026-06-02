@@ -16,6 +16,30 @@
       "type": "string",
       "default": "Support"
     },
+    "bannerTitle": {
+      "type": "string",
+      "description": "Top banner heading (same layout as Partners page)."
+    },
+    "bannerDescription": {
+      "type": "text",
+      "description": "Supporting text under the banner title."
+    },
+    "bannerImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images", "files", "videos", "audios"],
+      "description": "Full-width banner background image."
+    },
+    "bannerImageAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the banner image."
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
     "downloadModal": {
       "type": "component",
       "component": "support.download-modal",

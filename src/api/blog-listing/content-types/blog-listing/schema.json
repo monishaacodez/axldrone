@@ -1,0 +1,46 @@
+{
+  "kind": "singleType",
+  "collectionName": "blog_listings",
+  "info": {
+    "singularName": "blog-listing",
+    "pluralName": "blog-listings",
+    "displayName": "Blog listing",
+    "description": "Blog listing page (/blog/) — same blocks as Case study listing."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "BannerTitle": {
+      "type": "string"
+    },
+    "BannerDescription": {
+      "type": "text"
+    },
+    "BannerImage": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["images", "files", "videos", "audios"]
+    },
+    "BannerImageAlt": {
+      "type": "string"
+    },
+    "Blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "case-study.latest-posts",
+        "case-study.listing-grid",
+        "shared.content-html"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "customCss": {
+      "type": "text"
+    }
+  }
+}

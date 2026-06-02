@@ -11,6 +11,11 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "bannerTitle",
+      "required": true
+    },
     "bannerTitle": {
       "type": "string"
     },
@@ -32,6 +37,11 @@
     },
     "bannerImageAlt": {
       "type": "string"
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
     },
     "Blocks": {
       "type": "dynamiczone",

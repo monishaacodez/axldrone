@@ -30,6 +30,12 @@
       "type": "text",
       "required": true
     },
+    "defaultSeo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false,
+      "description": "Site-wide SEO defaults used when a page has no page-specific SEO."
+    },
     "headerLogo": {
       "type": "media",
       "multiple": false,
