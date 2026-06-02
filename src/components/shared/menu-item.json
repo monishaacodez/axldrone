@@ -3,7 +3,7 @@
   "info": {
     "displayName": "Menu Item",
     "icon": "layer",
-    "description": "Top-level nav item; dropdown uses flat Menu Sub Link children (no recursion)"
+    "description": "Top-level nav item; choose menu type for simple link, dropdown, or mega menu variant"
   },
   "options": {},
   "attributes": {
@@ -12,7 +12,8 @@
       "required": true
     },
     "url": {
-      "type": "string"
+      "type": "string",
+      "description": "Top-level link when menu type is Simple link (or fallback label target)."
     },
     "openInNewTab": {
       "type": "boolean",
@@ -20,18 +21,45 @@
     },
     "menuType": {
       "type": "enumeration",
-      "enum": ["simple_link", "dropdown", "mega", "placeholder"],
-      "default": "simple_link"
+      "enum": ["simple_link", "dropdown", "mega_products", "mega_industries"],
+      "default": "simple_link",
+      "description": "Products mega = teasers + link columns. Industries mega = industry lists + case studies."
     },
     "children": {
       "type": "component",
       "repeatable": true,
-      "component": "shared.menu-sub-link"
+      "component": "shared.menu-sub-link",
+      "description": "Dropdown submenu links (menu type = Dropdown)."
     },
     "megaPanel": {
       "type": "component",
       "repeatable": false,
-      "component": "navigation.mega-panel"
+      "component": "navigation.mega-panel",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "menuType"
+            },
+            "mega_products"
+          ]
+        }
+      }
+    },
+    "megaPanelIndustries": {
+      "type": "component",
+      "repeatable": false,
+      "component": "navigation.mega-panel-industries",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "menuType"
+            },
+            "mega_industries"
+          ]
+        }
+      }
     }
   },
   "config": {}

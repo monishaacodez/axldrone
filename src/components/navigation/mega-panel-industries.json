@@ -1,0 +1,41 @@
+{
+  "collectionName": "components_navigation_mega_panel_industries",
+  "info": {
+    "displayName": "Mega panel (Industries)",
+    "icon": "layout",
+    "description": "Industries mega menu: link columns, case studies, and promo"
+  },
+  "options": {},
+  "attributes": {
+    "sectionTitle": {
+      "type": "string",
+      "default": "Industries"
+    },
+    "industryColumns": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.navigation-column",
+      "description": "Each entry is one column (vertical list of links)."
+    },
+    "caseStudiesTitle": {
+      "type": "string",
+      "default": "Case Studies"
+    },
+    "caseStudies": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.mega-case-study-item"
+    },
+    "promoImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "promoButton": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.button"
+    }
+  },
+  "config": {}
+}

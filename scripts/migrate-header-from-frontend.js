@@ -122,9 +122,67 @@ function buildProductsMegaPanel(existingProductsMenuItem) {
   };
 }
 
+function buildIndustriesMegaPanel(existingIndustriesItem) {
+  const existingPanel = existingIndustriesItem?.megaPanelIndustries || {};
+  const existingStudies = Array.isArray(existingPanel.caseStudies) ? existingPanel.caseStudies : [];
+
+  return {
+    sectionTitle: 'Industries',
+    industryColumns: [
+      {
+        columnTitle: '',
+        isLink: false,
+        links: [
+          makeLink('Defence & Law Enforcement', '/industry'),
+          makeLink('Border Patrol & Security', '/industry'),
+          makeLink('Disaster & Rescue Management', '/industry'),
+          makeLink('Search & Rescue Operations', '/industry'),
+          makeLink('Medical & Commercial Delivery', '/industry'),
+        ],
+      },
+      {
+        columnTitle: '',
+        isLink: false,
+        links: [
+          makeLink('Field Survey', '/industry'),
+          makeLink('Aerial Photography', '/industry'),
+          makeLink('Survey & Mapping', '/industry'),
+          makeLink('Agriculture', '/industry'),
+        ],
+      },
+    ],
+    caseStudiesTitle: 'Case Studies',
+    caseStudies: [
+      {
+        title:
+          'Emerging Threats of Drone Feed Hijacking: Strategic Implications for Indian Defence',
+        link: '/case-studies/emerging-threats-of-drone-feed-hijacking-strategic-implications-for-indian-defence',
+        ctaLabel: 'Read Blog',
+        ...(existingStudies[0]?.image ? { image: existingStudies[0].image } : {}),
+      },
+      {
+        title:
+          'Transporting a massive Ball Mill unit spanning over 2,200 Kms across road and sea ...',
+        link: '/case-studies/transporting-a-massive-ball-mill-unit-spanning-over-2200-kms-across-road-and-sea',
+        ctaLabel: 'Read Blog',
+        ...(existingStudies[1]?.image ? { image: existingStudies[1].image } : {}),
+      },
+    ],
+    ...(existingPanel?.promoImage ? { promoImage: existingPanel.promoImage } : {}),
+    promoButton: {
+      text: 'Request a Quote',
+      link: '#',
+      variant: 'white-filled',
+      type: 'filled-btn',
+      openInNewTab: false,
+    },
+  };
+}
+
 function buildHeaderMenu(existingGlobal) {
   const existingMenu = Array.isArray(existingGlobal?.headerMenu) ? existingGlobal.headerMenu : [];
   const existingProducts = existingMenu.find((m) => (m?.label || '').toLowerCase() === 'products');
+  const existingIndustries = existingMenu.find((m) => (m?.label || '').toLowerCase() === 'industries');
 
   return [
     {
@@ -136,16 +194,21 @@ function buildHeaderMenu(existingGlobal) {
     },
     {
       label: 'About',
-      url: '#about',
+      url: '#',
       openInNewTab: false,
-      menuType: 'simple_link',
-      children: [],
+      menuType: 'dropdown',
+      children: [
+        makeLink('About', '/about/'),
+        makeLink('Careers', '/career/'),
+        makeLink('Team', '/team/'),
+        makeLink('Partners', '/partners/'),
+      ],
     },
     {
       label: 'Products',
       url: '#',
       openInNewTab: false,
-      menuType: 'mega',
+      menuType: 'mega_products',
       children: [],
       megaPanel: buildProductsMegaPanel(existingProducts),
     },
@@ -153,12 +216,9 @@ function buildHeaderMenu(existingGlobal) {
       label: 'Industries',
       url: '#',
       openInNewTab: false,
-      menuType: 'dropdown',
-      children: [
-        makeLink('Agriculture', '#'),
-        makeLink('Surveillance', '#'),
-        makeLink('Logistics', '#'),
-      ],
+      menuType: 'mega_industries',
+      children: [],
+      megaPanelIndustries: buildIndustriesMegaPanel(existingIndustries),
     },
     {
       label: 'Resources',
@@ -166,9 +226,9 @@ function buildHeaderMenu(existingGlobal) {
       openInNewTab: false,
       menuType: 'dropdown',
       children: [
-        makeLink('Blog', '#'),
-        makeLink('Case Studies', '#'),
-        makeLink('Documentation', '#'),
+        makeLink('Blog', '/blog'),
+        makeLink('Case Studies', '/case-studies'),
+        makeLink('Support', '/support'),
       ],
     },
   ];
@@ -202,6 +262,14 @@ async function migrateHeader(strapi) {
               productTeasers: { populate: { image: true } },
               linkColumnsLeft: { populate: { links: true } },
               linkColumnsRight: { populate: { links: true } },
+              promoImage: true,
+              promoButton: true,
+            },
+          },
+          megaPanelIndustries: {
+            populate: {
+              industryColumns: { populate: { links: true } },
+              caseStudies: { populate: { image: true } },
               promoImage: true,
               promoButton: true,
             },

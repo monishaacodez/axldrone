@@ -1,0 +1,378 @@
+{
+  "savedAt": "2026-06-02T04:59:27.391Z",
+  "documentId": "vm53s98wj6rkcupp8ru1gyup",
+  "headerLogo": {
+    "id": 110,
+    "documentId": "feksfc151jomidmgbqp9fygw",
+    "name": "header-logo",
+    "alternativeText": "From Next public/images: header-logo",
+    "caption": "header-logo",
+    "focalPoint": null,
+    "width": 183,
+    "height": 29,
+    "formats": null,
+    "hash": "header_logo_79b131a8b5",
+    "ext": ".svg",
+    "mime": "image/svg+xml",
+    "size": 6.89,
+    "url": "/uploads/header_logo_79b131a8b5.svg",
+    "previewUrl": null,
+    "provider": "local",
+    "provider_metadata": null,
+    "folderPath": "/",
+    "createdAt": "2026-04-29T06:08:00.679Z",
+    "updatedAt": "2026-04-29T06:08:00.679Z",
+    "publishedAt": "2026-04-29T06:08:00.679Z",
+    "locale": null
+  },
+  "headerMenu": [
+    {
+      "id": 4,
+      "label": "Home",
+      "url": "/",
+      "openInNewTab": false,
+      "menuType": "simple_link",
+      "megaPanelIndustries": null,
+      "children": [],
+      "megaPanel": null
+    },
+    {
+      "id": 5,
+      "label": "About",
+      "url": "#about",
+      "openInNewTab": false,
+      "menuType": "simple_link",
+      "megaPanelIndustries": null,
+      "children": [],
+      "megaPanel": {
+        "id": 3,
+        "promoButton": null,
+        "linkColumnsLeft": [],
+        "linkColumnsRight": [],
+        "promoImage": null,
+        "productTeasers": [
+          {
+            "id": 6,
+            "title": "test",
+            "subtitle": "testtsts",
+            "link": "dtest",
+            "image": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "label": "Products",
+      "url": "#",
+      "openInNewTab": true,
+      "menuType": "mega",
+      "megaPanelIndustries": null,
+      "children": [],
+      "megaPanel": {
+        "id": 2,
+        "promoButton": {
+          "id": 2064,
+          "text": "Request a Quote",
+          "link": "#",
+          "openInNewTab": false,
+          "type": "filled-btn",
+          "IsType": null
+        },
+        "linkColumnsLeft": [
+          {
+            "id": 3,
+            "columnTitle": "Components",
+            "isLink": true,
+            "columnTitleUrl": "tesagsjh",
+            "links": [
+              {
+                "id": 13,
+                "label": "Carrier Board",
+                "url": "/components/carrier-board",
+                "openInNewTab": false
+              },
+              {
+                "id": 14,
+                "label": "Power Distribution Boards",
+                "url": "/components/power-distribution",
+                "openInNewTab": false
+              },
+              {
+                "id": 15,
+                "label": "GPS",
+                "url": "/components/gps",
+                "openInNewTab": false
+              },
+              {
+                "id": 16,
+                "label": "Remote Controls",
+                "url": "/components/remote-controls",
+                "openInNewTab": false
+              },
+              {
+                "id": 17,
+                "label": "AXL Everfly",
+                "url": "/components/remote-controls",
+                "openInNewTab": false
+              }
+            ]
+          }
+        ],
+        "linkColumnsRight": [
+          {
+            "id": 4,
+            "columnTitle": "Software",
+            "isLink": null,
+            "columnTitleUrl": null,
+            "links": [
+              {
+                "id": 18,
+                "label": "Aakash platform",
+                "url": "/software/aakash",
+                "openInNewTab": false
+              },
+              {
+                "id": 19,
+                "label": "Viman app",
+                "url": "/software/viman",
+                "openInNewTab": false
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "columnTitle": "",
+            "isLink": null,
+            "columnTitleUrl": null,
+            "links": [
+              {
+                "id": 20,
+                "label": "Drone Kits",
+                "url": "/kits",
+                "openInNewTab": false
+              },
+              {
+                "id": 21,
+                "label": "Build Your Drone",
+                "url": "/kits/build",
+                "openInNewTab": false
+              },
+              {
+                "id": 22,
+                "label": "Rent a Drone",
+                "url": "/kits/rent",
+                "openInNewTab": false
+              }
+            ]
+          }
+        ],
+        "promoImage": {
+          "id": 195,
+          "documentId": "dzmfo7hutcmmvfprhubpmzn0",
+          "name": "Rectangle 161124961.png",
+          "alternativeText": "Grey and black drone with multiple propellers flying over a misty mountain landscape, with an attached camera.",
+          "caption": "An advanced grey and black drone, equipped with a high-resolution camera, flies above misty mountains for data collection.",
+          "focalPoint": null,
+          "width": 282,
+          "height": 322,
+          "formats": {
+            "thumbnail": {
+              "name": "thumbnail_Rectangle 161124961.png",
+              "hash": "thumbnail_Rectangle_161124961_f5692fc26e",
+              "ext": ".png",
+              "mime": "image/png",
+              "path": null,
+              "width": 137,
+              "height": 156,
+              "size": 26.17,
+              "sizeInBytes": 26171,
+              "url": "/uploads/thumbnail_Rectangle_161124961_f5692fc26e.png"
+            }
+          },
+          "hash": "Rectangle_161124961_f5692fc26e",
+          "ext": ".png",
+          "mime": "image/png",
+          "size": 23.48,
+          "url": "/uploads/Rectangle_161124961_f5692fc26e.png",
+          "previewUrl": null,
+          "provider": "local",
+          "provider_metadata": null,
+          "folderPath": "/",
+          "createdAt": "2026-05-06T08:34:44.981Z",
+          "updatedAt": "2026-05-06T08:34:53.979Z",
+          "publishedAt": "2026-05-06T08:34:44.981Z",
+          "locale": null
+        },
+        "productTeasers": [
+          {
+            "id": 3,
+            "title": "axl Peregrine",
+            "subtitle": "Skys Most Advanced Performer",
+            "link": "/products/axl-peregrine",
+            "image": {
+              "id": 193,
+              "documentId": "bhsziwd8hliopxy9vyfo4o1h",
+              "name": "menu1.jpg",
+              "alternativeText": "Professional gray and black multi-rotor drone with visible landing gear and propellers.",
+              "caption": "A professional-grade gray and black multi-rotor drone is designed for aerial photography and surveying applications.",
+              "focalPoint": null,
+              "width": 162,
+              "height": 93,
+              "formats": null,
+              "hash": "menu1_7c92ddc92b",
+              "ext": ".jpg",
+              "mime": "image/jpeg",
+              "size": 2.16,
+              "url": "/uploads/menu1_7c92ddc92b.jpg",
+              "previewUrl": null,
+              "provider": "local",
+              "provider_metadata": null,
+              "folderPath": "/",
+              "createdAt": "2026-05-05T10:42:12.603Z",
+              "updatedAt": "2026-05-05T10:42:17.587Z",
+              "publishedAt": "2026-05-05T10:42:12.603Z",
+              "locale": null
+            }
+          },
+          {
+            "id": 4,
+            "title": "F400",
+            "subtitle": "Quiet Strength. Relentless Performance",
+            "link": "/products/f400",
+            "image": {
+              "id": 192,
+              "documentId": "jx0w10y7mcotjk3k9mii8jhr",
+              "name": "menu2.jpg",
+              "alternativeText": "A professional black drone with multiple rotors and an attached camera on a white background.",
+              "caption": "This professional black drone, equipped with multiple rotors and an advanced camera, is designed for high-quality aerial photography and videography.",
+              "focalPoint": null,
+              "width": 162,
+              "height": 93,
+              "formats": null,
+              "hash": "menu2_9e4d82a67c",
+              "ext": ".jpg",
+              "mime": "image/jpeg",
+              "size": 2.96,
+              "url": "/uploads/menu2_9e4d82a67c.jpg",
+              "previewUrl": null,
+              "provider": "local",
+              "provider_metadata": null,
+              "folderPath": "/",
+              "createdAt": "2026-05-05T10:42:12.602Z",
+              "updatedAt": "2026-05-05T10:42:20.255Z",
+              "publishedAt": "2026-05-05T10:42:12.602Z",
+              "locale": null
+            }
+          },
+          {
+            "id": 5,
+            "title": "axl 30",
+            "subtitle": "Designed for Adventurers. Built by You",
+            "link": "/products/axl-30",
+            "image": {
+              "id": 194,
+              "documentId": "atdxyzpq6dpaxm3r0g1ec975",
+              "name": "menu3.jpg",
+              "alternativeText": "A black six-rotor drone with extended arms and landing gear on a white background.",
+              "caption": "This advanced black hexacopter drone features six powerful rotors and sturdy landing gear, designed for stable aerial operations.",
+              "focalPoint": null,
+              "width": 162,
+              "height": 93,
+              "formats": null,
+              "hash": "menu3_850c601407",
+              "ext": ".jpg",
+              "mime": "image/jpeg",
+              "size": 2.26,
+              "url": "/uploads/menu3_850c601407.jpg",
+              "previewUrl": null,
+              "provider": "local",
+              "provider_metadata": null,
+              "folderPath": "/",
+              "createdAt": "2026-05-05T10:42:12.722Z",
+              "updatedAt": "2026-05-05T10:42:18.167Z",
+              "publishedAt": "2026-05-05T10:42:12.722Z",
+              "locale": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "label": "Industries",
+      "url": "#",
+      "openInNewTab": false,
+      "menuType": "dropdown",
+      "megaPanelIndustries": null,
+      "children": [
+        {
+          "id": 4,
+          "label": "Agriculture",
+          "url": "#",
+          "openInNewTab": false
+        },
+        {
+          "id": 5,
+          "label": "Surveillance",
+          "url": "#",
+          "openInNewTab": false
+        },
+        {
+          "id": 6,
+          "label": "Logistics",
+          "url": "#",
+          "openInNewTab": false
+        }
+      ],
+      "megaPanel": null
+    },
+    {
+      "id": 7,
+      "label": "Resources",
+      "url": "#",
+      "openInNewTab": false,
+      "menuType": "dropdown",
+      "megaPanelIndustries": null,
+      "children": [
+        {
+          "id": 7,
+          "label": "Blog",
+          "url": "#",
+          "openInNewTab": false
+        },
+        {
+          "id": 8,
+          "label": "Case Studies",
+          "url": "#",
+          "openInNewTab": false
+        },
+        {
+          "id": 9,
+          "label": "Documentation",
+          "url": "#",
+          "openInNewTab": false
+        }
+      ],
+      "megaPanel": null
+    }
+  ],
+  "headerUtilityButtons": [
+    {
+      "id": 2065,
+      "text": "Shop",
+      "link": "#",
+      "openInNewTab": false,
+      "type": "border-btn",
+      "IsType": null
+    },
+    {
+      "id": 2066,
+      "text": "Connect Us",
+      "link": "#",
+      "openInNewTab": false,
+      "type": "filled-btn",
+      "IsType": null
+    }
+  ]
+}

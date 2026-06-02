@@ -1225,6 +1225,31 @@ export interface NavigationMegaPanel extends Struct.ComponentSchema {
   };
 }
 
+export interface NavigationMegaPanelIndustries extends Struct.ComponentSchema {
+  collectionName: 'components_navigation_mega_panel_industries';
+  info: {
+    description: 'Industries mega menu: link columns, case studies, and promo';
+    displayName: 'Mega panel (Industries)';
+    icon: 'layout';
+  };
+  attributes: {
+    caseStudies: Schema.Attribute.Component<
+      'shared.mega-case-study-item',
+      true
+    >;
+    caseStudiesTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Case Studies'>;
+    industryColumns: Schema.Attribute.Component<
+      'shared.navigation-column',
+      true
+    >;
+    promoButton: Schema.Attribute.Component<'shared.button', false>;
+    promoImage: Schema.Attribute.Media<'images'>;
+    sectionTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Industries'>;
+  };
+}
+
 export interface PartnerPartnerListing extends Struct.ComponentSchema {
   collectionName: 'components_partner_partner_listings';
   info: {
@@ -1951,6 +1976,22 @@ export interface SharedMedia extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedMegaCaseStudyItem extends Struct.ComponentSchema {
+  collectionName: 'components_shared_mega_case_study_items';
+  info: {
+    description: 'Case study row in the Industries mega menu';
+    displayName: 'Mega case study card';
+    icon: 'picture';
+  };
+  attributes: {
+    ctaLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Read Blog'>;
+    image: Schema.Attribute.Media<'images'>;
+    link: Schema.Attribute.String;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedMegaProductTeaser extends Struct.ComponentSchema {
   collectionName: 'components_shared_mega_product_teasers';
   info: {
@@ -1969,7 +2010,7 @@ export interface SharedMegaProductTeaser extends Struct.ComponentSchema {
 export interface SharedMenuItem extends Struct.ComponentSchema {
   collectionName: 'components_shared_menu_items';
   info: {
-    description: 'Top-level nav item; dropdown uses flat Menu Sub Link children (no recursion)';
+    description: 'Top-level nav item; choose menu type for simple link, dropdown, or mega menu variant';
     displayName: 'Menu Item';
     icon: 'layer';
   };
@@ -1977,8 +2018,12 @@ export interface SharedMenuItem extends Struct.ComponentSchema {
     children: Schema.Attribute.Component<'shared.menu-sub-link', true>;
     label: Schema.Attribute.String & Schema.Attribute.Required;
     megaPanel: Schema.Attribute.Component<'navigation.mega-panel', false>;
+    megaPanelIndustries: Schema.Attribute.Component<
+      'navigation.mega-panel-industries',
+      false
+    >;
     menuType: Schema.Attribute.Enumeration<
-      ['simple_link', 'dropdown', 'mega', 'placeholder']
+      ['simple_link', 'dropdown', 'mega_products', 'mega_industries']
     > &
       Schema.Attribute.DefaultTo<'simple_link'>;
     openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
@@ -2357,6 +2402,7 @@ declare module '@strapi/strapi' {
       'industry.tab-view-use-cases': IndustryTabViewUseCases;
       'navigation.footer-column': NavigationFooterColumn;
       'navigation.mega-panel': NavigationMegaPanel;
+      'navigation.mega-panel-industries': NavigationMegaPanelIndustries;
       'partner.partner-listing': PartnerPartnerListing;
       'partner.partner-listing-block': PartnerPartnerListingBlock;
       'partner.partner-logo-listing': PartnerPartnerLogoListing;
@@ -2403,6 +2449,7 @@ declare module '@strapi/strapi' {
       'shared.footer-social-link': SharedFooterSocialLink;
       'shared.icons-list': SharedIconsList;
       'shared.media': SharedMedia;
+      'shared.mega-case-study-item': SharedMegaCaseStudyItem;
       'shared.mega-product-teaser': SharedMegaProductTeaser;
       'shared.menu-item': SharedMenuItem;
       'shared.menu-sub-link': SharedMenuSubLink;

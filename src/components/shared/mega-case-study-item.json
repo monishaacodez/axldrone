@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_shared_mega_case_study_items",
+  "info": {
+    "displayName": "Mega case study card",
+    "icon": "picture",
+    "description": "Case study row in the Industries mega menu"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "link": {
+      "type": "string",
+      "description": "Card URL (path or full URL)."
+    },
+    "ctaLabel": {
+      "type": "string",
+      "default": "Read Blog"
+    },
+    "openInNewTab": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "config": {}
+}
