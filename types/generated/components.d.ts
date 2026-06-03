@@ -1435,6 +1435,8 @@ export interface ProductIconFeatureItem extends Struct.ComponentSchema {
   };
   attributes: {
     icons: Schema.Attribute.Component<'shared.icons-list', true>;
+    variant: Schema.Attribute.Enumeration<['dark', 'light']> &
+      Schema.Attribute.DefaultTo<'dark'>;
   };
 }
 
@@ -1518,6 +1520,8 @@ export interface ProductMulti360Section extends Struct.ComponentSchema {
         },
         number
       >;
+    variant: Schema.Attribute.Enumeration<['dark', 'light']> &
+      Schema.Attribute.DefaultTo<'dark'>;
   };
 }
 
@@ -1644,9 +1648,13 @@ export interface ProductShowcaseSection extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
+    variant: Schema.Attribute.Enumeration<['dark', 'light']> &
+      Schema.Attribute.DefaultTo<'dark'>;
     enable360: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     staticImage: Schema.Attribute.Media<'images'>;
     staticImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    variant: Schema.Attribute.Enumeration<['dark', 'light']> &
+      Schema.Attribute.DefaultTo<'dark'>;
     view360: Schema.Attribute.Component<'product.view-360-config', false>;
     watermarkText: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };

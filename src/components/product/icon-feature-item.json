@@ -7,6 +7,13 @@
   },
   "options": {},
   "attributes": {
+    "variant": {
+      "type": "enumeration",
+      "enum": ["dark", "light"],
+      "default": "dark",
+      "required": false,
+      "description": "Section style: dark adds dark-icon-features styling; light uses the default light icons row."
+    },
     "icons": {
       "type": "component",
       "repeatable": true,

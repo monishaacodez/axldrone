@@ -7,6 +7,13 @@
   },
   "options": {},
   "attributes": {
+    "variant": {
+      "type": "enumeration",
+      "enum": ["dark", "light"],
+      "default": "dark",
+      "required": false,
+      "description": "Section style: dark adds dark-product-showcase styling; light uses the default showcase look."
+    },
     "watermarkText": {
       "type": "string",
       "default": "",
