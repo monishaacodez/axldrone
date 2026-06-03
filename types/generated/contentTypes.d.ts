@@ -1517,6 +1517,7 @@ export interface ApiTeamTeam extends Struct.SingleTypeSchema {
         'team.main-team-members',
         'team.team-strip',
         'team.team-members',
+        'product.cta-banner-block',
         'shared.content-html',
       ]
     >;
