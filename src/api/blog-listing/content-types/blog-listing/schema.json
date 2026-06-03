@@ -5,7 +5,7 @@
     "singularName": "blog-listing",
     "pluralName": "blog-listings",
     "displayName": "Blog listing",
-    "description": "Blog listing page (/blog/) — same blocks as Case study listing."
+    "description": "Blog listing page (/blog/) — grid cards come from published Blog Detail entries."
   },
   "options": {
     "draftAndPublish": true
@@ -38,11 +38,14 @@
     "BannerImageAlt": {
       "type": "string"
     },
+    "ListingGridTitle": {
+      "type": "string",
+      "default": "Blog insights"
+    },
     "Blocks": {
       "type": "dynamiczone",
       "components": [
         "case-study.latest-posts",
-        "case-study.listing-grid",
         "shared.content-html"
       ]
     }

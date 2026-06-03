@@ -80,9 +80,6 @@
     },
     "buttonText": {
       "type": "string"
-    },
-    "buttonLink": {
-      "type": "string"
     }
   }
 }

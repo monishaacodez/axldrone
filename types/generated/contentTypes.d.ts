@@ -621,7 +621,6 @@ export interface ApiBlogDetailBlogDetail extends Struct.CollectionTypeSchema {
     blogGridImage: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios'
     >;
-    buttonLink: Schema.Attribute.String;
     buttonText: Schema.Attribute.String;
     catogery: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
@@ -650,7 +649,7 @@ export interface ApiBlogDetailBlogDetail extends Struct.CollectionTypeSchema {
 export interface ApiBlogListingBlogListing extends Struct.SingleTypeSchema {
   collectionName: 'blog_listings';
   info: {
-    description: 'Blog listing page (/blog/) \u2014 same blocks as Case study listing.';
+    description: 'Blog listing page (/blog/) \u2014 grid cards come from published Blog Detail entries.';
     displayName: 'Blog listing';
     pluralName: 'blog-listings';
     singularName: 'blog-listing';
@@ -667,16 +666,14 @@ export interface ApiBlogListingBlogListing extends Struct.SingleTypeSchema {
     BannerImageAlt: Schema.Attribute.String;
     BannerTitle: Schema.Attribute.String;
     Blocks: Schema.Attribute.DynamicZone<
-      [
-        'case-study.latest-posts',
-        'case-study.listing-grid',
-        'shared.content-html',
-      ]
+      ['case-study.latest-posts', 'shared.content-html']
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     customCss: Schema.Attribute.Text;
+    ListingGridTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Blog insights'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -792,6 +789,7 @@ export interface ApiCaseStudyDetailCaseStudyDetail
   extends Struct.CollectionTypeSchema {
   collectionName: 'case_study_details';
   info: {
+    description: 'One entry per case study detail page (/case-studies/[slug]/).';
     displayName: 'Case Study Detail';
     pluralName: 'case-study-details';
     singularName: 'case-study-detail';
@@ -819,6 +817,11 @@ export interface ApiCaseStudyDetailCaseStudyDetail
         'product.cta-banner-block',
       ]
     >;
+    buttonText: Schema.Attribute.String;
+    caseGridImage: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    catogery: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -845,6 +848,7 @@ export interface ApiCaseStudyDetailCaseStudyDetail
 export interface ApiCaseCase extends Struct.SingleTypeSchema {
   collectionName: 'cases';
   info: {
+    description: 'Case studies listing page (/case-studies/) \u2014 grid cards come from published Case Study Detail entries.';
     displayName: 'Case study';
     pluralName: 'cases';
     singularName: 'case';
@@ -861,16 +865,14 @@ export interface ApiCaseCase extends Struct.SingleTypeSchema {
     BannerImageAlt: Schema.Attribute.String;
     BannerTitle: Schema.Attribute.String;
     Blocks: Schema.Attribute.DynamicZone<
-      [
-        'case-study.latest-posts',
-        'case-study.listing-grid',
-        'shared.content-html',
-      ]
+      ['case-study.latest-posts', 'shared.content-html']
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     customCss: Schema.Attribute.Text;
+    ListingGridTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Industry Insights'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::case.case'> &
       Schema.Attribute.Private;

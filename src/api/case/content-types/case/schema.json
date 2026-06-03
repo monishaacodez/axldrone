@@ -4,7 +4,8 @@
   "info": {
     "singularName": "case",
     "pluralName": "cases",
-    "displayName": "Case study"
+    "displayName": "Case study",
+    "description": "Case studies listing page (/case-studies/) — grid cards come from published Case Study Detail entries."
   },
   "options": {
     "draftAndPublish": true
@@ -42,11 +43,14 @@
     "BannerImageAlt": {
       "type": "string"
     },
+    "ListingGridTitle": {
+      "type": "string",
+      "default": "Industry Insights"
+    },
     "Blocks": {
       "type": "dynamiczone",
       "components": [
         "case-study.latest-posts",
-        "case-study.listing-grid",
         "shared.content-html"
       ]
     }

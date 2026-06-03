@@ -4,7 +4,8 @@
   "info": {
     "singularName": "case-study-detail",
     "pluralName": "case-study-details",
-    "displayName": "Case Study Detail"
+    "displayName": "Case Study Detail",
+    "description": "One entry per case study detail page (/case-studies/[slug]/)."
   },
   "options": {
     "draftAndPublish": true
@@ -28,6 +29,9 @@
     "customCss": {
       "type": "text"
     },
+    "catogery": {
+      "type": "string"
+    },
     "bannerTitle": {
       "type": "string"
     },
@@ -38,6 +42,16 @@
       "type": "text"
     },
     "bannerImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "caseGridImage": {
       "type": "media",
       "multiple": false,
       "allowedTypes": [
@@ -62,6 +76,9 @@
         "case-study.download-section",
         "product.cta-banner-block"
       ]
+    },
+    "buttonText": {
+      "type": "string"
     }
   }
 }

@@ -370,6 +370,33 @@ async function ensurePublicPageReadPermissions(strapi: Core.Strapi) {
   }
 }
 
+async function ensurePublicContentDetailReadPermissions(strapi: Core.Strapi) {
+  const publicRole = await strapi.query("plugin::users-permissions.role").findOne({
+    where: { type: "public" },
+  });
+  if (!publicRole?.id) return;
+
+  const actions = [
+    "api::blog-detail.blog-detail.find",
+    "api::blog-detail.blog-detail.findOne",
+    "api::case-study-detail.case-study-detail.find",
+    "api::case-study-detail.case-study-detail.findOne",
+    "api::case.case.find",
+    "api::blog-listing.blog-listing.find",
+  ];
+
+  for (const action of actions) {
+    const existing = await strapi.query("plugin::users-permissions.permission").findOne({
+      where: { role: publicRole.id, action },
+    });
+    if (!existing) {
+      await strapi.query("plugin::users-permissions.permission").create({
+        data: { role: publicRole.id, action },
+      });
+    }
+  }
+}
+
 async function ensurePublicTeamReadPermissions(strapi: Core.Strapi) {
   const publicRole = await strapi.query("plugin::users-permissions.role").findOne({
     where: { type: "public" },
@@ -453,6 +480,7 @@ export default {
     await ensurePublicHomeReadPermission(strapi);
     await ensurePublicSupportReadPermissions(strapi);
     await ensurePublicPageReadPermissions(strapi);
+    await ensurePublicContentDetailReadPermissions(strapi);
     await ensurePublicTeamReadPermissions(strapi);
     await ensureSoftwareSlugAndAdminLayout(strapi);
     await ensurePageHeadAdminLayouts(strapi);
