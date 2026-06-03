@@ -417,6 +417,26 @@ async function ensurePublicTeamReadPermissions(strapi: Core.Strapi) {
   }
 }
 
+async function ensurePublicPartnerReadPermissions(strapi: Core.Strapi) {
+  const publicRole = await strapi.query("plugin::users-permissions.role").findOne({
+    where: { type: "public" },
+  });
+  if (!publicRole?.id) return;
+
+  const actions = ["api::partner.partner.find"];
+
+  for (const action of actions) {
+    const existing = await strapi.query("plugin::users-permissions.permission").findOne({
+      where: { role: publicRole.id, action },
+    });
+    if (!existing) {
+      await strapi.query("plugin::users-permissions.permission").create({
+        data: { role: publicRole.id, action },
+      });
+    }
+  }
+}
+
 async function ensureSoftwareSlugAndAdminLayout(strapi: Core.Strapi) {
   try {
     const path = require("path");
@@ -482,6 +502,7 @@ export default {
     await ensurePublicPageReadPermissions(strapi);
     await ensurePublicContentDetailReadPermissions(strapi);
     await ensurePublicTeamReadPermissions(strapi);
+    await ensurePublicPartnerReadPermissions(strapi);
     await ensureSoftwareSlugAndAdminLayout(strapi);
     await ensurePageHeadAdminLayouts(strapi);
     // Home content is not auto-seeded on boot (avoids overwriting CMS). Use:

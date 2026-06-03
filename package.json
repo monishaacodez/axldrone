@@ -27,6 +27,7 @@
     "seed:contact": "node ./scripts/seed-contact.js",
     "seed:contact:permissions": "node ./scripts/seed-contact-permissions.js",
     "seed:team:permissions": "node ./scripts/seed-team-permissions.js",
+    "seed:partner:permissions": "node ./scripts/seed-partner-permissions.js",
     "migrate:team:single": "node ./scripts/migrate-team-collection-to-single.js",
     "repair:contact-schema": "node ./scripts/repair-contact-schema.js",
     "migrate:software:collection": "node ./scripts/migrate-software-single-to-collection.js",
