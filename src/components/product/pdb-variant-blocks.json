@@ -32,7 +32,8 @@
         "product.specifications-with-download-section",
         "product.brochure-cta",
         "product.cta-banner-block",
-        "product.logo-slider-section"
+        "product.logo-slider-section",
+        "partner.partner-section"
       ],
       "description": "Content for this tab — add the same blocks you use elsewhere (intro, icons, showcase, specs, etc.)."
     }

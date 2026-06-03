@@ -30,12 +30,6 @@
     "bannerImageAlt": {
       "type": "string"
     },
-    "tabTitle": {
-      "type": "string"
-    },
-    "slug": {
-      "type": "string"
-    },
     "metaKeywords": {
       "type": "text",
       "maxLength": 500
@@ -51,7 +45,7 @@
     "Blocks": {
       "type": "dynamiczone",
       "components": [
-        "partner.partner-listing"
+        "product.pdb-section"
       ]
     }
   }

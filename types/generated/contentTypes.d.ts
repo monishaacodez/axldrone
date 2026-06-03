@@ -1267,7 +1267,7 @@ export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
     >;
     bannerImageAlt: Schema.Attribute.String;
     bannerTitle: Schema.Attribute.String;
-    Blocks: Schema.Attribute.DynamicZone<['partner.partner-listing']>;
+    Blocks: Schema.Attribute.DynamicZone<['product.pdb-section']>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1284,8 +1284,6 @@ export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
       }>;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
-    slug: Schema.Attribute.String;
-    tabTitle: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
