@@ -19,6 +19,7 @@
     "seed:support:static": "node ./scripts/seed-support-static.js",
     "seed:support:permissions": "node ./scripts/seed-support-permissions.js",
     "seed:career:jobs": "node ./scripts/seed-career-jobs.js",
+    "migrate:career:job:sections": "node ./scripts/migrate-career-job-detail-sections.js",
     "seed:career:permissions": "node ./scripts/seed-career-job-permissions.js",
     "seed:rent-a-drone": "node ./scripts/seed-rent-a-drone.js",
     "seed:rent-a-drone:permissions": "node ./scripts/seed-rent-a-drone-permissions.js",

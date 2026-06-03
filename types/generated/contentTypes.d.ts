@@ -711,6 +711,10 @@ export interface ApiCareerJobCareerJob extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     customCss: Schema.Attribute.Text;
+    detailSections: Schema.Attribute.Component<
+      'career.job-detail-section',
+      true
+    >;
     experience: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -725,13 +729,11 @@ export interface ApiCareerJobCareerJob extends Struct.CollectionTypeSchema {
       }>;
     objectives: Schema.Attribute.Text;
     publishedAt: Schema.Attribute.DateTime;
-    qualifications: Schema.Attribute.Component<'career.text-line', true>;
     reportsTo: Schema.Attribute.String;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     showBannerButton: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
-    softSkills: Schema.Attribute.Component<'career.text-line', true>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

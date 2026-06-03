@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_career_job_detail_sections",
+  "info": {
+    "displayName": "Job detail section",
+    "icon": "layer",
+    "description": "Section title with repeatable bullet lines (e.g. Qualifications, Soft skills, or any custom section)"
+  },
+  "options": {},
+  "attributes": {
+    "sectionTitle": {
+      "type": "string",
+      "required": true
+    },
+    "lines": {
+      "type": "component",
+      "repeatable": true,
+      "component": "career.text-line"
+    }
+  }
+}

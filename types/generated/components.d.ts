@@ -536,6 +536,19 @@ export interface CareerJobCard extends Struct.ComponentSchema {
   };
 }
 
+export interface CareerJobDetailSection extends Struct.ComponentSchema {
+  collectionName: 'components_career_job_detail_sections';
+  info: {
+    description: 'Section title with repeatable bullet lines (e.g. Qualifications, Soft skills, or any custom section)';
+    displayName: 'Job detail section';
+    icon: 'layer';
+  };
+  attributes: {
+    lines: Schema.Attribute.Component<'career.text-line', true>;
+    sectionTitle: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface CareerOpenPositionsSection extends Struct.ComponentSchema {
   collectionName: 'components_career_open_positions_sections';
   info: {
@@ -568,8 +581,8 @@ export interface CareerSplitRevealBlock extends Struct.ComponentSchema {
 export interface CareerTextLine extends Struct.ComponentSchema {
   collectionName: 'components_career_text_lines';
   info: {
-    description: 'Single bullet line for qualifications or soft skills';
-    displayName: 'Text line';
+    description: 'Single bullet line inside a job detail section or Rent a Drone paragraph';
+    displayName: 'Line';
     icon: 'bulletList';
   };
   attributes: {
@@ -2385,6 +2398,7 @@ declare module '@strapi/strapi' {
       'career.banner-section': CareerBannerSection;
       'career.intro-section': CareerIntroSection;
       'career.job-card': CareerJobCard;
+      'career.job-detail-section': CareerJobDetailSection;
       'career.open-positions-section': CareerOpenPositionsSection;
       'career.split-reveal-block': CareerSplitRevealBlock;
       'career.text-line': CareerTextLine;

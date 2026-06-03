@@ -1,9 +1,9 @@
 {
   "collectionName": "components_career_text_lines",
   "info": {
-    "displayName": "Text line",
+    "displayName": "Line",
     "icon": "bulletList",
-    "description": "Single bullet line for qualifications or soft skills"
+    "description": "Single bullet line inside a job detail section or Rent a Drone paragraph"
   },
   "options": {},
   "attributes": {

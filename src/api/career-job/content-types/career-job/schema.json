@@ -46,15 +46,10 @@
     "bannerButtonText": {
       "type": "string"
     },
-    "qualifications": {
+    "detailSections": {
       "type": "component",
       "repeatable": true,
-      "component": "career.text-line"
-    },
-    "softSkills": {
-      "type": "component",
-      "repeatable": true,
-      "component": "career.text-line"
+      "component": "career.job-detail-section"
     },
     "metaKeywords": {
       "type": "text",
