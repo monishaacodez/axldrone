@@ -30,16 +30,10 @@
     "bannerImageAlt": {
       "type": "string"
     },
-    "tabTitle": {
-      "type": "string"
-    },
-    "slug": {
-      "type": "string"
-    },
     "Blocks": {
       "type": "dynamiczone",
       "components": [
-        "partner.partner-listing"
+        "product.pdb-section"
       ]
     }
   }
