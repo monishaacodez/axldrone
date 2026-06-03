@@ -20,6 +20,13 @@
       "repeatable": false,
       "component": "shared.seo"
     },
+    "metaKeywords": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "customCss": {
+      "type": "text"
+    },
     "banner": {
       "type": "component",
       "component": "home.banner",

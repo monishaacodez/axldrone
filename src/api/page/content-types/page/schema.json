@@ -1,0 +1,56 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pages",
+  "info": {
+    "singularName": "page",
+    "pluralName": "pages",
+    "displayName": "Pages",
+    "description": "Generic CMS pages. Public URL: /{slug}/ — slug is stored exactly as entered."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "description": "Admin label only. The live URL uses slug below."
+    },
+    "slug": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "description": "URL path on the site (top-level /{slug}/). Stored exactly as you type it (not auto-generated)."
+    },
+    "metaKeywords": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "customCss": {
+      "type": "text",
+      "pluginOptions": {
+        "content-manager": {
+          "label": "Custom CSS"
+        }
+      }
+    },
+    "banner": {
+      "type": "component",
+      "component": "page.banner-section",
+      "repeatable": false,
+      "required": false
+    },
+    "Blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "page.banner-section",
+        "shared.content-html"
+      ]
+    }
+  }
+}

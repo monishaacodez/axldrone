@@ -40,6 +40,10 @@
       "component": "seo.additional-seo",
       "repeatable": false
     },
+    "customCss": {
+      "type": "text",
+      "description": "Page-level custom CSS (in addition to the Custom CSS block when used)."
+    },
     "Blocks": {
       "type": "dynamiczone",
       "components": [

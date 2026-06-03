@@ -350,6 +350,46 @@ async function ensurePublicSupportReadPermissions(strapi: Core.Strapi) {
   }
 }
 
+async function ensurePublicPageReadPermissions(strapi: Core.Strapi) {
+  const publicRole = await strapi.query("plugin::users-permissions.role").findOne({
+    where: { type: "public" },
+  });
+  if (!publicRole?.id) return;
+
+  const actions = ["api::page.page.find", "api::page.page.findOne"];
+
+  for (const action of actions) {
+    const existing = await strapi.query("plugin::users-permissions.permission").findOne({
+      where: { role: publicRole.id, action },
+    });
+    if (!existing) {
+      await strapi.query("plugin::users-permissions.permission").create({
+        data: { role: publicRole.id, action },
+      });
+    }
+  }
+}
+
+async function ensurePublicTeamReadPermissions(strapi: Core.Strapi) {
+  const publicRole = await strapi.query("plugin::users-permissions.role").findOne({
+    where: { type: "public" },
+  });
+  if (!publicRole?.id) return;
+
+  const actions = ["api::team.team.find"];
+
+  for (const action of actions) {
+    const existing = await strapi.query("plugin::users-permissions.permission").findOne({
+      where: { role: publicRole.id, action },
+    });
+    if (!existing) {
+      await strapi.query("plugin::users-permissions.permission").create({
+        data: { role: publicRole.id, action },
+      });
+    }
+  }
+}
+
 async function ensureSoftwareSlugAndAdminLayout(strapi: Core.Strapi) {
   try {
     const path = require("path");
@@ -359,6 +399,30 @@ async function ensureSoftwareSlugAndAdminLayout(strapi: Core.Strapi) {
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     strapi.log.warn(`Software admin layout / slug setup skipped: ${msg}`);
+  }
+}
+
+async function ensurePageHeadAdminLayouts(strapi: Core.Strapi) {
+  try {
+    const path = require("path");
+    const scriptPath = path.join(strapi.dirs.app.root, "scripts", "ensure-page-head-admin-layout");
+    const { ensurePageHeadAdminLayouts } = require(scriptPath);
+    await ensurePageHeadAdminLayouts(strapi);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    strapi.log.warn(`Page-head admin layout setup skipped: ${msg}`);
+  }
+}
+
+async function migrateSeoSlugColumn(strapi: Core.Strapi) {
+  try {
+    const path = require("path");
+    const scriptPath = path.join(strapi.dirs.app.root, "scripts", "migrate-seo-slug-on-boot");
+    const { migrateSeoSlugColumnOnBoot } = require(scriptPath);
+    await migrateSeoSlugColumnOnBoot(strapi);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    strapi.log.warn(`SEO slug → canonicalURL migration skipped: ${msg}`);
   }
 }
 
@@ -385,9 +449,13 @@ export default {
   },
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    await migrateSeoSlugColumn(strapi);
     await ensurePublicHomeReadPermission(strapi);
     await ensurePublicSupportReadPermissions(strapi);
+    await ensurePublicPageReadPermissions(strapi);
+    await ensurePublicTeamReadPermissions(strapi);
     await ensureSoftwareSlugAndAdminLayout(strapi);
+    await ensurePageHeadAdminLayouts(strapi);
     // Home content is not auto-seeded on boot (avoids overwriting CMS). Use:
     // npm run seed:home:static — copy from frontend defaultHomePayload.js + uploads.
     // Optional: AXLDRONE_BOOTSTRAP_HOME_SEED=1 to run ensureHomeSeedData on startup.

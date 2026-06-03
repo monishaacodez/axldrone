@@ -1254,6 +1254,21 @@ export interface NavigationMegaPanelIndustries extends Struct.ComponentSchema {
   };
 }
 
+export interface PageBannerSection extends Struct.ComponentSchema {
+  collectionName: 'components_page_banner_sections';
+  info: {
+    description: 'Page hero banner (title, description, optional background image).';
+    displayName: 'Banner section';
+    icon: 'layout';
+  };
+  attributes: {
+    Description: Schema.Attribute.Text;
+    Image: Schema.Attribute.Media<'images'>;
+    ImageAlt: Schema.Attribute.String;
+    Title: Schema.Attribute.String;
+  };
+}
+
 export interface PartnerPartnerListing extends Struct.ComponentSchema {
   collectionName: 'components_partner_partner_listings';
   info: {
@@ -1853,6 +1868,7 @@ export interface SeoAdditionalSeo extends Struct.ComponentSchema {
     name: 'Additional SEO';
   };
   attributes: {
+    headMarkup: Schema.Attribute.Text;
     jsonLD: Schema.Attribute.Text;
   };
 }
@@ -2112,7 +2128,18 @@ export interface SharedSeo extends Struct.ComponentSchema {
     name: 'Seo';
   };
   attributes: {
-    canonicalURL: Schema.Attribute.String;
+    canonicalURL: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        'content-manager': {
+          label: 'Canonical URL';
+        };
+      }>;
+    extraSeoHead: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        'content-manager': {
+          label: 'Extra SEO (head markup)';
+        };
+      }>;
     metaDescription: Schema.Attribute.Text &
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 320;
@@ -2407,6 +2434,7 @@ declare module '@strapi/strapi' {
       'navigation.footer-column': NavigationFooterColumn;
       'navigation.mega-panel': NavigationMegaPanel;
       'navigation.mega-panel-industries': NavigationMegaPanelIndustries;
+      'page.banner-section': PageBannerSection;
       'partner.partner-listing': PartnerPartnerListing;
       'partner.partner-listing-block': PartnerPartnerListingBlock;
       'partner.partner-logo-listing': PartnerPartnerLogoListing;

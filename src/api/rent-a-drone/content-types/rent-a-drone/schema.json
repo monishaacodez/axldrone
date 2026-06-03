@@ -26,7 +26,12 @@
       "repeatable": false
     },
     "customCss": {
-      "type": "text"
+      "type": "text",
+      "pluginOptions": {
+        "content-manager": {
+          "label": "Custom CSS"
+        }
+      }
     },
     "Blocks": {
       "type": "dynamiczone",

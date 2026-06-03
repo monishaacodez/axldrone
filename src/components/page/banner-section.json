@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_page_banner_sections",
+  "info": {
+    "displayName": "Banner section",
+    "icon": "layout",
+    "description": "Page hero banner (title, description, optional background image)."
+  },
+  "options": {},
+  "attributes": {
+    "Title": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "text"
+    },
+    "Image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "ImageAlt": {
+      "type": "string"
+    }
+  }
+}

@@ -32,7 +32,21 @@
     },
     "canonicalURL": {
       "type": "string",
-      "description": "Full URL or site-relative path (e.g. /blog/my-post/). On products, use /products/your-slug/ to match the live URL. Optional."
+      "pluginOptions": {
+        "content-manager": {
+          "label": "Canonical URL"
+        }
+      },
+      "description": "Canonical URL for this page: full URL (https://…) or site path (e.g. /about/overview/). Used in page metadata on the frontend."
+    },
+    "extraSeoHead": {
+      "type": "text",
+      "pluginOptions": {
+        "content-manager": {
+          "label": "Extra SEO (head markup)"
+        }
+      },
+      "description": "Optional manual SEO for the page head: JSON-LD script tags, meta tags, or link tags. Rendered on the live site together with the fields above."
     },
     "noIndex": {
       "type": "boolean",

@@ -11,6 +11,10 @@
     "jsonLD": {
       "type": "text",
       "description": "Custom JSON-LD structured data to include in the page head for rich search results (e.g. product schema, breadcrumbs, etc.). Must be valid JSON."
+    },
+    "headMarkup": {
+      "type": "text",
+      "description": "Additional manual SEO for the page head: extra meta or link tags, or full JSON-LD script blocks. Combined with Extra SEO Head on the entry when both are set."
     }
   }
 }

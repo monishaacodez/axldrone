@@ -16,6 +16,18 @@
       "targetField": "bannerTitle",
       "required": true
     },
+    "metaKeywords": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "customCss": {
+      "type": "text"
+    },
     "bannerTitle": {
       "type": "string"
     },
@@ -37,11 +49,6 @@
     },
     "bannerImageAlt": {
       "type": "string"
-    },
-    "seo": {
-      "type": "component",
-      "component": "shared.seo",
-      "repeatable": false
     },
     "Blocks": {
       "type": "dynamiczone",

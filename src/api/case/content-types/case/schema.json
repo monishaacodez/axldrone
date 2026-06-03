@@ -11,6 +11,18 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "metaKeywords": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "customCss": {
+      "type": "text"
+    },
     "BannerTitle": {
       "type": "string"
     },
@@ -37,14 +49,6 @@
         "case-study.listing-grid",
         "shared.content-html"
       ]
-    },
-    "seo": {
-      "type": "component",
-      "component": "shared.seo",
-      "repeatable": false
-    },
-    "customCss": {
-      "type": "text"
     }
   }
 }

@@ -16,6 +16,18 @@
       "targetField": "Title",
       "required": true
     },
+    "metaKeywords": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "customCss": {
+      "type": "text"
+    },
     "Title": {
       "type": "string"
     },
@@ -46,14 +58,6 @@
         "product.logo-slide-item",
         "shared.content-html"
       ]
-    },
-    "seo": {
-      "type": "component",
-      "component": "shared.seo",
-      "repeatable": false
-    },
-    "customCss": {
-      "type": "text"
     }
   }
 }

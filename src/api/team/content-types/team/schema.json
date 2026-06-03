@@ -1,20 +1,32 @@
 {
-  "kind": "collectionType",
+  "kind": "singleType",
   "collectionName": "teams",
   "info": {
     "singularName": "team",
     "pluralName": "teams",
-    "displayName": "Team"
+    "displayName": "Team",
+    "description": "Team page (/team/)"
   },
   "options": {
     "draftAndPublish": true
   },
   "pluginOptions": {},
   "attributes": {
-    "slug": {
-      "type": "uid",
-      "targetField": "BannerTitle",
-      "required": true
+    "title": {
+      "type": "string",
+      "default": "Team"
+    },
+    "metaKeywords": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "customCss": {
+      "type": "text"
     },
     "BannerTitle": {
       "type": "string"
@@ -34,14 +46,6 @@
     },
     "BannerImageAlt": {
       "type": "string"
-    },
-    "seo": {
-      "type": "component",
-      "component": "shared.seo",
-      "repeatable": false
-    },
-    "customCss": {
-      "type": "text"
     },
     "Blocks": {
       "type": "dynamiczone",

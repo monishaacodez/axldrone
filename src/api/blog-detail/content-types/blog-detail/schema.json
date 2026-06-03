@@ -17,6 +17,21 @@
       "targetField": "bannerTitle",
       "required": true
     },
+    "metaKeywords": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "customCss": {
+      "type": "text"
+    },
+    "catogery": {
+      "type": "string"
+    },
     "bannerTitle": {
       "type": "string"
     },
@@ -30,15 +45,25 @@
     "bannerImage": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images", "files", "videos", "audios"]
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "blogGridImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
     },
     "bannerImageAlt": {
       "type": "string"
-    },
-    "seo": {
-      "type": "component",
-      "component": "shared.seo",
-      "repeatable": false
     },
     "Blocks": {
       "type": "dynamiczone",
@@ -52,6 +77,12 @@
         "case-study.download-section",
         "product.cta-banner-block"
       ]
+    },
+    "buttonText": {
+      "type": "string"
+    },
+    "buttonLink": {
+      "type": "string"
     }
   }
 }
