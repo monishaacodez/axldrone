@@ -46,7 +46,8 @@
       "type": "dynamiczone",
       "components": [
         "case-study.latest-posts",
-        "shared.content-html"
+        "shared.content-html",
+        "product.cta-banner-block"
       ]
     }
   }

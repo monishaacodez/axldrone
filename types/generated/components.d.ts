@@ -156,9 +156,10 @@ export interface BlocksDroneCard extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
+    buttonTheme: Schema.Attribute.Enumeration<['dark', 'light']>;
     description: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
-    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageAlt: Schema.Attribute.String;
     links: Schema.Attribute.Component<'shared.button', true>;
     textLinks: Schema.Attribute.Component<'shared.simple-button', true>;
     theme: Schema.Attribute.Enumeration<['light', 'dark']> &

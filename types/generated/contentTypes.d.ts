@@ -666,7 +666,11 @@ export interface ApiBlogListingBlogListing extends Struct.SingleTypeSchema {
     BannerImageAlt: Schema.Attribute.String;
     BannerTitle: Schema.Attribute.String;
     Blocks: Schema.Attribute.DynamicZone<
-      ['case-study.latest-posts', 'shared.content-html']
+      [
+        'case-study.latest-posts',
+        'shared.content-html',
+        'product.cta-banner-block',
+      ]
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1220,7 +1224,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
   attributes: {
     banner: Schema.Attribute.Component<'page.banner-section', false>;
     Blocks: Schema.Attribute.DynamicZone<
-      ['page.banner-section', 'shared.content-html']
+      ['page.banner-section', 'shared.content-html', 'product.cta-banner-block']
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

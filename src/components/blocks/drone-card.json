@@ -11,36 +11,43 @@
       "type": "string"
     },
     "description": {
-      "type": "text",
-      "description": "Card copy (plain text)."
+      "type": "text"
     },
     "image": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "imageAlt": {
-      "type": "string",
-      "default": "",
-      "description": "Alt text for the card image."
+      "type": "string"
     },
     "theme": {
       "type": "enumeration",
-      "enum": ["light", "dark"],
       "default": "light",
-      "description": "Text overlay style on the card image (light = white title, dark = dark title)."
+      "enum": [
+        "light",
+        "dark"
+      ]
+    },
+    "buttonTheme": {
+      "type": "enumeration",
+      "enum": [
+        "dark",
+        "light"
+      ],
+      "description": "Optional. Affects Learn More text links only (not Buy Now border/filled buttons). Light = white link; dark = black link. Leave empty to match Theme."
     },
     "textLinks": {
       "type": "component",
       "component": "shared.simple-button",
-      "repeatable": true,
-      "description": "Default text links on the card (white/dark arrow style). Use when you do not need border or filled buttons."
+      "repeatable": true
     },
     "links": {
       "type": "component",
       "component": "shared.button",
-      "repeatable": true,
-      "description": "Styled buttons — enable “Use button type” in each entry for border or filled styles."
+      "repeatable": true
     }
   },
   "config": {}
