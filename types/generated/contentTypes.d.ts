@@ -696,6 +696,46 @@ export interface ApiBlogListingBlogListing extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiCareerApplicationCareerApplication
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'career_applications';
+  info: {
+    description: 'Job application submissions from career detail pages (read-only after save).';
+    displayName: 'Career Application';
+    pluralName: 'career-applications';
+    singularName: 'career-application';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    consent: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    currentCity: Schema.Attribute.String;
+    currentCTC: Schema.Attribute.String;
+    email: Schema.Attribute.Email & Schema.Attribute.Required;
+    experience: Schema.Attribute.String & Schema.Attribute.Required;
+    fullName: Schema.Attribute.String & Schema.Attribute.Required;
+    jobSlug: Schema.Attribute.String;
+    jobTitle: Schema.Attribute.String & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::career-application.career-application'
+    > &
+      Schema.Attribute.Private;
+    mobile: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    qualification: Schema.Attribute.String & Schema.Attribute.Required;
+    resumeFileName: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCareerJobCareerJob extends Struct.CollectionTypeSchema {
   collectionName: 'career_jobs';
   info: {
@@ -1448,6 +1488,39 @@ export interface ApiSoftwareSoftware extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiSupportDownloadInquirySupportDownloadInquiry
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'support_download_inquiries';
+  info: {
+    description: 'Support page download popup form submissions (read-only after save).';
+    displayName: 'Support Download Inquiry';
+    pluralName: 'support-download-inquiries';
+    singularName: 'support-download-inquiry';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    email: Schema.Attribute.Email & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::support-download-inquiry.support-download-inquiry'
+    > &
+      Schema.Attribute.Private;
+    mobile: Schema.Attribute.String & Schema.Attribute.Required;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    productTitle: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiSupportSupport extends Struct.SingleTypeSchema {
   collectionName: 'supports';
   info: {
@@ -2106,6 +2179,7 @@ declare module '@strapi/strapi' {
       'api::author.author': ApiAuthorAuthor;
       'api::blog-detail.blog-detail': ApiBlogDetailBlogDetail;
       'api::blog-listing.blog-listing': ApiBlogListingBlogListing;
+      'api::career-application.career-application': ApiCareerApplicationCareerApplication;
       'api::career-job.career-job': ApiCareerJobCareerJob;
       'api::career.career': ApiCareerCareer;
       'api::case-study-detail.case-study-detail': ApiCaseStudyDetailCaseStudyDetail;
@@ -2122,6 +2196,7 @@ declare module '@strapi/strapi' {
       'api::product.product': ApiProductProduct;
       'api::rent-a-drone.rent-a-drone': ApiRentADroneRentADrone;
       'api::software.software': ApiSoftwareSoftware;
+      'api::support-download-inquiry.support-download-inquiry': ApiSupportDownloadInquirySupportDownloadInquiry;
       'api::support.support': ApiSupportSupport;
       'api::team.team': ApiTeamTeam;
       'plugin::content-releases.release': PluginContentReleasesRelease;

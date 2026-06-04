@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "support_download_inquiries",
+  "info": {
+    "singularName": "support-download-inquiry",
+    "pluralName": "support-download-inquiries",
+    "displayName": "Support Download Inquiry",
+    "description": "Support page download popup form submissions (read-only after save)."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "mobile": {
+      "type": "string",
+      "required": true
+    },
+    "productTitle": {
+      "type": "string"
+    }
+  }
+}

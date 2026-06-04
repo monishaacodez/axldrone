@@ -17,6 +17,8 @@ async function ensurePublicPermissions(strapi) {
   const targets = [
     ['api::contact.contact', ['find']],
     ['api::contact-inquiry.contact-inquiry', ['create']],
+    ['api::career-application.career-application', ['create']],
+    ['api::support-download-inquiry.support-download-inquiry', ['create']],
   ];
 
   for (const [uid, actions] of targets) {
@@ -41,7 +43,7 @@ async function main() {
   app.log.level = 'error';
   try {
     await ensurePublicPermissions(app);
-    console.log('Contact API public permissions ensured.');
+    console.log('Contact and form submission API public permissions ensured.');
   } finally {
     await app.destroy();
   }
