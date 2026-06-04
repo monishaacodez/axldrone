@@ -20,7 +20,8 @@
     "description": {
       "type": "text",
       "required": false,
-      "default": ""
+      "default": "",
+      "description": "Wrap words in {curly braces} to highlight them in orange on the site (same as Split reveal)."
     },
     "actions": {
       "type": "component",
