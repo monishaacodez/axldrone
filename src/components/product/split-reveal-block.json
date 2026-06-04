@@ -31,7 +31,7 @@
       "enum": ["dark", "light"],
       "default": "dark",
       "required": false,
-      "description": "Section style: dark adds dark-split-reveal styling; light uses the default white split reveal section."
+      "description": "Section style: dark adds dark-split-reveal styling; light uses the default white split reveal sections."
     }
   },
   "config": {}
