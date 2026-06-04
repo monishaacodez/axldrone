@@ -1106,6 +1106,7 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    whatsappNumber: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
@@ -1224,7 +1225,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
   attributes: {
     banner: Schema.Attribute.Component<'page.banner-section', false>;
     Blocks: Schema.Attribute.DynamicZone<
-      ['page.banner-section', 'shared.content-html', 'product.cta-banner-block']
+      ['page.banner-section', 'shared.content-html']
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
