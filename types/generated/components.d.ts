@@ -1648,8 +1648,6 @@ export interface ProductShowcaseSection extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
-    variant: Schema.Attribute.Enumeration<['dark', 'light']> &
-      Schema.Attribute.DefaultTo<'dark'>;
     enable360: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     staticImage: Schema.Attribute.Media<'images'>;
     staticImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
@@ -1747,6 +1745,8 @@ export interface ProductSplitRevealBlock extends Struct.ComponentSchema {
       Schema.Attribute.DefaultTo<'div'>;
     headlineText: Schema.Attribute.Text;
     showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    variant: Schema.Attribute.Enumeration<['dark', 'light']> &
+      Schema.Attribute.DefaultTo<'dark'>;
   };
 }
 

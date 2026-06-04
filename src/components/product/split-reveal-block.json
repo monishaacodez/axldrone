@@ -25,6 +25,13 @@
       "type": "boolean",
       "default": false,
       "description": "Show the default SectionHeader above the animated line (most product/component pages leave this off)."
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["dark", "light"],
+      "default": "dark",
+      "required": false,
+      "description": "Section style: dark adds dark-split-reveal styling; light uses the default white split reveal section."
     }
   },
   "config": {}
