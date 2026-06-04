@@ -1251,6 +1251,115 @@ export interface ApiIndustryIndustry extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiNewsDetailNewsDetail extends Struct.CollectionTypeSchema {
+  collectionName: 'news_details';
+  info: {
+    description: 'One entry per news article detail page (/news/[slug]/).';
+    displayName: 'News Detail';
+    pluralName: 'news-details';
+    singularName: 'news-detail';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    bannerDescription: Schema.Attribute.Text;
+    bannerImage: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    bannerImageAlt: Schema.Attribute.String;
+    bannerLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'News'>;
+    bannerTitle: Schema.Attribute.String;
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'case-study.key-highlights',
+        'shared.content-html',
+        'case-study.case-study-video',
+        'case-study.case-study-gallery',
+        'case-study.applications',
+        'case-study.share-section',
+        'case-study.download-section',
+        'product.cta-banner-block',
+      ]
+    >;
+    buttonText: Schema.Attribute.String;
+    catogery: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    customCss: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::news-detail.news-detail'
+    > &
+      Schema.Attribute.Private;
+    metaKeywords: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 500;
+      }>;
+    newsGridImage: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.UID<'bannerTitle'> & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiNewsListingNewsListing extends Struct.SingleTypeSchema {
+  collectionName: 'news_listings';
+  info: {
+    description: 'News listing page (/news/) \u2014 grid cards come from published News Detail entries.';
+    displayName: 'News listing';
+    pluralName: 'news-listings';
+    singularName: 'news-listing';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    BannerDescription: Schema.Attribute.Text;
+    BannerImage: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
+    BannerImageAlt: Schema.Attribute.String;
+    BannerTitle: Schema.Attribute.String;
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'case-study.latest-posts',
+        'shared.content-html',
+        'product.cta-banner-block',
+      ]
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    customCss: Schema.Attribute.Text;
+    ListingGridTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Latest news'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::news-listing.news-listing'
+    > &
+      Schema.Attribute.Private;
+    metaKeywords: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 500;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiPagePage extends Struct.CollectionTypeSchema {
   collectionName: 'pages';
   info: {
@@ -2191,6 +2300,8 @@ declare module '@strapi/strapi' {
       'api::global.global': ApiGlobalGlobal;
       'api::home.home': ApiHomeHome;
       'api::industry.industry': ApiIndustryIndustry;
+      'api::news-detail.news-detail': ApiNewsDetailNewsDetail;
+      'api::news-listing.news-listing': ApiNewsListingNewsListing;
       'api::page.page': ApiPagePage;
       'api::partner.partner': ApiPartnerPartner;
       'api::product.product': ApiProductProduct;

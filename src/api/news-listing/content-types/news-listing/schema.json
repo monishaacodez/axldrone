@@ -1,0 +1,54 @@
+{
+  "kind": "singleType",
+  "collectionName": "news_listings",
+  "info": {
+    "singularName": "news-listing",
+    "pluralName": "news-listings",
+    "displayName": "News listing",
+    "description": "News listing page (/news/) — grid cards come from published News Detail entries."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "metaKeywords": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "customCss": {
+      "type": "text"
+    },
+    "BannerTitle": {
+      "type": "string"
+    },
+    "BannerDescription": {
+      "type": "text"
+    },
+    "BannerImage": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["images", "files", "videos", "audios"]
+    },
+    "BannerImageAlt": {
+      "type": "string"
+    },
+    "ListingGridTitle": {
+      "type": "string",
+      "default": "Latest news"
+    },
+    "Blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "case-study.latest-posts",
+        "shared.content-html",
+        "product.cta-banner-block"
+      ]
+    }
+  }
+}

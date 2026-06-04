@@ -383,6 +383,9 @@ async function ensurePublicContentDetailReadPermissions(strapi: Core.Strapi) {
     "api::case-study-detail.case-study-detail.findOne",
     "api::case.case.find",
     "api::blog-listing.blog-listing.find",
+    "api::news-detail.news-detail.find",
+    "api::news-detail.news-detail.findOne",
+    "api::news-listing.news-listing.find",
   ];
 
   for (const action of actions) {

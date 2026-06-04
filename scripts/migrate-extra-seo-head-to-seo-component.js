@@ -12,6 +12,7 @@ const TYPES = [
   { uid: "api::contact.contact", single: true },
   { uid: "api::career.career", single: true },
   { uid: "api::blog-listing.blog-listing", single: true },
+  { uid: "api::news-listing.news-listing", single: true },
   { uid: "api::case.case", single: true },
   { uid: "api::about.about", single: false },
   { uid: "api::team.team", single: true },
@@ -22,6 +23,7 @@ const TYPES = [
   { uid: "api::industry.industry", single: false },
   { uid: "api::partner.partner", single: true },
   { uid: "api::blog-detail.blog-detail", single: false },
+  { uid: "api::news-detail.news-detail", single: false },
   { uid: "api::case-study-detail.case-study-detail", single: false },
   { uid: "api::career-job.career-job", single: false },
 ];

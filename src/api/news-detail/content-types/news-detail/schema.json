@@ -1,0 +1,75 @@
+{
+  "kind": "collectionType",
+  "collectionName": "news_details",
+  "info": {
+    "singularName": "news-detail",
+    "pluralName": "news-details",
+    "displayName": "News Detail",
+    "description": "One entry per news article detail page (/news/[slug]/)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "bannerTitle",
+      "required": true
+    },
+    "metaKeywords": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "customCss": {
+      "type": "text"
+    },
+    "catogery": {
+      "type": "string"
+    },
+    "bannerTitle": {
+      "type": "string"
+    },
+    "bannerLabel": {
+      "type": "string",
+      "default": "News"
+    },
+    "bannerDescription": {
+      "type": "text"
+    },
+    "bannerImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images", "files", "videos", "audios"]
+    },
+    "newsGridImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images", "files", "videos", "audios"]
+    },
+    "bannerImageAlt": {
+      "type": "string"
+    },
+    "Blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "case-study.key-highlights",
+        "shared.content-html",
+        "case-study.case-study-video",
+        "case-study.case-study-gallery",
+        "case-study.applications",
+        "case-study.share-section",
+        "case-study.download-section",
+        "product.cta-banner-block"
+      ]
+    },
+    "buttonText": {
+      "type": "string"
+    }
+  }
+}

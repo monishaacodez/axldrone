@@ -40,6 +40,12 @@ const CONTENT_TYPES = [
     tail: ["BannerTitle", "BannerDescription", "BannerImage", "Blocks"],
   },
   {
+    key: "api::news-listing.news-listing",
+    mainField: "BannerTitle",
+    head: ["metaKeywords", "seo", "customCss"],
+    tail: ["BannerTitle", "BannerDescription", "BannerImage", "BannerImageAlt", "ListingGridTitle", "Blocks"],
+  },
+  {
     key: "api::case.case",
     mainField: "BannerTitle",
     head: ["metaKeywords", "seo", "customCss"],
