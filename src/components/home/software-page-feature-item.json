@@ -11,27 +11,17 @@
       "type": "string"
     },
     "description": {
-      "type": "text",
-      "description": "Card body (plain text)."
+      "type": "text"
     },
     "icon": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "iconAlt": {
-      "type": "string",
-      "default": "",
-      "description": "Alt text for the icon image."
-    },
-    "link": {
-      "type": "string",
-      "description": "Optional URL for the feature card. When set, the whole card becomes clickable."
-    },
-    "openInNewTab": {
-      "type": "boolean",
-      "default": true,
-      "description": "When Link is set, open it in a new browser tab."
+      "type": "string"
     }
   },
   "config": {}

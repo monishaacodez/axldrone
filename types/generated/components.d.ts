@@ -980,7 +980,9 @@ export interface HomeSoftwareFeatureItem extends Struct.ComponentSchema {
   attributes: {
     description: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
-    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageAlt: Schema.Attribute.String;
+    Link: Schema.Attribute.String;
+    openInNewTab: Schema.Attribute.Boolean;
     title: Schema.Attribute.String;
   };
 }
@@ -995,9 +997,7 @@ export interface HomeSoftwarePageFeatureItem extends Struct.ComponentSchema {
   attributes: {
     description: Schema.Attribute.Text;
     icon: Schema.Attribute.Media<'images'>;
-    iconAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    link: Schema.Attribute.String;
-    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    iconAlt: Schema.Attribute.String;
     title: Schema.Attribute.String;
   };
 }
