@@ -1939,7 +1939,7 @@ export interface SharedButton extends Struct.ComponentSchema {
     IsType: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     link: Schema.Attribute.String;
     openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    text: Schema.Attribute.String & Schema.Attribute.Required;
+    text: Schema.Attribute.String;
     type: Schema.Attribute.Enumeration<['border-btn', 'filled-btn', 'link']> &
       Schema.Attribute.DefaultTo<'link'>;
   };
