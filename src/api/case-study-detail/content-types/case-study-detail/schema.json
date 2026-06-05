@@ -78,7 +78,17 @@
       ]
     },
     "buttonText": {
-      "type": "string"
+      "type": "string",
+      "description": "Listing grid button label. Falls back to the section default when empty."
+    },
+    "externalLink": {
+      "type": "string",
+      "description": "Optional URL for the listing grid button. When set, the button opens this link instead of the detail page."
+    },
+    "openInNewTab": {
+      "type": "boolean",
+      "default": true,
+      "description": "When External link is set, open it in a new browser tab."
     }
   }
 }
