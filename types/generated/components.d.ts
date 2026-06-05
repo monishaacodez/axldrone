@@ -996,6 +996,8 @@ export interface HomeSoftwarePageFeatureItem extends Struct.ComponentSchema {
     description: Schema.Attribute.Text;
     icon: Schema.Attribute.Media<'images'>;
     iconAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    link: Schema.Attribute.String;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     title: Schema.Attribute.String;
   };
 }

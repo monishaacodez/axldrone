@@ -627,6 +627,7 @@ export interface ApiBlogDetailBlogDetail extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     customCss: Schema.Attribute.Text;
+    externalLink: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -637,6 +638,7 @@ export interface ApiBlogDetailBlogDetail extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 500;
       }>;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'bannerTitle'> & Schema.Attribute.Required;
@@ -872,6 +874,7 @@ export interface ApiCaseStudyDetailCaseStudyDetail
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     customCss: Schema.Attribute.Text;
+    externalLink: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -882,6 +885,7 @@ export interface ApiCaseStudyDetailCaseStudyDetail
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 500;
       }>;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'bannerTitle'> & Schema.Attribute.Required;
@@ -1288,6 +1292,7 @@ export interface ApiNewsDetailNewsDetail extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     customCss: Schema.Attribute.Text;
+    externalLink: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1301,6 +1306,7 @@ export interface ApiNewsDetailNewsDetail extends Struct.CollectionTypeSchema {
     newsGridImage: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios'
     >;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'bannerTitle'> & Schema.Attribute.Required;
