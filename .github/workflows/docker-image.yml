@@ -3,12 +3,11 @@ name: Docker Image
 on:
   pull_request:
     branches:
-      - jamsheer
-      - strapi-bm
+     
+     - staging
   push:
     branches:
-      - jamsheer
-      - strapi-bm
+      - staging
   workflow_dispatch:
 
 env:
