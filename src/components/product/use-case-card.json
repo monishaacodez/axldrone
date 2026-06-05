@@ -23,6 +23,12 @@
     },
     "imageAlt": {
       "type": "string"
+    },
+    "link": {
+      "type": "string"
+    },
+    "openInNewTab": {
+      "type": "boolean"
     }
   },
   "config": {}

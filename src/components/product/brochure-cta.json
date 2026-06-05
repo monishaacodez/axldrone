@@ -38,8 +38,8 @@
     "buttons": {
       "type": "component",
       "repeatable": true,
-      "component": "product.action-button",
-      "description": "Optional multiple download/action buttons. When set, replaces the single PDF + download button fields above."
+      "component": "product.brochure-download-button",
+      "description": "Optional multiple download buttons. When set, replaces the single PDF + download button fields above."
     }
   },
   "config": {}

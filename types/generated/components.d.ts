@@ -1380,12 +1380,30 @@ export interface ProductBrochureCta extends Struct.ComponentSchema {
     brochureDownloadFilename: Schema.Attribute.String;
     brochureImage: Schema.Attribute.Media<'images'>;
     brochurePdfUrl: Schema.Attribute.String;
-    buttons: Schema.Attribute.Component<'product.action-button', true>;
+    buttons: Schema.Attribute.Component<
+      'product.brochure-download-button',
+      true
+    >;
     downloadButtonText: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Download Brochure'>;
     headingId: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'product-brochure-heading'>;
     title: Schema.Attribute.String;
+  };
+}
+
+export interface ProductBrochureDownloadButton extends Struct.ComponentSchema {
+  collectionName: 'components_product_brochure_download_buttons';
+  info: {
+    description: 'Download button for brochure CTAs. Styling is fixed on the frontend (orange-border file-download).';
+    displayName: 'Brochure download button';
+    icon: 'filePdf';
+  };
+  attributes: {
+    downloadFilename: Schema.Attribute.String;
+    link: Schema.Attribute.String;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    text: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -1766,6 +1784,8 @@ export interface ProductUseCaseCard extends Struct.ComponentSchema {
     desc: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
     imageAlt: Schema.Attribute.String;
+    link: Schema.Attribute.String;
+    openInNewTab: Schema.Attribute.Boolean;
     title: Schema.Attribute.String;
   };
 }
@@ -2498,6 +2518,7 @@ declare module '@strapi/strapi' {
       'partner.partner-section': PartnerPartnerSection;
       'product.action-button': ProductActionButton;
       'product.brochure-cta': ProductBrochureCta;
+      'product.brochure-download-button': ProductBrochureDownloadButton;
       'product.cta-banner-block': ProductCtaBannerBlock;
       'product.feature-split-row': ProductFeatureSplitRow;
       'product.featured-rows': ProductFeaturedRows;
