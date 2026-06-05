@@ -1012,7 +1012,9 @@ export interface HomeSolutionItem extends Struct.ComponentSchema {
   attributes: {
     description: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
-    imageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
+    imageAlt: Schema.Attribute.String;
+    link: Schema.Attribute.String;
+    openInNewTab: Schema.Attribute.Boolean;
     title: Schema.Attribute.String;
   };
 }
@@ -1764,6 +1766,8 @@ export interface ProductUseCaseCard extends Struct.ComponentSchema {
     desc: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
     imageAlt: Schema.Attribute.String;
+    link: Schema.Attribute.String;
+    openInNewTab: Schema.Attribute.Boolean;
     title: Schema.Attribute.String;
   };
 }
@@ -1937,7 +1941,7 @@ export interface SharedButton extends Struct.ComponentSchema {
     IsType: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     link: Schema.Attribute.String;
     openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    text: Schema.Attribute.String & Schema.Attribute.Required;
+    text: Schema.Attribute.String;
     type: Schema.Attribute.Enumeration<['border-btn', 'filled-btn', 'link']> &
       Schema.Attribute.DefaultTo<'link'>;
   };

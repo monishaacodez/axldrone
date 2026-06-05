@@ -57,8 +57,9 @@
     "downloadButton": {
       "type": "component",
       "repeatable": false,
+      "required": false,
       "component": "shared.button",
-      "description": "Primary CTA (e.g. Download Now). Use type border-btn to match current styling."
+      "description": "Optional primary CTA. Shown only when both text and link are set."
     }
   },
   "config": {}

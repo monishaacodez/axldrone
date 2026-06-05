@@ -11,18 +11,23 @@
       "type": "string"
     },
     "description": {
-      "type": "text",
-      "description": "Card copy (plain text)."
+      "type": "text"
     },
     "image": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "imageAlt": {
-      "type": "string",
-      "default": "",
-      "description": "Alt text for the solution image."
+      "type": "string"
+    },
+    "link": {
+      "type": "string"
+    },
+    "openInNewTab": {
+      "type": "boolean"
     }
   },
   "config": {}
