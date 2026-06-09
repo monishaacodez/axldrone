@@ -1,7 +1,11 @@
 function getAdminToken(): string | null {
   const fromLocalStorage = localStorage.getItem('jwtToken');
   if (fromLocalStorage) {
-    return JSON.parse(fromLocalStorage) as string;
+    try {
+      return JSON.parse(fromLocalStorage) as string;
+    } catch {
+      return fromLocalStorage;
+    }
   }
 
   const match = document.cookie.match(/(?:^|;\s*)jwtToken=([^;]*)/);
@@ -16,12 +20,18 @@ function getAdminToken(): string | null {
   }
 }
 
+function resolveExportUrl(path: string): string {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const backendURL = window.strapi?.backendURL || window.location.origin;
+  const base = backendURL.replace(/\/$/, '');
+  return `${base}${normalizedPath}`;
+}
+
 export async function downloadFormExportCsv(
   path: string,
   filename: string,
 ): Promise<void> {
-  const backendURL = window.strapi.backendURL;
-  const url = `${backendURL}${path.startsWith('/') ? path : `/${path}`}`;
+  const url = resolveExportUrl(path);
   const token = getAdminToken();
 
   const response = await fetch(url, {

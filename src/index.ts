@@ -502,6 +502,11 @@ async function migrateSeoSlugColumn(strapi: Core.Strapi) {
 
 export default {
   register({ strapi }: { strapi: Core.Strapi }) {
+    // Register on the main app so CSV export routes survive plugin loader edge cases.
+    const path = require("path");
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    require(path.join(strapi.dirs.app.root, "src/server/registerFormExportRoutes"))(strapi);
+
     strapi.documents.use(async (context, next) => {
       const result = await next();
 

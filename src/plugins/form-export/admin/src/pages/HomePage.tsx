@@ -5,7 +5,6 @@ import {
   Flex,
   Typography,
   Main,
-  Link,
 } from '@strapi/design-system';
 import { Download } from '@strapi/icons';
 import { downloadFormExportCsv } from '../../../../../admin/utils/downloadFormExportCsv';
@@ -120,15 +119,8 @@ export default function HomePage() {
 
         <Box paddingTop={6}>
           <Typography variant="pi" textColor="neutral600">
-            You can also open exports directly while logged into the admin:{' '}
-            {EXPORTS.map((item, index) => (
-              <span key={item.id}>
-                {index > 0 ? ' · ' : null}
-                <Link href={item.path} isExternal>
-                  {item.filename}
-                </Link>
-              </span>
-            ))}
+            Tip: use the Download CSV buttons above. Direct file links are not
+            supported because exports require your admin session.
           </Typography>
         </Box>
       </Box>

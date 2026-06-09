@@ -1,11 +1,7 @@
 'use strict';
 
-const exportController = require('./server/controllers/export');
-const routes = require('./server/routes');
-
+// Admin UI only — routes are registered from src/server/registerFormExportRoutes.js
 module.exports = {
-  controllers: {
-    export: exportController,
-  },
-  routes,
+  controllers: {},
+  routes: [],
 };
