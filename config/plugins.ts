@@ -1,6 +1,10 @@
 import type { Core } from '@strapi/strapi';
 
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin => ({
+  'form-export': {
+    enabled: true,
+    resolve: './src/plugins/form-export',
+  },
   email: {
     config: {
       provider: env('SMTP_HOST') ? 'nodemailer' : 'sendmail',

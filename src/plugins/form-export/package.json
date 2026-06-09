@@ -1,0 +1,16 @@
+{
+  "name": "form-export",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Export Strapi form submissions as CSV",
+  "strapi": {
+    "name": "form-export",
+    "displayName": "Form Exports",
+    "description": "Download contact, career, and support form submissions as CSV",
+    "kind": "plugin"
+  },
+  "exports": {
+    "./strapi-admin": "./admin/src/index.tsx",
+    "./strapi-server": "./strapi-server.js"
+  }
+}
