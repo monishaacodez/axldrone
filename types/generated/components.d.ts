@@ -1749,7 +1749,6 @@ export interface ProductSplitRevealBlock extends Struct.ComponentSchema {
     asTag: Schema.Attribute.Enumeration<['div', 'h1', 'h2', 'p']> &
       Schema.Attribute.DefaultTo<'div'>;
     headlineText: Schema.Attribute.Text;
-    showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     variant: Schema.Attribute.Enumeration<['dark', 'light']> &
       Schema.Attribute.DefaultTo<'dark'>;
   };

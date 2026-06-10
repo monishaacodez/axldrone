@@ -464,6 +464,44 @@ async function ensurePublicPartnerReadPermissions(strapi: Core.Strapi) {
   }
 }
 
+/** Public GET for content types not covered by other ensure* helpers (About, Product, etc.). */
+async function ensurePublicRemainingReadPermissions(strapi: Core.Strapi) {
+  const publicRole = await strapi.query("plugin::users-permissions.role").findOne({
+    where: { type: "public" },
+  });
+  if (!publicRole?.id) return;
+
+  const actions = [
+    "api::global.global.find",
+    "api::contact.contact.find",
+    "api::career.career.find",
+    "api::career-job.career-job.find",
+    "api::career-job.career-job.findOne",
+    "api::about.about.find",
+    "api::about.about.findOne",
+    "api::product.product.find",
+    "api::product.product.findOne",
+    "api::industry.industry.find",
+    "api::industry.industry.findOne",
+    "api::software.software.find",
+    "api::software.software.findOne",
+    "api::component-page.component-page.find",
+    "api::component-page.component-page.findOne",
+    "api::rent-a-drone.rent-a-drone.find",
+  ];
+
+  for (const action of actions) {
+    const existing = await strapi.query("plugin::users-permissions.permission").findOne({
+      where: { role: publicRole.id, action },
+    });
+    if (!existing) {
+      await strapi.query("plugin::users-permissions.permission").create({
+        data: { role: publicRole.id, action },
+      });
+    }
+  }
+}
+
 async function ensureSoftwareSlugAndAdminLayout(strapi: Core.Strapi) {
   try {
     const path = require("path");
@@ -535,6 +573,7 @@ export default {
     await ensurePublicContentDetailReadPermissions(strapi);
     await ensurePublicTeamReadPermissions(strapi);
     await ensurePublicPartnerReadPermissions(strapi);
+    await ensurePublicRemainingReadPermissions(strapi);
     await ensurePublicFormSubmissionCreatePermissions(strapi);
     await ensureSoftwareSlugAndAdminLayout(strapi);
     await ensurePageHeadAdminLayouts(strapi);
