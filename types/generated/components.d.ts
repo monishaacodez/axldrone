@@ -1295,7 +1295,6 @@ export interface PartnerLogo extends Struct.ComponentSchema {
     icon: 'cloud';
   };
   attributes: {
-    Link: Schema.Attribute.String;
     logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     logoAlt: Schema.Attribute.String;
   };
@@ -1750,7 +1749,6 @@ export interface ProductSplitRevealBlock extends Struct.ComponentSchema {
     asTag: Schema.Attribute.Enumeration<['div', 'h1', 'h2', 'p']> &
       Schema.Attribute.DefaultTo<'div'>;
     headlineText: Schema.Attribute.Text;
-    showHeading: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     variant: Schema.Attribute.Enumeration<['dark', 'light']> &
       Schema.Attribute.DefaultTo<'dark'>;
   };
