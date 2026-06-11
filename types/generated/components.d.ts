@@ -1295,6 +1295,7 @@ export interface PartnerLogo extends Struct.ComponentSchema {
     icon: 'cloud';
   };
   attributes: {
+    Link: Schema.Attribute.String;
     logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     logoAlt: Schema.Attribute.String;
   };

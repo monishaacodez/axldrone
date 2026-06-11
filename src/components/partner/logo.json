@@ -18,6 +18,9 @@
     },
     "logoAlt": {
       "type": "string"
+    },
+    "Link": {
+      "type": "string"
     }
   },
   "config": {}
