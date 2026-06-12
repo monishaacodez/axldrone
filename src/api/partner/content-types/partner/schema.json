@@ -11,6 +11,11 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "slug": {
+      "type": "string",
+      "unique": true,
+      "description": "Public URL path: /{slug}/ (e.g. partners, resellers). Each Partner entry is its own page."
+    },
     "bannerTitle": {
       "type": "string"
     },
