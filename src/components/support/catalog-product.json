@@ -8,9 +8,10 @@
   "options": {},
   "attributes": {
     "categoryKey": {
-      "type": "string",
+      "type": "customField",
+      "customField": "global::support-category-key",
       "required": true,
-      "description": "Tab this card belongs to — must match a Category key in this block (e.g. drones, batteries)."
+      "description": "Tab this card belongs to — choose a Category key from the Categories list in this catalog block."
     },
     "title": {
       "type": "string",

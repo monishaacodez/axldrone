@@ -1,5 +1,5 @@
 import type { StrapiApp } from "@strapi/strapi/admin";
-import { Download } from "@strapi/icons";
+import { Download, Filter } from "@strapi/icons";
 import FormExportListAction from "./components/FormExportListAction";
 
 /**
@@ -20,8 +20,40 @@ export default {
         "content-manager.components.SharedSeo.extraSeoHead.label":
           "Extra SEO (head markup)",
         "form-export.plugin.name": "Form exports",
+        "support-category-key.label": "Category key",
+        "support-category-key.description":
+          "Tab this product appears under (from Categories in this catalog block).",
+        "support-category-key.select.placeholder": "Select a category tab",
+        "support-category-key.select.empty":
+          "Add tab categories in this catalog block first",
+        "support-category-key.hint":
+          "Loaded from Categories in this Support catalog block.",
+        "support-category-key.hint.empty":
+          "Add at least one category row above, then select its Category key here.",
       },
     },
+  },
+  register(app: StrapiApp) {
+    app.customFields.register({
+      name: "support-category-key",
+      type: "string",
+      intlLabel: {
+        id: "support-category-key.label",
+        defaultMessage: "Category key",
+      },
+      intlDescription: {
+        id: "support-category-key.description",
+        defaultMessage:
+          "Tab this product appears under (from Categories in this catalog block).",
+      },
+      icon: Filter,
+      components: {
+        Input: async () =>
+          import("./components/SupportCategoryKeyInput").then((module) => ({
+            default: module.default,
+          })),
+      },
+    });
   },
   bootstrap(app: StrapiApp) {
     const contentManager = app.getPlugin("content-manager");

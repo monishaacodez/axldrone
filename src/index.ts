@@ -540,6 +540,15 @@ async function migrateSeoSlugColumn(strapi: Core.Strapi) {
 
 export default {
   register({ strapi }: { strapi: Core.Strapi }) {
+    strapi.customFields.register({
+      name: "support-category-key",
+      type: "string",
+      inputSize: {
+        default: 6,
+        isResizable: true,
+      },
+    });
+
     // Register on the main app so CSV export routes survive plugin loader edge cases.
     const path = require("path");
     // eslint-disable-next-line @typescript-eslint/no-require-imports

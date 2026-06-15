@@ -2262,7 +2262,9 @@ export interface SupportCatalogProduct extends Struct.ComponentSchema {
     cardDescription: Schema.Attribute.Text & Schema.Attribute.Required;
     cardImage: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
     cardImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    categoryKey: Schema.Attribute.String & Schema.Attribute.Required;
+    categoryKey: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.CustomField<'global::support-category-key'>;
     detailPage: Schema.Attribute.Component<
       'support.product-detail-page',
       false
