@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "request_quote_inquiries",
+  "info": {
+    "singularName": "request-quote-inquiry",
+    "pluralName": "request-quote-inquiries",
+    "displayName": "Request Quote Inquiry",
+    "description": "Request a Quote popup submissions (read-only after save)."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "fullName": {
+      "type": "string"
+    },
+    "designation": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "companyName": {
+      "type": "string"
+    },
+    "country": {
+      "type": "enumeration",
+      "enum": ["India", "United States", "United Kingdom", "Other"]
+    },
+    "inquiryType": {
+      "type": "enumeration",
+      "enum": ["General", "Sales", "Support"]
+    },
+    "message": {
+      "type": "text"
+    },
+    "consent": {
+      "type": "boolean",
+      "default": false
+    },
+    "sourcePageUrl": {
+      "type": "string",
+      "description": "Full URL of the page where the user opened and submitted the form."
+    }
+  }
+}

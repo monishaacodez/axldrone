@@ -428,6 +428,7 @@ async function ensurePublicFormSubmissionCreatePermissions(strapi: Core.Strapi) 
 
   const actions = [
     "api::contact-inquiry.contact-inquiry.create",
+    "api::request-quote-inquiry.request-quote-inquiry.create",
     "api::career-application.career-application.create",
     "api::support-download-inquiry.support-download-inquiry.create",
   ];
@@ -567,6 +568,21 @@ export default {
           await sendContactInquiryEmail(strapi, result as Record<string, unknown>);
         } catch (error) {
           strapi.log.error("Failed to send contact inquiry notification email", error);
+        }
+      }
+
+      if (
+        context.uid === "api::request-quote-inquiry.request-quote-inquiry" &&
+        context.action === "create" &&
+        result &&
+        typeof result === "object"
+      ) {
+        try {
+          await sendContactInquiryEmail(strapi, result as Record<string, unknown>, {
+            subjectPrefix: "Request a quote",
+          });
+        } catch (error) {
+          strapi.log.error("Failed to send request quote notification email", error);
         }
       }
 

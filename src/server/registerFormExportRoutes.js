@@ -34,9 +34,10 @@ module.exports = function registerFormExportRoutes(strapi) {
         method: 'GET',
         path: '/request-quote-inquiries',
         handler: async (ctx) => {
-          const csv = await formExport.buildContactInquiryExportCsv(
+          const csv = await formExport.buildFormExportCsv(
             strapi,
-            'request-quote',
+            'api::request-quote-inquiry.request-quote-inquiry',
+            formExport.REQUEST_QUOTE_COLUMNS,
           );
           formExport.sendCsvDownload(ctx, csv, 'request-a-quote.csv');
         },

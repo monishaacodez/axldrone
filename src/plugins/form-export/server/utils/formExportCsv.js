@@ -169,7 +169,10 @@ async function buildContactInquiryExportCsv(strapi, formSource) {
 async function buildAllFormsExportCsv(strapi) {
   const [contact, requestQuote, career, support] = await Promise.all([
     fetchContactInquiryRows(strapi, { formSource: 'contact-page' }),
-    fetchContactInquiryRows(strapi, { formSource: 'request-quote' }),
+    fetchAllSubmissionRows(
+      strapi,
+      'api::request-quote-inquiry.request-quote-inquiry',
+    ),
     fetchAllSubmissionRows(strapi, 'api::career-application.career-application'),
     fetchAllSubmissionRows(
       strapi,

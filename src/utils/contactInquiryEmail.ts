@@ -99,7 +99,8 @@ export async function resolveContactNotificationEmail(strapi: Core.Strapi) {
 
 export async function sendContactInquiryEmail(
   strapi: Core.Strapi,
-  inquiry: InquiryRecord
+  inquiry: InquiryRecord,
+  options: { subjectPrefix?: string } = {},
 ) {
   const to = await resolveContactNotificationEmail(strapi);
   if (!to) {
@@ -111,10 +112,11 @@ export async function sendContactInquiryEmail(
 
   const submitterName = pickValue(inquiry.fullName);
   const submitterEmail = pickValue(inquiry.email);
+  const prefix = options.subjectPrefix?.trim() || 'New contact inquiry';
   const subject =
     submitterName !== '—'
-      ? `New contact inquiry from ${submitterName}`
-      : 'New contact inquiry';
+      ? `${prefix} from ${submitterName}`
+      : prefix;
 
   await strapi.plugin('email').service('email').send({
     to,

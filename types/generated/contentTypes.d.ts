@@ -1563,6 +1563,47 @@ export interface ApiRentADroneRentADrone extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiRequestQuoteInquiryRequestQuoteInquiry
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'request_quote_inquiries';
+  info: {
+    description: 'Request a Quote popup submissions (read-only after save).';
+    displayName: 'Request Quote Inquiry';
+    pluralName: 'request-quote-inquiries';
+    singularName: 'request-quote-inquiry';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    companyName: Schema.Attribute.String;
+    consent: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    country: Schema.Attribute.Enumeration<
+      ['India', 'United States', 'United Kingdom', 'Other']
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    designation: Schema.Attribute.String;
+    email: Schema.Attribute.Email & Schema.Attribute.Required;
+    fullName: Schema.Attribute.String;
+    inquiryType: Schema.Attribute.Enumeration<['General', 'Sales', 'Support']>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::request-quote-inquiry.request-quote-inquiry'
+    > &
+      Schema.Attribute.Private;
+    message: Schema.Attribute.Text;
+    phone: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    sourcePageUrl: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiSoftwareSoftware extends Struct.CollectionTypeSchema {
   collectionName: 'softwares';
   info: {
@@ -2318,6 +2359,7 @@ declare module '@strapi/strapi' {
       'api::partner.partner': ApiPartnerPartner;
       'api::product.product': ApiProductProduct;
       'api::rent-a-drone.rent-a-drone': ApiRentADroneRentADrone;
+      'api::request-quote-inquiry.request-quote-inquiry': ApiRequestQuoteInquiryRequestQuoteInquiry;
       'api::software.software': ApiSoftwareSoftware;
       'api::support-download-inquiry.support-download-inquiry': ApiSupportDownloadInquirySupportDownloadInquiry;
       'api::support.support': ApiSupportSupport;

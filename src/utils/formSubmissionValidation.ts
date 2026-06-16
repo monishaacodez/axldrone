@@ -87,3 +87,47 @@ export function sanitizeSupportDownloadInquiry(
     productTitle: trimString(data.productTitle, 200),
   };
 }
+
+const COUNTRY_VALUES = new Set(['India', 'United States', 'United Kingdom', 'Other']);
+const INQUIRY_TYPE_VALUES = new Set(['General', 'Sales', 'Support']);
+
+function pickEnum(value: unknown, allowed: Set<string>) {
+  const text = typeof value === 'string' ? value.trim() : '';
+  return allowed.has(text) ? text : undefined;
+}
+
+export type RequestQuoteInquiryInput = {
+  fullName: string;
+  designation: string;
+  phone: string;
+  email: string;
+  companyName: string;
+  country?: string;
+  inquiryType?: string;
+  message: string;
+  consent: boolean;
+  sourcePageUrl: string;
+};
+
+export function sanitizeRequestQuoteInquiry(
+  data: Record<string, unknown>,
+): RequestQuoteInquiryInput {
+  const country = pickEnum(data.country, COUNTRY_VALUES);
+  const inquiryType = pickEnum(data.inquiryType, INQUIRY_TYPE_VALUES);
+
+  return {
+    fullName: trimString(data.fullName, 200),
+    designation: trimString(data.designation, 200),
+    phone: requirePhone(data.phone, 'Phone'),
+    email: requireEmail(data.email),
+    companyName: trimString(data.companyName, 200),
+    ...(country ? { country } : {}),
+    ...(inquiryType ? { inquiryType } : {}),
+    message: trimString(data.message, 5000),
+    sourcePageUrl: trimString(data.sourcePageUrl, 2000),
+    consent: (() => {
+      requireConsent(data.consent);
+      return true;
+    })(),
+  };
+}

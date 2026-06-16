@@ -17,6 +17,7 @@ async function ensurePublicPermissions(strapi) {
   const targets = [
     ['api::contact.contact', ['find']],
     ['api::contact-inquiry.contact-inquiry', ['create']],
+    ['api::request-quote-inquiry.request-quote-inquiry', ['create']],
     ['api::career-application.career-application', ['create']],
     ['api::support-download-inquiry.support-download-inquiry', ['create']],
   ];

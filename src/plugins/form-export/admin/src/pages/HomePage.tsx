@@ -43,7 +43,8 @@ const EXPORTS: ExportItem[] = [
   {
     id: 'request-quote',
     title: 'Request a quote',
-    description: 'Request a Quote popup (CTA banner, mega menu, etc.)',
+    description:
+      'Request a Quote popup submissions — browse in Content Manager → Request Quote Inquiry',
     path: `/${PLUGIN_ID}/request-quote-inquiries`,
     filename: 'request-a-quote.csv',
   },

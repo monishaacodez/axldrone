@@ -5,7 +5,7 @@
     "singularName": "contact-inquiry",
     "pluralName": "contact-inquiries",
     "displayName": "Contact Inquiry",
-    "description": "Contact form submissions from the contact page and Request a Quote popup."
+    "description": "Contact page form submissions (/contact/)."
   },
   "options": {
     "draftAndPublish": false

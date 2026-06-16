@@ -17,6 +17,10 @@ const EXPORT_BY_MODEL: Record<string, { path: string; filename: string }> = {
     path: '/form-export/support-download-inquiries',
     filename: 'support-download-inquiries.csv',
   },
+  'api::request-quote-inquiry.request-quote-inquiry': {
+    path: '/form-export/request-quote-inquiries',
+    filename: 'request-a-quote.csv',
+  },
 };
 
 export default function FormExportListAction() {
