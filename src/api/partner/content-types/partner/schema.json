@@ -4,7 +4,8 @@
   "info": {
     "singularName": "partner",
     "pluralName": "partners",
-    "displayName": "Partner"
+    "displayName": "Partner",
+    "description": "One entry = one public page at /{slug}/. Set Page slug on this entry (not inside the PDB block). Use PDB single page (no tabs) for standalone pages like Resellers; use PDB product line (tabs) for multi-tab pages."
   },
   "options": {
     "draftAndPublish": true
@@ -12,12 +13,14 @@
   "pluginOptions": {},
   "attributes": {
     "slug": {
-      "type": "string",
-      "unique": true,
-      "description": "Public URL path: /{slug}/ (e.g. partners, resellers). Each Partner entry is its own page."
+      "type": "uid",
+      "targetField": "bannerTitle",
+      "required": true,
+      "description": "Page URL: axldrone.com/{slug}/ — e.g. resellers → /resellers/. This is the page address; it is not set inside the PDB block."
     },
     "bannerTitle": {
-      "type": "string"
+      "type": "string",
+      "description": "Page heading in the banner. Also used to generate Page slug when empty."
     },
     "bannerDescription": {
       "type": "text"
@@ -50,8 +53,10 @@
     "Blocks": {
       "type": "dynamiczone",
       "components": [
-        "product.pdb-section"
-      ]
+        "product.pdb-section",
+        "product.pdb-single-section"
+      ],
+      "description": "Page body. Page URL comes from Page slug above — not from these blocks."
     }
   }
 }

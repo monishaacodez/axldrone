@@ -1413,6 +1413,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
 export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
   collectionName: 'partners';
   info: {
+    description: 'One entry = one public page at /{slug}/. Set Page slug on this entry (not inside the PDB block). Use PDB single page (no tabs) for standalone pages like Resellers; use PDB product line (tabs) for multi-tab pages.';
     displayName: 'Partner';
     pluralName: 'partners';
     singularName: 'partner';
@@ -1427,7 +1428,9 @@ export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
     >;
     bannerImageAlt: Schema.Attribute.String;
     bannerTitle: Schema.Attribute.String;
-    Blocks: Schema.Attribute.DynamicZone<['product.pdb-section']>;
+    Blocks: Schema.Attribute.DynamicZone<
+      ['product.pdb-section', 'product.pdb-single-section']
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1444,7 +1447,7 @@ export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
       }>;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
-    slug: Schema.Attribute.String & Schema.Attribute.Unique;
+    slug: Schema.Attribute.UID<'bannerTitle'> & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

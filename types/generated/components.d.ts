@@ -1596,6 +1596,36 @@ export interface ProductPdbSection extends Struct.ComponentSchema {
   };
 }
 
+export interface ProductPdbSingleSection extends Struct.ComponentSchema {
+  collectionName: 'components_product_pdb_single_sections';
+  info: {
+    description: 'Partner page content only \u2014 no tab menu. The page URL is the Partner entry Page slug (e.g. /resellers/), not a field in this block.';
+    displayName: 'PDB single page (no tabs)';
+    icon: 'file';
+  };
+  attributes: {
+    Blocks: Schema.Attribute.DynamicZone<
+      [
+        'product.pdb-intro-section',
+        'product.intro-section',
+        'product.icon-feature-item',
+        'product.split-reveal-block',
+        'product.showcase-section',
+        'product.multi-360-section',
+        'product.feature-split-row',
+        'product.use-cases-section',
+        'product.specifications-section',
+        'product.specifications-with-download-section',
+        'product.brochure-cta',
+        'product.cta-banner-block',
+        'product.logo-slider-section',
+        'partner.partner-section',
+        'shared.content-html',
+      ]
+    >;
+  };
+}
+
 export interface ProductPdbVariantBlocks extends Struct.ComponentSchema {
   collectionName: 'components_product_pdb_variant_blocks';
   info: {
@@ -2515,6 +2545,7 @@ declare module '@strapi/strapi' {
       'product.pdb-action-button': ProductPdbActionButton;
       'product.pdb-intro-section': ProductPdbIntroSection;
       'product.pdb-section': ProductPdbSection;
+      'product.pdb-single-section': ProductPdbSingleSection;
       'product.pdb-variant-blocks': ProductPdbVariantBlocks;
       'product.pdb-variant-intro': ProductPdbVariantIntro;
       'product.showcase-section': ProductShowcaseSection;
