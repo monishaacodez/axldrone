@@ -5,7 +5,7 @@
     "singularName": "contact-inquiry",
     "pluralName": "contact-inquiries",
     "displayName": "Contact Inquiry",
-    "description": "Contact form submissions from /contact/"
+    "description": "Contact form submissions from the contact page and Request a Quote popup."
   },
   "options": {
     "draftAndPublish": false
@@ -43,6 +43,15 @@
     "consent": {
       "type": "boolean",
       "default": false
+    },
+    "sourcePageUrl": {
+      "type": "string",
+      "description": "Full URL of the page where the user opened and submitted the form."
+    },
+    "formSource": {
+      "type": "enumeration",
+      "enum": ["contact-page", "request-quote"],
+      "description": "contact-page = /contact/ form. request-quote = Request a Quote popup (CTA banner, mega menu, etc.)."
     }
   }
 }

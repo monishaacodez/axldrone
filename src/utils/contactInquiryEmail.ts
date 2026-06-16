@@ -9,6 +9,7 @@ type InquiryRecord = {
   country?: string | null;
   inquiryType?: string | null;
   message?: string | null;
+  sourcePageUrl?: string | null;
   consent?: boolean | null;
 };
 
@@ -29,6 +30,7 @@ function buildPlainText(inquiry: InquiryRecord) {
     `Company: ${pickValue(inquiry.companyName)}`,
     `Country: ${pickValue(inquiry.country)}`,
     `Inquiry Type: ${pickValue(inquiry.inquiryType)}`,
+    `Source Page: ${pickValue(inquiry.sourcePageUrl)}`,
     `Consent: ${inquiry.consent ? 'Yes' : 'No'}`,
     '',
     'Message:',
@@ -45,6 +47,7 @@ function buildHtml(inquiry: InquiryRecord) {
     ['Company', pickValue(inquiry.companyName)],
     ['Country', pickValue(inquiry.country)],
     ['Inquiry Type', pickValue(inquiry.inquiryType)],
+    ['Source Page', pickValue(inquiry.sourcePageUrl)],
     ['Consent', inquiry.consent ? 'Yes' : 'No'],
     ['Message', pickValue(inquiry.message)],
   ];

@@ -22,12 +22,23 @@ module.exports = function registerFormExportRoutes(strapi) {
         method: 'GET',
         path: '/contact-inquiries',
         handler: async (ctx) => {
-          const csv = await formExport.buildFormExportCsv(
+          const csv = await formExport.buildContactInquiryExportCsv(
             strapi,
-            'api::contact-inquiry.contact-inquiry',
-            formExport.CONTACT_INQUIRY_COLUMNS,
+            'contact-page',
           );
           formExport.sendCsvDownload(ctx, csv, 'contact-inquiries.csv');
+        },
+        config: { policies },
+      },
+      {
+        method: 'GET',
+        path: '/request-quote-inquiries',
+        handler: async (ctx) => {
+          const csv = await formExport.buildContactInquiryExportCsv(
+            strapi,
+            'request-quote',
+          );
+          formExport.sendCsvDownload(ctx, csv, 'request-a-quote.csv');
         },
         config: { policies },
       },

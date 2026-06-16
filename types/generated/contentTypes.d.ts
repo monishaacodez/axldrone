@@ -1031,7 +1031,7 @@ export interface ApiContactInquiryContactInquiry
   extends Struct.CollectionTypeSchema {
   collectionName: 'contact_inquiries';
   info: {
-    description: 'Contact form submissions from /contact/';
+    description: 'Contact form submissions from the contact page and Request a Quote popup.';
     displayName: 'Contact Inquiry';
     pluralName: 'contact-inquiries';
     singularName: 'contact-inquiry';
@@ -1050,6 +1050,7 @@ export interface ApiContactInquiryContactInquiry
       Schema.Attribute.Private;
     designation: Schema.Attribute.String;
     email: Schema.Attribute.Email & Schema.Attribute.Required;
+    formSource: Schema.Attribute.Enumeration<['contact-page', 'request-quote']>;
     fullName: Schema.Attribute.String;
     inquiryType: Schema.Attribute.Enumeration<['General', 'Sales', 'Support']>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -1061,6 +1062,7 @@ export interface ApiContactInquiryContactInquiry
     message: Schema.Attribute.Text;
     phone: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
+    sourcePageUrl: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

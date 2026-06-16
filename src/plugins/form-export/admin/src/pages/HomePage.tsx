@@ -41,6 +41,13 @@ const EXPORTS: ExportItem[] = [
     filename: 'support-download-inquiries.csv',
   },
   {
+    id: 'request-quote',
+    title: 'Request a quote',
+    description: 'Request a Quote popup (CTA banner, mega menu, etc.)',
+    path: `/${PLUGIN_ID}/request-quote-inquiries`,
+    filename: 'request-a-quote.csv',
+  },
+  {
     id: 'all',
     title: 'All form submissions',
     description: 'Combined export with a Form Type column',

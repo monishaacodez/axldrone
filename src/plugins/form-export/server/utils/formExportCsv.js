@@ -34,6 +34,35 @@ async function fetchAllSubmissionRows(strapi, uid) {
   return rows.filter((row) => Boolean(row) && typeof row === 'object');
 }
 
+function isContactPageSubmission(row) {
+  if (row.formSource === 'contact-page') return true;
+  if (row.formSource === 'request-quote') return false;
+  const url = String(row.sourcePageUrl || '');
+  if (!url) return true;
+  return /\/contact\/?($|[?#])/i.test(url);
+}
+
+function isRequestQuoteSubmission(row) {
+  if (row.formSource === 'request-quote') return true;
+  if (row.formSource === 'contact-page') return false;
+  const url = String(row.sourcePageUrl || '');
+  return Boolean(url) && !/\/contact\/?($|[?#])/i.test(url);
+}
+
+async function fetchContactInquiryRows(strapi, { formSource } = {}) {
+  const rows = await fetchAllSubmissionRows(
+    strapi,
+    'api::contact-inquiry.contact-inquiry',
+  );
+  if (formSource === 'contact-page') {
+    return rows.filter(isContactPageSubmission);
+  }
+  if (formSource === 'request-quote') {
+    return rows.filter(isRequestQuoteSubmission);
+  }
+  return rows;
+}
+
 function formatDateValue(row, key) {
   const value = row[key];
   if (!value) return '';
@@ -55,6 +84,7 @@ const CONTACT_INQUIRY_COLUMNS = [
   { key: 'country', header: 'Country' },
   { key: 'inquiryType', header: 'Inquiry Type' },
   { key: 'message', header: 'Message' },
+  { key: 'sourcePageUrl', header: 'Source Page' },
   { key: 'consent', header: 'Consent' },
 ];
 
@@ -112,6 +142,7 @@ const ALL_FORMS_COLUMNS = [
   { key: 'country', header: 'Country' },
   { key: 'inquiryType', header: 'Inquiry Type' },
   { key: 'message', header: 'Message' },
+  { key: 'sourcePageUrl', header: 'Source Page' },
   { key: 'jobTitle', header: 'Job Title' },
   { key: 'jobSlug', header: 'Job Slug' },
   { key: 'qualification', header: 'Qualification' },
@@ -123,14 +154,22 @@ const ALL_FORMS_COLUMNS = [
   { key: 'consent', header: 'Consent' },
 ];
 
+const REQUEST_QUOTE_COLUMNS = CONTACT_INQUIRY_COLUMNS;
+
 async function buildFormExportCsv(strapi, uid, columns) {
   const rows = await fetchAllSubmissionRows(strapi, uid);
   return UTF8_BOM + rowsToCsv(rows, columns);
 }
 
+async function buildContactInquiryExportCsv(strapi, formSource) {
+  const rows = await fetchContactInquiryRows(strapi, { formSource });
+  return UTF8_BOM + rowsToCsv(rows, CONTACT_INQUIRY_COLUMNS);
+}
+
 async function buildAllFormsExportCsv(strapi) {
-  const [contact, career, support] = await Promise.all([
-    fetchAllSubmissionRows(strapi, 'api::contact-inquiry.contact-inquiry'),
+  const [contact, requestQuote, career, support] = await Promise.all([
+    fetchContactInquiryRows(strapi, { formSource: 'contact-page' }),
+    fetchContactInquiryRows(strapi, { formSource: 'request-quote' }),
     fetchAllSubmissionRows(strapi, 'api::career-application.career-application'),
     fetchAllSubmissionRows(
       strapi,
@@ -140,6 +179,7 @@ async function buildAllFormsExportCsv(strapi) {
 
   const merged = [
     ...contact.map((row) => ({ ...row, formType: 'Contact Inquiry' })),
+    ...requestQuote.map((row) => ({ ...row, formType: 'Request a Quote' })),
     ...career.map((row) => ({ ...row, formType: 'Career Application' })),
     ...support.map((row) => ({ ...row, formType: 'Support Download' })),
   ].sort((a, b) => {
@@ -159,8 +199,10 @@ function sendCsvDownload(ctx, csv, filename) {
 
 module.exports = {
   buildAllFormsExportCsv,
+  buildContactInquiryExportCsv,
   buildFormExportCsv,
   CONTACT_INQUIRY_COLUMNS,
+  REQUEST_QUOTE_COLUMNS,
   CAREER_APPLICATION_COLUMNS,
   SUPPORT_DOWNLOAD_COLUMNS,
   sendCsvDownload,
