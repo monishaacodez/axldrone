@@ -731,6 +731,7 @@ export interface ApiCareerApplicationCareerApplication
     mobile: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
     qualification: Schema.Attribute.String & Schema.Attribute.Required;
+    resume: Schema.Attribute.Media<'files'>;
     resumeFileName: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1031,7 +1032,7 @@ export interface ApiContactInquiryContactInquiry
   extends Struct.CollectionTypeSchema {
   collectionName: 'contact_inquiries';
   info: {
-    description: 'Contact form submissions from the contact page and Request a Quote popup.';
+    description: 'Contact page form submissions (/contact/).';
     displayName: 'Contact Inquiry';
     pluralName: 'contact-inquiries';
     singularName: 'contact-inquiry';
@@ -1557,6 +1558,47 @@ export interface ApiRentADroneRentADrone extends Struct.SingleTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     title: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Rent a Drone'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiRequestQuoteInquiryRequestQuoteInquiry
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'request_quote_inquiries';
+  info: {
+    description: 'Request a Quote popup submissions (read-only after save).';
+    displayName: 'Request Quote Inquiry';
+    pluralName: 'request-quote-inquiries';
+    singularName: 'request-quote-inquiry';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    companyName: Schema.Attribute.String;
+    consent: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    country: Schema.Attribute.Enumeration<
+      ['India', 'United States', 'United Kingdom', 'Other']
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    designation: Schema.Attribute.String;
+    email: Schema.Attribute.Email & Schema.Attribute.Required;
+    fullName: Schema.Attribute.String;
+    inquiryType: Schema.Attribute.Enumeration<['General', 'Sales', 'Support']>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::request-quote-inquiry.request-quote-inquiry'
+    > &
+      Schema.Attribute.Private;
+    message: Schema.Attribute.Text;
+    phone: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    sourcePageUrl: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -2318,6 +2360,7 @@ declare module '@strapi/strapi' {
       'api::partner.partner': ApiPartnerPartner;
       'api::product.product': ApiProductProduct;
       'api::rent-a-drone.rent-a-drone': ApiRentADroneRentADrone;
+      'api::request-quote-inquiry.request-quote-inquiry': ApiRequestQuoteInquiryRequestQuoteInquiry;
       'api::software.software': ApiSoftwareSoftware;
       'api::support-download-inquiry.support-download-inquiry': ApiSupportDownloadInquirySupportDownloadInquiry;
       'api::support.support': ApiSupportSupport;

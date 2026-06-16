@@ -9,26 +9,21 @@
   "options": {},
   "attributes": {
     "metaTitle": {
-      "type": "string",
-      "maxLength": 70,
-      "description": "HTML <title> and Open Graph title. Shown in search results if set."
+      "type": "string"
     },
     "metaDescription": {
-      "type": "text",
-      "maxLength": 320,
-      "description": "Meta description for search snippets and social cards."
+      "type": "text"
     },
     "metaImage": {
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"],
-      "description": "Open Graph / Twitter image (recommended 1200×630)."
+      "allowedTypes": [
+        "images"
+      ]
     },
     "metaImageAlt": {
-      "type": "string",
-      "default": "",
-      "description": "Alt text for the social / Open Graph image. Overrides the Media Library alternative text when set."
+      "type": "string"
     },
     "canonicalURL": {
       "type": "string",
@@ -36,8 +31,7 @@
         "content-manager": {
           "label": "Canonical URL"
         }
-      },
-      "description": "Canonical URL for this page: full URL (https://…) or site path (e.g. /about/overview/). Used in page metadata on the frontend."
+      }
     },
     "extraSeoHead": {
       "type": "text",
@@ -45,18 +39,15 @@
         "content-manager": {
           "label": "Extra SEO (head markup)"
         }
-      },
-      "description": "Optional manual SEO for the page head: JSON-LD script tags, meta tags, or link tags. Rendered on the live site together with the fields above."
+      }
     },
     "noIndex": {
       "type": "boolean",
-      "default": false,
-      "description": "If enabled, tells crawlers not to index this URL."
+      "default": false
     },
     "noFollow": {
       "type": "boolean",
-      "default": false,
-      "description": "If enabled, tells crawlers not to follow links on this URL."
+      "default": false
     }
   }
 }

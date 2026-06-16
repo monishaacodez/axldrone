@@ -897,7 +897,7 @@ export interface ContactTextLine extends Struct.ComponentSchema {
 export interface HomeBanner extends Struct.ComponentSchema {
   collectionName: 'components_home_banners';
   info: {
-    description: 'Homepage hero: background image (overrides video when set), optional video URL, title, copy, and CTAs.';
+    description: 'Homepage hero: optional background video with video poster, optional background image (replaces video when set), title, copy, and CTAs.';
     displayName: 'Home Banner';
     icon: 'picture';
   };
@@ -909,6 +909,8 @@ export interface HomeBanner extends Struct.ComponentSchema {
     buttons: Schema.Attribute.Component<'shared.button', true>;
     description: Schema.Attribute.Text;
     title: Schema.Attribute.String;
+    videoPoster: Schema.Attribute.Media<'images'>;
+    videoPosterAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
   };
 }
 
@@ -2227,16 +2229,10 @@ export interface SharedSeo extends Struct.ComponentSchema {
           label: 'Extra SEO (head markup)';
         };
       }>;
-    metaDescription: Schema.Attribute.Text &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 320;
-      }>;
+    metaDescription: Schema.Attribute.Text;
     metaImage: Schema.Attribute.Media<'images'>;
-    metaImageAlt: Schema.Attribute.String & Schema.Attribute.DefaultTo<''>;
-    metaTitle: Schema.Attribute.String &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 70;
-      }>;
+    metaImageAlt: Schema.Attribute.String;
+    metaTitle: Schema.Attribute.String;
     noFollow: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     noIndex: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
   };
