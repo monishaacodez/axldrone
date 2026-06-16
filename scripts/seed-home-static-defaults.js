@@ -480,9 +480,9 @@ function buildHomePayload(I) {
     title: slide.title,
     description: slide.description,
     backgroundVideoUrl: slide.backgroundVideoUrl,
-    backgroundImage:
+    videoPoster:
       i === 0 ? m(I['banner-drone-a']) : i === 1 ? m(I['banner-drone-b']) : m(I['banner-drone-c']),
-    backgroundImageAlt: `${slide.title} hero visual`,
+    videoPosterAlt: `${slide.title} video poster`,
     buttons: slide.buttons,
   }));
 

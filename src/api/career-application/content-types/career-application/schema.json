@@ -45,8 +45,15 @@
     "currentCTC": {
       "type": "string"
     },
+    "resume": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files"],
+      "description": "Uploaded resume file (PDF, DOC, DOCX)."
+    },
     "resumeFileName": {
-      "type": "string"
+      "type": "string",
+      "description": "Original file name (display / export; set automatically from upload)."
     },
     "consent": {
       "type": "boolean",

@@ -51,6 +51,7 @@ module.exports = function registerFormExportRoutes(strapi) {
             strapi,
             'api::career-application.career-application',
             formExport.CAREER_APPLICATION_COLUMNS,
+            { populate: ['resume'] },
           );
           formExport.sendCsvDownload(ctx, csv, 'career-applications.csv');
         },

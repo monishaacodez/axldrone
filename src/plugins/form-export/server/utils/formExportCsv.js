@@ -25,13 +25,25 @@ function rowsToCsv(rows, columns) {
   return [headerLine, ...body].join('\r\n');
 }
 
-async function fetchAllSubmissionRows(strapi, uid) {
-  const rows = await strapi.db.query(uid).findMany({
+async function fetchAllSubmissionRows(strapi, uid, options = {}) {
+  const query = {
     orderBy: { createdAt: 'desc' },
-  });
+  };
+  if (Array.isArray(options.populate) && options.populate.length) {
+    query.populate = options.populate;
+  }
+
+  const rows = await strapi.db.query(uid).findMany(query);
 
   if (!Array.isArray(rows)) return [];
   return rows.filter((row) => Boolean(row) && typeof row === 'object');
+}
+
+function resumeUrlFromRow(row) {
+  const resume = row?.resume;
+  if (!resume || typeof resume !== 'object') return '';
+  const url = resume.url;
+  return typeof url === 'string' ? url.trim() : '';
 }
 
 function isContactPageSubmission(row) {
@@ -104,6 +116,11 @@ const CAREER_APPLICATION_COLUMNS = [
   { key: 'currentCity', header: 'Current City' },
   { key: 'currentCTC', header: 'Current CTC' },
   { key: 'resumeFileName', header: 'Resume File Name' },
+  {
+    key: 'resumeUrl',
+    header: 'Resume URL',
+    getValue: (r) => resumeUrlFromRow(r),
+  },
   { key: 'consent', header: 'Consent' },
 ];
 
@@ -150,14 +167,19 @@ const ALL_FORMS_COLUMNS = [
   { key: 'currentCity', header: 'Current City' },
   { key: 'currentCTC', header: 'Current CTC' },
   { key: 'resumeFileName', header: 'Resume File Name' },
+  {
+    key: 'resumeUrl',
+    header: 'Resume URL',
+    getValue: (r) => resumeUrlFromRow(r),
+  },
   { key: 'productTitle', header: 'Product' },
   { key: 'consent', header: 'Consent' },
 ];
 
 const REQUEST_QUOTE_COLUMNS = CONTACT_INQUIRY_COLUMNS;
 
-async function buildFormExportCsv(strapi, uid, columns) {
-  const rows = await fetchAllSubmissionRows(strapi, uid);
+async function buildFormExportCsv(strapi, uid, columns, options = {}) {
+  const rows = await fetchAllSubmissionRows(strapi, uid, options);
   return UTF8_BOM + rowsToCsv(rows, columns);
 }
 
@@ -173,7 +195,9 @@ async function buildAllFormsExportCsv(strapi) {
       strapi,
       'api::request-quote-inquiry.request-quote-inquiry',
     ),
-    fetchAllSubmissionRows(strapi, 'api::career-application.career-application'),
+    fetchAllSubmissionRows(strapi, 'api::career-application.career-application', {
+      populate: ['resume'],
+    }),
     fetchAllSubmissionRows(
       strapi,
       'api::support-download-inquiry.support-download-inquiry',

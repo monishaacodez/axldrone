@@ -431,6 +431,7 @@ async function ensurePublicFormSubmissionCreatePermissions(strapi: Core.Strapi) 
     "api::request-quote-inquiry.request-quote-inquiry.create",
     "api::career-application.career-application.create",
     "api::support-download-inquiry.support-download-inquiry.create",
+    "plugin::upload.content-api.upload",
   ];
 
   for (const action of actions) {

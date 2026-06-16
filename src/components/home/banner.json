@@ -3,7 +3,7 @@
   "info": {
     "displayName": "Home Banner",
     "icon": "picture",
-    "description": "Homepage hero: background image (overrides video when set), optional video URL, title, copy, and CTAs."
+    "description": "Homepage hero: optional background video with video poster, optional background image (replaces video when set), title, copy, and CTAs."
   },
   "options": {},
   "attributes": {
@@ -16,7 +16,19 @@
     },
     "backgroundVideoUrl": {
       "type": "string",
-      "description": "Background video URL. Used only when Background image is empty."
+      "description": "Background video URL. Used when Background image is empty."
+    },
+    "videoPoster": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "required": false,
+      "description": "Poster image shown before the background video plays (one per banner slide)."
+    },
+    "videoPosterAlt": {
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the video poster (Media Library alternative text is used as fallback on the frontend)."
     },
     "backgroundImage": {
       "type": "media",

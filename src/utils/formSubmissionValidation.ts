@@ -49,9 +49,35 @@ export type CareerApplicationInput = {
   currentCTC: string;
   resumeFileName: string;
   consent: boolean;
+  resume?: number | string;
 };
 
+const RESUME_EXT_RE = /\.(pdf|doc|docx)$/i;
+
+export function resolveResumeRelation(value: unknown): number | string | undefined {
+  if (value == null) return undefined;
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  if (typeof value === 'string' && value.trim()) return value.trim();
+  if (typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    if (typeof record.id === 'number' && Number.isFinite(record.id)) return record.id;
+    if (typeof record.documentId === 'string' && record.documentId.trim()) {
+      return record.documentId.trim();
+    }
+  }
+  return undefined;
+}
+
 export function sanitizeCareerApplication(data: Record<string, unknown>): CareerApplicationInput {
+  const resume = resolveResumeRelation(data.resume);
+  const resumeFileName =
+    trimString(data.resumeFileName, 255) ||
+    (typeof data.resumeOriginalName === 'string' ? trimString(data.resumeOriginalName, 255) : '');
+
+  if (!resume) {
+    throw new ApplicationError('Resume file is required.');
+  }
+
   return {
     jobTitle: requireString(data.jobTitle, 'Job title', 200),
     jobSlug: trimString(data.jobSlug, 120),
@@ -62,12 +88,18 @@ export function sanitizeCareerApplication(data: Record<string, unknown>): Career
     mobile: requirePhone(data.mobile, 'Mobile'),
     currentCity: trimString(data.currentCity, 120),
     currentCTC: trimString(data.currentCTC, 80),
-    resumeFileName: trimString(data.resumeFileName, 255),
+    resumeFileName,
     consent: (() => {
       requireConsent(data.consent);
       return true;
     })(),
+    resume,
   };
+}
+
+export function isAllowedResumeFileName(name: unknown) {
+  const text = typeof name === 'string' ? name.trim() : '';
+  return Boolean(text) && RESUME_EXT_RE.test(text);
 }
 
 export type SupportDownloadInput = {

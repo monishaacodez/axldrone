@@ -20,6 +20,7 @@ async function ensurePublicPermissions(strapi) {
     ['api::request-quote-inquiry.request-quote-inquiry', ['create']],
     ['api::career-application.career-application', ['create']],
     ['api::support-download-inquiry.support-download-inquiry', ['create']],
+    ['plugin::upload.content-api', ['upload']],
   ];
 
   for (const [uid, actions] of targets) {
