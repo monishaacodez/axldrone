@@ -10,7 +10,8 @@
       "type": "string"
     },
     "Description": {
-      "type": "text"
+      "type": "richtext",
+      "description": "Use Enter for a new line, or Enter twice for a separate paragraph on the site."
     },
     "ImageAlt": {
       "type": "string"
