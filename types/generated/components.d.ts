@@ -1119,7 +1119,7 @@ export interface IndustryMediaContainer extends Struct.ComponentSchema {
   };
   attributes: {
     Button: Schema.Attribute.Component<'shared.button', false>;
-    Description: Schema.Attribute.RichText;
+    Description: Schema.Attribute.Text;
     Image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     ImageAlt: Schema.Attribute.String;
     Title: Schema.Attribute.String;
