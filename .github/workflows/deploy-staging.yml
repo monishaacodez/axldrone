@@ -1,0 +1,44 @@
+name: Deploy Staging
+
+on:
+  push:
+    branches:
+      - staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY_STAGING }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+      - name: Add Host Key
+        run: |
+          ssh-keyscan -p 2727 ${{ secrets.SERVER_HOST_STAGING }} >> ~/.ssh/known_hosts
+
+      - name: Deploy
+        run: |
+          ssh -p 2727 deploy-user@${{ secrets.SERVER_HOST_STAGING }} \
+            "sudo /opt/scripts/deploy-axldrone-cms-staging.sh"
+
+      - name: Notify Success
+        if: success()
+        run: |
+          curl -X POST "${{ secrets.GCHAT_WEBHOOK }}" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "text": "✅ Axldrone CMS deployment succeeded.\nRepository: '${{ github.repository }}'\nBranch: '${{ github.ref_name }}'\nCommit: '${{ github.sha }}'"
+            }'
+
+      - name: Notify Failure
+        if: failure()
+        run: |
+          curl -X POST "${{ secrets.GCHAT_WEBHOOK }}" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "text": "❌ Axldrone CMS deployment FAILED.\nRepository: '${{ github.repository }}'\nBranch: '${{ github.ref_name }}'\nWorkflow: '${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'"
+            }'
