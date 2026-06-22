@@ -7,7 +7,8 @@
   "options": {},
   "attributes": {
     "Text": {
-      "type": "text"
+      "type": "text",
+      "description": "Wrap words in {curly braces} to bold them on the site, e.g. {TKM Logistics} made their journey…"
     },
     "Video": {
       "type": "media",

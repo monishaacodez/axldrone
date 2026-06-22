@@ -19,6 +19,14 @@ export default {
           "Extra SEO (head markup)",
         "content-manager.components.SharedSeo.extraSeoHead.label":
           "Extra SEO (head markup)",
+        "content-manager.components.shared.seo.metaImageAlt.label":
+          "Meta image alt text",
+        "content-manager.components.SharedSeo.metaImageAlt.label":
+          "Meta image alt text",
+        "content-manager.components.shared.seo.metaImageAlt.description":
+          "Alt text for the share image. Shown as og:image:alt and twitter:image:alt in the page head.",
+        "content-manager.components.SharedSeo.metaImageAlt.description":
+          "Alt text for the share image. Shown as og:image:alt and twitter:image:alt in the page head.",
         "form-export.plugin.name": "Form exports",
         "support-category-key.label": "Category key",
         "support-category-key.description":

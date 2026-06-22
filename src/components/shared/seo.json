@@ -23,7 +23,13 @@
       ]
     },
     "metaImageAlt": {
-      "type": "string"
+      "type": "string",
+      "pluginOptions": {
+        "content-manager": {
+          "label": "Meta image alt text",
+          "description": "Alt text for the share image. Output as og:image:alt and twitter:image:alt in the page head."
+        }
+      }
     },
     "canonicalURL": {
       "type": "string",

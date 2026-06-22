@@ -2231,7 +2231,13 @@ export interface SharedSeo extends Struct.ComponentSchema {
       }>;
     metaDescription: Schema.Attribute.Text;
     metaImage: Schema.Attribute.Media<'images'>;
-    metaImageAlt: Schema.Attribute.String;
+    metaImageAlt: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        'content-manager': {
+          description: 'Alt text for the share image. Output as og:image:alt and twitter:image:alt in the page head.';
+          label: 'Meta image alt text';
+        };
+      }>;
     metaTitle: Schema.Attribute.String;
     noFollow: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     noIndex: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
