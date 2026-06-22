@@ -81,6 +81,10 @@
       "type": "string",
       "default": "",
       "description": "WhatsApp chat number for the site float button. Country code + number, digits only (e.g. 919876543210). No + or spaces required."
+    },
+    "mailchimpSubscribeUrl": {
+      "type": "text",
+      "description": "Mailchimp embedded form action URL (from Audience → Signup forms → Embedded forms → copy the form `action` URL). Powers the footer newsletter subscribe form."
     }
   }
 }

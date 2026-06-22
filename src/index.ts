@@ -540,6 +540,31 @@ async function migrateSeoSlugColumn(strapi: Core.Strapi) {
   }
 }
 
+async function ensureGlobalMailchimpFromEnv(strapi: Core.Strapi) {
+  const url = (process.env.MAILCHIMP_SUBSCRIBE_URL || "").trim();
+  if (!url) return;
+
+  try {
+    const existing = await strapi.db.query("api::global.global").findOne({ where: {} });
+    if (!existing?.documentId) return;
+
+    const current =
+      typeof existing.mailchimpSubscribeUrl === "string"
+        ? existing.mailchimpSubscribeUrl.trim()
+        : "";
+    if (current) return;
+
+    await strapi.documents("api::global.global").update({
+      documentId: existing.documentId,
+      data: { mailchimpSubscribeUrl: url },
+    });
+    strapi.log.info("Global.mailchimpSubscribeUrl set from MAILCHIMP_SUBSCRIBE_URL");
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    strapi.log.warn(`Global Mailchimp URL bootstrap skipped: ${msg}`);
+  }
+}
+
 export default {
   register({ strapi }: { strapi: Core.Strapi }) {
     strapi.customFields.register({
@@ -603,6 +628,7 @@ export default {
     await ensurePublicFormSubmissionCreatePermissions(strapi);
     await ensureSoftwareSlugAndAdminLayout(strapi);
     await ensurePageHeadAdminLayouts(strapi);
+    await ensureGlobalMailchimpFromEnv(strapi);
     // Home content is not auto-seeded on boot (avoids overwriting CMS). Use:
     // npm run seed:home:static — copy from frontend defaultHomePayload.js + uploads.
     // Optional: AXLDRONE_BOOTSTRAP_HOME_SEED=1 to run ensureHomeSeedData on startup.

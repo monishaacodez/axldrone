@@ -27,6 +27,10 @@ export default {
           "Alt text for the share image. Shown as og:image:alt and twitter:image:alt in the page head.",
         "content-manager.components.SharedSeo.metaImageAlt.description":
           "Alt text for the share image. Shown as og:image:alt and twitter:image:alt in the page head.",
+        "content-manager.content-types.api::global.global.mailchimpSubscribeUrl.label":
+          "Mailchimp subscribe URL",
+        "content-manager.content-types.api::global.global.mailchimpSubscribeUrl.description":
+          "Paste the form action URL from Mailchimp (Audience → Signup forms → Embedded forms). Powers the footer newsletter form.",
         "form-export.plugin.name": "Form exports",
         "support-category-key.label": "Category key",
         "support-category-key.description":
