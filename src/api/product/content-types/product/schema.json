@@ -30,11 +30,6 @@
       "component": "shared.seo",
       "repeatable": false
     },
-    "customCSS": {
-      "type": "component",
-      "component": "style.custom-css",
-      "repeatable": false
-    },
     "additionalSeo": {
       "type": "component",
       "component": "seo.additional-seo",
@@ -42,7 +37,7 @@
     },
     "customCss": {
       "type": "text",
-      "description": "Page-level custom CSS (in addition to the Custom CSS block when used)."
+      "description": "Page-level custom CSS injected on the live product page."
     },
     "Blocks": {
       "type": "dynamiczone",
