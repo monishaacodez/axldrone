@@ -1,0 +1,142 @@
+@use "../../../styles/variables" as *;
+
+.support-download-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba($theme-dark, 0.72);
+  backdrop-filter: blur(6px);
+  box-sizing: border-box;
+
+  &__dialog {
+    position: relative;
+    width: min(100%, 96rem);
+    max-height: min(90vh, 64rem);
+    background: $theme-blue;
+    overflow: hidden;
+    box-shadow: 0 2.4rem 6.4rem rgba($secondary-color, 0.18);
+  }
+
+  &__close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    z-index: 2;
+    width: 3.6rem;
+    height: 3.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: $secondary-color;
+    font-size: 2.8rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $theme-orange;
+    }
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    min-height: min(90vh, 56rem);
+    max-height: min(90vh, 64rem);
+    background: $theme-blue;
+    overflow-y: auto;
+  }
+
+  &__left,
+  &__right {
+    min-width: 0;
+    min-height: 0;
+    background: $theme-blue;
+  }
+
+  &__right {
+    overflow-y: auto;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .support-download-modal {
+    &__dialog {
+      width: min(100%, 120rem);
+    }
+
+    &__layout {
+      width: 100%;
+      max-width: 120rem;
+      grid-template-columns: 56rem minmax(0, 1fr);
+    }
+
+    &__left {
+      width: 56rem;
+      max-width: 56rem;
+    }
+
+    &__right {
+      padding-left: 9rem;
+    }
+  }
+}
+
+@media screen and (max-width: $lg) {
+  .support-download-modal {
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 1.2rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    &__dialog {
+      width: 100%;
+      max-height: calc(100dvh - 2.4rem);
+      margin: 0 auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    &__layout {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      max-height: none;
+    }
+
+    &__left {
+      min-height: auto;
+    }
+
+    &__right {
+      overflow-y: auto;
+      max-height: none;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}
+
+@media screen and (max-width: $md) {
+  .support-download-modal {
+    padding: 0.8rem;
+
+    &__dialog {
+      max-height: calc(100dvh - 1.6rem);
+    }
+
+    &__close {
+      top: 0.8rem;
+      right: 0.8rem;
+      color: $secondary-color;
+    }
+  }
+}

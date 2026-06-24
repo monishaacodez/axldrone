@@ -1,0 +1,96 @@
+@use "../../../styles/variables" as *;
+
+.logo-slider-sec {
+  padding: 7rem 0;
+  text-align: center;
+  
+  @media (min-width: 991px) {
+    padding: 14rem 0;
+  }
+  
+  .logo-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    height: 7.4rem;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: all 0.3s ease;
+    &:hover {
+      filter: grayscale(100%);
+      opacity: 1;
+    }
+
+    img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 7.4rem;
+      object-fit: contain;
+    }
+  }
+  .logo-slider{
+    ::-moz-selection,::selection {
+      background:transparent;
+    }
+    
+    .swiper {
+      // overflow: hidden;
+      overflow: visible;
+      width: 100%;
+    }
+    .swiper-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    .swiper-wrapper {
+      align-items: center;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  .heading-block{
+     padding-bottom: 5rem;
+    @media screen and (min-width: 991px) {
+        padding-bottom: 14rem;
+    }
+  }
+
+  &.industry-slider {
+    padding: 5rem 0 5rem 0;
+    position: relative;
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 20%;
+      z-index: 3;
+      pointer-events: none;
+    }
+    &::before {
+      left: 0;
+      background: linear-gradient(90deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+    }
+    &::after {
+      right: 0;
+      background: linear-gradient(270deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+    }
+    @media (min-width: 991px) {
+      padding: 10rem 0 10rem 0;
+    }
+    .logo-item {
+      height: 9.4rem;
+
+      img {
+        max-height: 9.4rem;
+      }
+    }
+  }
+}

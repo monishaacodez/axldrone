@@ -1,0 +1,219 @@
+@use "../../../styles/variables" as *;
+
+.content-detail-body {
+  // padding: 0 0 5rem;
+  padding: 4rem 0 4rem;
+  background: $theme-white;
+
+  @media screen and (min-width: 991px) {
+    // padding: 0 0 8rem;
+    padding: 4rem 0 8rem;
+  }
+
+  // Single outer wrapper — direct children: h2, h3, p, ul, ol, table
+  &__content {
+    // max-width: 72rem;
+    display: flex;
+    flex-direction: column;
+    // gap: 2.4rem;
+    gap: 1.6rem;
+    min-width: 0;
+
+    @media screen and (min-width: 991px) {
+      gap: 1.6rem;
+    }
+
+    ul,
+    ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      padding-bottom: 2rem;
+      padding-top: 2rem;
+
+      li {
+        position: relative;
+        margin: 0;
+        padding-left: 2rem;
+        font-size: clamp(1.6rem, 1.1vw, 1.8rem);
+        font-weight: 400;
+        line-height: 1.5;
+        margin-bottom: 1.6rem;
+        letter-spacing: -0.02em;
+        color: $primary-color;
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        @media screen and (min-width: 1300px) {
+          font-size: 1.8rem;
+          line-height: 150%;
+        }
+        ul,ol{
+          padding:2rem 0;
+        }
+      }
+    }
+
+    ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.75em;
+      width: 0.9rem;
+      height: 0.9rem;
+      background: rgba(#8c8c8c, 0.7);
+      transform: translateY(-50%);
+    }
+
+    ol {
+      counter-reset: content-detail-body-ol;
+    }
+
+    ol li {
+      counter-increment: content-detail-body-ol;
+
+      &::before {
+        content: counter(content-detail-body-ol) ".";
+        position: absolute;
+        left: 0;
+        top: 0;
+        min-width: 1.6rem;
+        font-size: clamp(1.6rem, 1.1vw, 1.8rem);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: -0.02em;
+        color: rgba(#8c8c8c, 0.7);
+      }
+    }
+
+    table {
+      --table-line-inset: 3.5rem;
+      width: 100%;
+      min-width: 28rem;
+      margin: 0;
+      margin-bottom: 5rem;
+      padding: 1.2rem var(--table-line-inset);
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      background: $theme-blue;
+      border: 0;
+      box-sizing: border-box;
+
+      th,
+      td {
+        padding: 2.5rem 0;
+        text-align: left;
+        vertical-align: top;
+        border: 0;
+        background: transparent;
+        letter-spacing: -0.05em;
+      }
+
+      th:first-child,
+      td:first-child {
+        width: 34%;
+        padding-right: 2rem;
+      }
+
+      thead th {
+        font-weight: 500;
+        color: $secondary-color;
+        font-size: clamp(1.8rem, 1vw + 1.2rem, 2rem);
+        line-height: 1.2;
+        border-bottom: 1px solid #d9dadd;
+
+        @media screen and (min-width: 1300px) {
+          font-size: 2rem;
+          line-height: 120%;
+        }
+      }
+
+      tbody tr:not(:last-child) td {
+        border-bottom: 1px solid #d9dadd;
+      }
+
+      tbody td {
+        font-weight: 400;
+        font-size: clamp(1.6rem, 1vw, 1.8rem);
+        color: $primary-color;
+        line-height: 1.5;
+
+        @media screen and (min-width: 1300px) {
+          line-height: 1.6;
+          font-size: 1.8rem;
+        }
+      }
+    }
+  }
+
+  @media screen and (max-width: 679px) {
+    &__content {
+      table {
+        display: block;
+        min-width: 0;
+        overflow-x: visible;
+        margin-bottom: 2rem;
+        padding: 0 var(--table-line-inset, 3.5rem);
+        box-sizing: border-box;
+
+        thead {
+          display: none;
+        }
+
+        tbody {
+          display: block;
+        }
+
+        tbody tr {
+          display: block;
+          padding: 1.6rem 0;
+          border-bottom: 1px solid #d9dadd;
+
+          &:last-child {
+            border-bottom: 0;
+          }
+        }
+
+        tbody td {
+          display: block;
+          width: 100% !important;
+          padding: 1rem 0;
+          border-bottom: 0;
+
+          & + td {
+            margin-top: 1.2rem;
+          }
+
+          &::before {
+            content: attr(data-label);
+            display: block;
+            margin-bottom: 1rem;
+            font-size: clamp(1.8rem, 1vw + 1.2rem, 2rem);
+            font-weight: 500;
+            line-height: 1.2;
+            letter-spacing: -0.05em;
+            color: $secondary-color;
+
+            @media screen and (min-width: 1300px) {
+              font-size: 2rem;
+              line-height: 120%;
+            }
+          }
+
+          &:empty {
+            display: none;
+          }
+        }
+      }
+      ul,
+    ol {
+      padding-bottom: 2rem;
+    }
+    }
+  }
+}

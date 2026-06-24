@@ -1,0 +1,162 @@
+@use "variables" as *;
+
+.not-found-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $secondary-color;
+    color: $theme-white;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 0;
+    z-index: 10;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background:
+            radial-gradient(circle at 10% 20%, rgba($theme-silver, 0.05) 0%, transparent 40%),
+            radial-gradient(circle at 90% 80%, rgba(82, 89, 102, 0.1) 0%, transparent 40%),
+            radial-gradient(circle at 50% 50%, rgba($secondary-color, 0) 0%, rgba(0, 0, 0, 0.5) 100%);
+        pointer-events: none;
+    }
+
+    .container {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+    }
+
+    .not-found-content {
+        max-width: 80rem;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3rem;
+    }
+
+    .glitch-wrapper {
+        position: relative;
+
+        .error-code {
+            font-size: clamp(12rem, 20vw, 24rem);
+            font-weight: 900;
+            line-height: 1;
+            margin: 0;
+            background: linear-gradient(180deg, $theme-white 0%, rgba($theme-white, 0.3) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.05em;
+            position: relative;
+
+            &::after {
+                content: '404';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(180deg, $theme-white 0%, transparent 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                opacity: 0.15;
+                filter: blur(20px);
+                z-index: -1;
+            }
+        }
+    }
+
+    .info-box {
+        backdrop-filter: blur(10px);
+        // background: rgba(255, 255, 255, 0.03);
+        // border: 1px solid rgba(255, 255, 255, 0.1);
+        // padding: 4rem;
+        // border-radius: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        animation: float 6s ease-in-out infinite;
+
+        h2 {
+            font-size: clamp(3rem, 5vw, 4.8rem);
+            color: $theme-white;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin: 0;
+        }
+
+        p {
+            font-size: 1.8rem;
+            color: rgba($theme-white, 0.7);
+            max-width: 50rem;
+            margin: 0 auto;
+            line-height: 1.6;
+            padding-bottom: 3rem;
+        }
+    }
+
+    .actions {
+        margin-top: 3rem;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+
+        .common-btn-blk {
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+    }
+
+    .drone-bg-element {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        opacity: 0.1;
+        z-index: 1;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            width: 30rem;
+            height: 6rem;
+            background: $theme-silver;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+        }
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@media (max-width: $md) {
+    .not-found-page {
+        .info-box {
+            padding: 3rem 2rem;
+        }
+
+    }
+}

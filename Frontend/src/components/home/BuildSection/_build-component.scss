@@ -1,0 +1,20 @@
+@use "../../../styles/variables" as *;
+.build-component-sec {
+  padding: 3.5rem 0 7rem 0;
+  @media (min-width: 991px) {
+    padding: 7rem 0 14rem 0;
+  }
+
+  .building-wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+
+    .main-img {
+      width: 100%;
+      height: auto;
+      max-height: 77rem;
+      object-fit: cover;
+    }
+  }
+}

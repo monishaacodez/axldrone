@@ -1,0 +1,120 @@
+@use "../../../styles/variables" as *;
+
+.content-detail-author {
+  background: $theme-white;
+  padding: 0 0 4rem;
+
+  @media screen and (min-width: 991px) {
+    padding: 0 0 10rem;
+  }
+
+  &__card {
+    padding: 2.4rem;
+    background: $theme-blue;
+
+    @media screen and (min-width: 768px) {
+      padding: 3.1rem 3.1rem;
+    }
+  }
+
+  &__title,
+  &__name,
+  &__role,
+  &__bio {
+    display: block;
+  }
+
+  &__title {
+    margin: 0 0 1.6rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.05em;
+    color: $secondary-color;
+
+    font-size: clamp(1.8rem, 1vw + 1.2rem, 2rem);
+    line-height: 1.2;
+
+    @media screen and (min-width: 1300px) {
+      font-size: 2rem;
+      line-height: 120%;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+
+    @media screen and (min-width: 768px) {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 3.2rem;
+    }
+  }
+
+  &__media {
+    position: relative;
+    flex-shrink: 0;
+    width: 16rem;
+    height: 16rem;
+    overflow: hidden;
+    @media screen and (min-width: 768px) {
+      width: 18.4rem;
+      height: 18.4rem;
+    }
+  }
+
+  &__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    margin: 0 0 0.8rem;
+    font-weight: 500;
+    color: $secondary-color;
+    font-size: clamp(1.6rem, 1vw, 1.8rem);
+    line-height: 1.5;
+    letter-spacing: -0.05em;
+    @media screen and (min-width: 1300px) {
+      line-height: 160%;
+      font-size: 1.8rem;
+    }
+  }
+
+  &__role {
+    margin: 0 0 1.9rem;
+    font-weight: 500;
+    font-size: clamp(1.5rem, 1vw, 1.6rem);
+    line-height: 1.5;
+    letter-spacing: -0.05em;
+    color: $primary-color;
+
+    @media screen and (min-width: 1300px) {
+      font-size: 1.6rem;
+      line-height: 150%;
+    }
+  }
+
+  &__bio {
+    margin: 0;
+    max-width: 50rem;
+    font-weight: 400;
+    line-height: 1.6;
+    font-size: clamp(1.6rem, 1vw, 1.8rem);
+    color: $primary-color;
+    line-height: 1.5;
+    letter-spacing: -0.05em;
+    @media screen and (min-width: 1300px) {
+      font-size: 1.8rem;
+      line-height: 160%;
+    }
+  }
+}

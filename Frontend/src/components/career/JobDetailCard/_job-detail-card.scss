@@ -1,0 +1,138 @@
+@use "../../../styles/variables" as *;
+
+.job-detail-card {
+  background: $theme-blue;
+  padding: 6rem 6rem 7rem;
+  margin: 1rem 0 13.4rem;
+  border: 1px solid #D9DADD;
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 2.2rem;
+    border-bottom: 1px solid #D9DADD;
+    .primary-border-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+    h2{
+      font-weight: 600;
+      font-size: 33px;
+      line-height: 1.2;
+      letter-spacing: -2%;
+      color: #1E1D24;
+      margin: 0;
+    }
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+    padding: 4.2rem 0;
+
+    .meta-item {
+      .bar {
+        height: 2px;
+        width: 120px;
+        background: #F15822;
+        margin-bottom: 1.5rem;
+      }
+      .label { 
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 1.6;
+        letter-spacing: -5%;
+        color:#525966;
+      }
+      .value {
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 1.2;
+        letter-spacing: 0%;
+        color:#1E1D24;
+        margin-top: 0.5rem;
+      }
+    }
+  }
+  .details{
+    margin-top: 4rem;
+  }
+  .details-wrapper{
+    border-top: 1px solid #D9DADD;
+  }
+  h3 {
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 20px;
+    line-height: 1.4;
+    letter-spacing: -5%;
+    color:#1E1D24;
+    margin-bottom: 8px;
+  }
+
+  p, li {
+    color: $primary-color;
+    line-height: 1.6;
+  }
+  li:last-child {
+    margin-bottom: 0;
+  }
+  ul {
+    padding-left: 1.2rem;
+    margin: 0 0 1.2rem 0;
+  }
+}
+@media screen and (max-width: 1199px) {
+  .job-detail-card {
+    padding: 5rem 5rem 6rem;
+    margin: 1rem 0 10rem;
+    .card-head h2 { font-size: 3rem; }
+    .meta-grid {
+      padding: 3rem 0;
+      .meta-item .label { font-size: 16px; }
+      .meta-item .value { font-size: 18px; }
+    }
+    .details{
+      margin-top: 3rem;
+    }
+    h3{
+      font-size: 18px;
+    }
+  }
+}
+@media (max-width: 998px) {
+  .job-detail-card {
+    margin: 1rem 0 8rem;
+    .card-head { flex-direction: column; align-items: stretch; gap: 2rem;
+      .apply-btn { align-self: flex-end; }
+    }
+  }
+}
+@media (max-width: 767px) {
+  .job-detail-card {
+    padding: 3rem;
+    margin: 1rem 0 6rem;
+
+    .card-head { 
+      h2 { font-size: 2.5rem; }
+      .apply-btn { align-self: flex-end; }
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      .meta-item {
+        .label { font-size: 14px; }
+        .value { font-size: 16px; }
+        .bar{
+          width: 60px;
+          margin-bottom: 0.5rem;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+@use "../styles/variables" as *;
+
+.support-page {
+  background: $theme-white;
+
+  .listing-banner__layout {
+    @media screen and (min-width: 1200px) {
+      min-height: 47rem;
+    }
+  }
+
+  &__content {
+    // padding: 0 0 10rem;
+
+    @media screen and (max-width: $md) {
+      padding-bottom: 6rem;
+    }
+  }
+
+  &__tabs {
+    width: 100%;
+    border-bottom: 1px solid rgba($secondary-color, 0.12);
+    margin-bottom: 70px;
+
+    @media screen and (max-width: $md) {
+      margin-bottom: 3rem;
+    }
+  }
+
+  .cta-banner {
+    margin-top: clamp(4rem, 10vw, 8rem);
+  }
+}
+
+.support-detail-page {
+  .support-detail-page__back {
+    position: relative;
+    z-index: 2;
+    padding: 1.6rem 2rem 0;
+  }
+
+  .product__showcase {
+    margin-top: 0;
+  }
+
+  .support-product-showcase.product__showcase > .container {
+    padding-bottom: 42px;
+  }
+
+  /* White resource block overlaps bottom of showcase (same as product showcase + watermark) */
+  .support-resource-list {
+    position: relative;
+    z-index: 2;
+    margin-top: clamp(-6rem, -10vw, -11rem);
+    padding-top: clamp(3.2rem, 5vw, 5.6rem);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .support-page .cta-banner {
+    margin-top: clamp(6rem, 12vw, 10rem);
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .support-page .cta-banner {
+    margin-top: 13.4rem;
+  }
+}

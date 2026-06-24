@@ -1,0 +1,201 @@
+@use "../../../styles/variables" as *;
+
+.support-tabs {
+  margin-top: 2rem;
+
+  &__mobile {
+    display: none;
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 1.2rem;
+    padding: 0 0 1.4rem;
+    margin: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+      .support-tabs__trigger-label {
+        text-decoration: underline;
+        text-underline-offset: 0.3rem;
+      }
+    }
+  }
+
+  &__trigger-label {
+    font-family: var(--font-primary);
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+    color: $theme-orange;
+  }
+
+  &__arrow {
+    flex-shrink: 0;
+    width: 1.4rem;
+    height: 1.4rem;
+    background: url("/images/home/arrow3.svg") no-repeat center;
+    background-size: contain;
+    transform: rotate(-90deg);
+    transition: transform 0.35s ease;
+  }
+
+  &__mobile.is-open &__arrow {
+    transform: rotate(0deg);
+  }
+
+  &__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease;
+    overflow: hidden;
+  }
+
+  &__mobile.is-open &__panel {
+    grid-template-rows: 1fr;
+  }
+
+  &__panel-inner {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+  }
+
+  &__option-item {
+    margin: 0;
+    padding: 0;
+  }
+
+  &__option {
+    display: block;
+    width: 100%;
+    padding: 1.2rem 0;
+    border: none;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-primary);
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+    color: $secondary-color;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $theme-orange;
+    }
+
+    &.is-active {
+      color: $theme-orange;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 0 4.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  &__btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: var(--font-primary);
+    font-size: 1.6rem;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0;
+    line-height: 1.2;
+    color: $secondary-color;
+    padding: 0 0 1.4rem;
+    margin-bottom: -1px;
+    position: relative;
+    transition: color 0.25s ease;
+    white-space: nowrap;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 9rem;
+      height: 3px;
+      transform: translateX(-50%);
+      background: transparent;
+      transition: background 0.25s ease;
+    }
+
+    &:hover {
+      color: $theme-orange;
+    }
+
+    &.is-active {
+      color: $theme-orange;
+
+      &::after {
+        background: $theme-orange;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: $lg) {
+  .support-tabs {
+    &__mobile {
+      display: block;
+    }
+
+    &__list {
+      display: none;
+    }
+  }
+}
+
+@media screen and (max-width: $md) {
+  .support-tabs {
+    &__trigger {
+      padding-bottom: 1rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .support-tabs {
+    &__arrow,
+    &__panel {
+      transition: none;
+    }
+  }
+}
+.pdt-110{
+  padding-top: 110px !important;
+}

@@ -1,0 +1,8 @@
+@use "../../styles/variables" as *;
+
+.cms-page .cms-page__html{
+  padding: 5rem 0 5rem;
+   @media screen and (min-width: 991px) {
+    padding: 14rem 0 14rem;
+  }
+}

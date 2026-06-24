@@ -1,0 +1,145 @@
+@use "../../../styles/variables" as *;
+
+.rent-drone-services {
+  padding: 2.5rem 0;
+  background: $theme-white;
+
+  @media (min-width: $lg) {
+    padding: 5rem 0 5rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @media (min-width: $md) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+  }
+}
+
+.service-card {
+  position: relative;
+  overflow: hidden;
+  height: 31rem;
+  background: $theme-dark;
+  will-change: transform, opacity;
+
+  @media (min-width: $md) {
+    height: 40rem;
+  }
+
+  @media (min-width: $lg) {
+    height: 55rem;
+  }
+
+  &__link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .bg-img {
+    object-fit: cover;
+    transition: transform 0.7s ease;
+  }
+
+  &:hover {
+    .bg-img {
+      transform: scale(1.06);
+    }
+
+    .overlay {
+      transform: translateY(-0.4rem);
+    }
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      0deg,
+      rgba(3, 3, 3, 0.55) 0%,
+      rgba(3, 3, 3, 0) 50%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .line {
+    display: block;
+    width: 5rem;
+    height: 0.2rem;
+    background: $theme-orange;
+  }
+
+  .svc-title {
+    margin: 0;
+    padding-top: 2rem;
+    color: $theme-white;
+    font-weight: 700;
+    font-size: clamp(2.5rem, 1.5vw + 1.5rem, 3rem);
+    line-height: 1.2;
+    letter-spacing: normal;
+
+    @media (min-width: 1300px) {
+      font-size: 3rem;
+      line-height: 1.4;
+    }
+  }
+
+  .svc-desc {
+    margin: 0.5rem 0 0;
+    color: $theme-white;
+    font-weight: 400;
+    font-size: clamp(1.6rem, 0.8vw + 0.5rem, 1.6rem);
+    line-height: 1.5;
+    letter-spacing: -0.05em;
+
+    @media (min-width: 1300px) {
+      font-size: 1.6rem;
+      line-height: 1.5;
+    }
+  }
+
+  .overlay {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 2.5rem;
+    z-index: 2;
+    max-width: 85%;
+    transition: transform 0.5s ease;
+
+    @media (min-width: $md) {
+      bottom: 3rem;
+      left: 3rem;
+    }
+
+    @media (min-width: $lg) {
+      bottom: 5rem;
+      left: 4rem;
+      max-width: 75%;
+    }
+
+    @media (min-width: 1300px) {
+      bottom: 6.4rem;
+      left: 5.4rem;
+      max-width: 62%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card {
+    will-change: auto;
+
+    .overlay {
+      transition: none;
+    }
+  }
+}

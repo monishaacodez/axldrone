@@ -1,0 +1,561 @@
+@use "../../../styles/variables" as *;
+@mixin country-pulse-active {
+  /* Steady orange country fill + gentle breathe */
+  .country-bg-fill {
+    opacity: 0.58;
+    transform: scale(1);
+    animation: countryBgFillBreath 2.4s ease-in-out infinite;
+  }
+
+  /* Auto fill waves — orange spreads from hub across country */
+  .country-fill-pulse--1 {
+    animation: countryAutoFillPulse 2.4s ease-out infinite;
+  }
+
+  .country-fill-pulse--2 {
+    animation: countryAutoFillPulse 2.4s ease-out infinite;
+    animation-delay: 1.2s;
+  }
+}
+
+.global-presence-map {
+  position: relative;
+  overflow: hidden;
+  background: $theme-white;
+  padding: 5rem 0 3rem;
+
+  @media screen and (min-width: 991px) {
+    padding: 14rem 0 5rem;
+  }
+
+  .global-presence-map__heading {
+    padding-bottom: 3rem;
+
+    @media screen and (min-width: 991px) {
+      padding-bottom: 4.5rem;
+    }
+  }
+
+  &__map-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 74.4rem;
+    margin: 0 auto 3rem;
+    overflow: visible;
+    padding-top: 1rem;
+
+    @media screen and (min-width: 991px) {
+      margin-bottom: 4rem;
+      padding-top: 2.5rem;
+    }
+  }
+
+  &__map-stage {
+    position: relative;
+    width: 100%;
+    overflow: visible;
+
+    &.has-popup-open::before {
+      @media screen and (max-width: 990px) {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        background: rgba($secondary-color, 0.06);
+        pointer-events: none;
+      }
+    }
+
+    /* Country fill pulse — driven by data-active-country (no JS class toggling) */
+    @each $code in ("in", "us", "au") {
+      &[data-active-country="#{$code}"]
+        .interactive-region[data-country="#{$code}"] {
+        @include country-pulse-active;
+      }
+    }
+  }
+
+  /* =========================
+     SVG MAP
+  ========================= */
+
+  &__svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Masked country shapes (#in / #us) */
+  .interactive-region {
+    pointer-events: visiblePainted;
+    outline: none;
+
+    .country-bg-fill {
+      opacity: 0;
+      transform: scale(1);
+      transform-box: fill-box;
+      transform-origin: center;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .country-fill-pulse {
+      opacity: 0;
+      transform: scale(0.08);
+      transform-box: fill-box;
+      transform-origin: center;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  /* =========================
+     MAP PIN
+  ========================= */
+
+  &__pin {
+    position: absolute;
+    z-index: 3;
+    transform: translate(-50%, -50%);
+    width: 4rem;
+    height: 4rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+
+  }
+
+  @each $code in ("in", "us", "au") {
+    &__map-stage[data-active-country="#{$code}"]
+      .presence-pin[data-country="#{$code}"] {
+      z-index: 1;
+    }
+  }
+
+  &__pin.is-active {
+    z-index: 3;
+  }
+
+  &__pin-marker {
+    position: relative;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  &__pin-dot {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    border-radius: 50%;
+    background: #f75506;
+    border: 0.2rem solid #ffffff;
+    box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.14);
+    transition: box-shadow 0.25s ease;
+    pointer-events: none;
+  }
+
+  &__pin-badge {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
+    color: #ffffff;
+    pointer-events: none;
+  }
+
+  &__pin.is-active &__pin-dot,
+  &__pin:hover &__pin-dot,
+  &__pin:focus-visible &__pin-dot {
+    box-shadow: 0 0.3rem 0.8rem rgba(0, 0, 0, 0.22);
+  }
+
+  &__pin:focus-visible {
+    outline: 2px solid #f75506;
+    outline-offset: 4px;
+    border-radius: 50%;
+  }
+
+  @keyframes countryBgFillBreath {
+    0%,
+    100% {
+      opacity: 0.48;
+    }
+
+    50% {
+      opacity: 0.62;
+    }
+  }
+
+  @keyframes countryAutoFillPulse {
+    0% {
+      transform: scale(0.08);
+      opacity: 0.55;
+    }
+
+    70% {
+      opacity: 0.3;
+    }
+
+    100% {
+      transform: scale(1.08);
+      opacity: 0;
+    }
+  }
+
+  /* =========================
+     LOCATION POPUP (from GlobalPresenceMapold)
+  ========================= */
+
+  &__popup {
+    position: absolute;
+    // z-index: 20;
+    z-index: 4;
+    top: var(--popup-top);
+    left: var(--popup-left);
+    width: min(35rem, calc(100% - 2rem));
+    max-width: 35rem;
+    pointer-events: auto;
+    animation: global-presence-popup-in-desktop 0.45s
+      cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    &.is-single,
+    &.is-multiple {
+      width: min(37rem, calc(100% - 2rem));
+      max-width: 37rem;
+    }
+
+    @media screen and (max-width: 990px) {
+      top: 50% !important;
+      left: 50% !important;
+      right: auto;
+      bottom: auto;
+      width: min(35rem, calc(100% - 3.2rem)) !important;
+      max-width: 32rem !important;
+      transform: translate(-50%, -50%);
+      animation: global-presence-popup-in-mobile 0.4s
+        cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  }
+
+  &__popup-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    z-index: 2;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1.6rem;
+      height: 0.2rem;
+      background: $primary-color;
+      transform-origin: center;
+    }
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    &::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+    &:hover::before,
+    &:hover::after {
+      background: $theme-orange;
+    }
+  }
+
+  &__popup-list {
+    overflow: visible;
+    background: $theme-white;
+    border: 1px solid #ebebeb;
+    border-radius: 0.4rem;
+    box-shadow: 0 1.2rem 3.2rem rgba(0, 0, 0, 0.08);
+  }
+
+  &__popup.is-multiple &__popup-list {
+    @media screen and (max-width: 990px) {
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
+  &__popup-card {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    column-gap: 1.2rem;
+    row-gap: 0.8rem;
+    align-items: center;
+    padding: 2rem 2.4rem 2rem 2rem;
+
+    @media screen and (min-width: 680px) {
+      row-gap: 1rem;
+      padding: 2.2rem 2.8rem 2.2rem 2.4rem;
+    }
+
+    @media screen and (max-width: 990px) {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      padding: 1.8rem 1.6rem 1.8rem 1.4rem;
+      row-gap: 0.6rem;
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid #ebebeb;
+    }
+
+    @for $i from 2 through 6 {
+      &:nth-child(#{$i}) .global-presence-map__popup-icon {
+        animation-delay: #{($i - 1) * 0.08}s;
+      }
+
+      &:nth-child(#{$i}) .global-presence-map__popup-pin-img {
+        animation-delay: #{0.1 + ($i - 1) * 0.1}s;
+      }
+    }
+  }
+
+  &__popup-card-header {
+    display: contents;
+  }
+
+  &__popup-icon {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: rgba($theme-orange, 0.12);
+    animation: global-presence-popup-icon-bg 0.55s
+      cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    @media screen and (max-width: 990px) {
+      grid-row: 1 / 3;
+      align-self: start;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba($theme-orange, 0.28);
+      animation: global-presence-popup-icon-pulse 2.4s ease-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+  }
+
+  &__popup-pin-img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 2rem;
+    height: auto;
+    transform-origin: center bottom;
+    animation: global-presence-popup-pin-drop 0.75s
+      cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.1s;
+  }
+
+  &__popup-card-title {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    min-width: 0;
+    text-align: left;
+    font-size: clamp(1.6rem, 1.4vw, 1.8rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    color: $secondary-color;
+  }
+
+  &__popup-actions {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    position: relative;
+    z-index: 2;
+
+    .common-btn-blk {
+      margin: 0;
+    }
+
+    .primary-action-link {
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-weight: 600;
+      font-size: clamp(1.4rem, 1.2vw, 1.6rem);
+    }
+
+    @media screen and (max-width: 990px) {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: start;
+    }
+
+    @media screen and (max-width: 480px) {
+      .primary-action-link {
+        white-space: normal;
+      }
+    }
+  }
+
+  &__popup-card-desc {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+    width: 100%;
+    text-align: left;
+    justify-self: start;
+    font-size: clamp(1.6rem, 1.2vw, 1.8rem);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.05em;
+    color: $primary-color;
+
+    @media screen and (max-width: 990px) {
+      grid-row: 3;
+    }
+  }
+
+  @keyframes global-presence-popup-in-desktop {
+    0% {
+      opacity: 0;
+      transform: translateY(0.8rem);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes global-presence-popup-in-mobile {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% + 1.2rem));
+    }
+
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  @keyframes global-presence-popup-icon-bg {
+    0% {
+      opacity: 0;
+      transform: scale(0.65);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes global-presence-popup-pin-drop {
+    0% {
+      opacity: 0;
+      transform: translateY(-0.8rem) scale(0.88);
+    }
+
+    55% {
+      opacity: 1;
+      transform: translateY(0.12rem) scale(1.05);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes global-presence-popup-icon-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.45;
+    }
+
+    70% {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+
+    100% {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+  }
+
+  /* =========================
+     RESPONSIVE
+  ========================= */
+
+  @media (max-width: 767px) {
+    &__pin {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+  }
+
+  /* =========================
+     REDUCED MOTION
+  ========================= */
+
+  @media (prefers-reduced-motion: reduce) {
+    &__map-stage[data-active-country] .interactive-region[data-country] {
+      .country-bg-fill {
+        animation: none !important;
+        opacity: 0.55;
+        transform: scale(1);
+      }
+
+      .country-fill-pulse {
+        animation: none !important;
+        opacity: 0 !important;
+      }
+    }
+
+    &__popup-list,
+    &__popup-icon,
+    &__popup-icon::after,
+    &__popup-pin-img,
+    &__popup {
+      animation: none;
+      transform: none;
+
+      @media screen and (max-width: 990px) {
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+}

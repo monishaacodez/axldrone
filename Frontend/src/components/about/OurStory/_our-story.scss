@@ -1,0 +1,187 @@
+@use "../../../styles/variables" as *;
+
+.our-story {
+  background: $theme-white;
+  color: $secondary-color;
+  padding: 2.5rem 0 5rem 0;
+
+  @media screen and (min-width: 991px) {
+    padding: 7rem 0 14rem;
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-bottom: 5rem;
+
+    @media screen and (min-width: 991px) {
+      grid-template-columns: minmax(0, 1fr) 618px;
+      gap: 4rem ;
+      align-items: start;
+      margin-bottom: 5rem;
+    }
+    @media screen and (min-width: 1200px) {
+      gap: 4rem 7.5rem;
+      margin-bottom: 7rem;
+    }
+  }
+
+  &__label {
+    margin: 0 0 1.6rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: $theme-orange;
+    font-size: clamp(1.6rem, 1vw, 1.8rem);
+    line-height: 1.5;
+    @media screen and (min-width: 1300px) {
+      line-height: 2.2rem;
+      font-size: 1.8rem;
+    }
+  }
+
+  &__top-left {
+    .split-reveal-sec.our-story-split-reveal {
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      overflow: visible;
+      position: static;
+      z-index: auto;
+      max-width: 100%;
+      @media screen and (min-width: 1200px) {
+        max-width: 90%;
+      }
+      .container {
+        padding: 0;
+        max-width: none;
+      }
+
+      .split-reveal-block {
+        max-width: none;
+      }
+
+      .split-text {
+        margin: 0;
+        font-size: clamp(2.4rem, 3.6vw, 4.8rem);
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.05em;
+        color: $secondary-color;
+        text-align: left;
+
+        @media screen and (min-width: 1300px) {
+          font-size: 4.8rem;
+          line-height: 127%;
+        }
+
+        .highlight {
+          color: $theme-orange;
+        }
+      }
+    }
+  }
+
+  &__top-right {
+    @media screen and (min-width: 991px) {
+      max-width: 580px;
+    }
+  }
+
+  &__intro {
+    margin: 0;
+    font-weight: 400;
+    font-size: clamp(1.6rem, 1vw, 1.8rem);
+    color: $primary-color;
+    line-height: 1.5;
+    letter-spacing: -0.05em;
+
+    @media screen and (min-width: 1300px) {
+      line-height: 160%;
+      font-size: 1.8rem;
+    }
+  }
+
+  &__bottom {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: start;
+
+    @media screen and (min-width: 991px) {
+      // grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) 618px;
+      gap: 4rem;
+    }
+    @media screen and (min-width: 1200px) {
+      gap: 4rem 7.5rem;
+    }
+    
+  }
+
+  &__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 532 / 437;
+    overflow: hidden;
+
+    @media screen and (min-width: 991px) {
+      max-width: 532px;
+    }
+
+    @media (hover: hover) {
+      &:hover .our-story__image {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  &__image {
+    object-fit: cover;
+    object-position: center top;
+    transform: scale(1) translateZ(0);
+    backface-visibility: hidden;
+    transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+
+  &__bottom-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    justify-content: center;
+    @media screen and (min-width: 991px) {
+      gap: 4rem;
+      max-width: 580px;
+    }
+    @media screen and (min-width: 1200px) {
+      gap: 5.2rem;
+    }
+  }
+
+  &__paragraph {
+    margin: 0;
+    font-weight: 400;
+    font-size: clamp(1.6rem, 1vw, 1.8rem);
+    color: $primary-color;
+    line-height: 1.5;
+    letter-spacing: -0.05em;
+
+    @media screen and (min-width: 1300px) {
+      line-height: 160%;
+      font-size: 1.8rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .our-story__paragraph {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .our-story__image {
+    transition: none;
+    transform: none !important;
+  }
+}

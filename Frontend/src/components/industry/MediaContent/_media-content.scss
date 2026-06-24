@@ -1,0 +1,103 @@
+@use "../../../styles/variables" as *;
+.mediaContent {
+    background: $theme-blue;
+    padding: 5rem 0 5rem;
+    @media screen and (min-width: 991px) {
+      padding: 14rem 0 14rem;
+    }
+    .mediaContentWrapper {
+      display: flex;
+    //   align-items: center;
+      gap: 12rem;
+  
+      &.reverse {
+        flex-direction: row-reverse;
+      }
+  
+      @media (max-width: 1180px) {
+        gap: 7rem;
+      }
+      @media (max-width: 991px) {
+        flex-direction: column;
+        gap: 5rem;
+        &.reverse {
+          flex-direction: column;
+        }
+      }
+    }
+  
+    .mediaBlock {
+      flex: 1;
+  
+      .mediaImage {
+        width: 100%;
+        height: 650px;
+        object-fit: cover;
+        display: block;
+        object-position: top;
+        @media (max-width: 767px) {
+          height: 420px;
+        }
+        @media (max-width: 680px) {
+          height: 350px;
+        }
+      }
+    }
+  
+    .contentBlock {
+      flex: 1;
+      max-width: 560px;
+
+      .split-reveal-sec.nobg-split-reveal {
+        padding: 0;
+        margin-bottom: 1.8rem;
+        background: transparent;
+         @media screen and (min-width: 768px) {
+            margin-bottom: 3.8rem;
+        }
+        .container{
+            padding: 0;
+            max-width: 59rem;
+        }
+        .split-text {
+            color: #030303;
+
+            .char {
+                color: #030303;
+
+                &.highlight {
+                    color: $theme-orange;
+                }
+            }
+
+            .highlight {
+                color: $theme-orange;
+            }
+        }
+      }
+
+      .mediaContent__description {
+        margin-bottom: 4.7rem;
+
+        .text-body-lg {
+          margin: 0;
+          font-size: clamp(1.6rem, 1vw, 1.8rem);
+          color: $primary-color;
+          line-height: 1.5;
+          letter-spacing: -0.05em;
+          @media screen and (min-width: 1300px) {
+            line-height: 160%;
+            font-size: 1.8rem;
+          }
+
+          & + .text-body-lg {
+            margin-top: 1.6rem;
+          }
+        }
+      }
+  
+      .mediaContent__actions {
+        margin-top: 0;
+      }
+    }
+  }

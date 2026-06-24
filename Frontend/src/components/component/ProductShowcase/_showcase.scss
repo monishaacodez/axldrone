@@ -1,0 +1,193 @@
+@use "../../../styles/variables" as *;
+
+.product-showcase-section__after-split {
+  width: 100%;
+}
+
+.product__showcase {
+  // padding-bottom: 5.2rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 15.15%, #F0F5F9 78.72%);
+  padding: 2.5rem 0 0;
+
+  @media screen and (min-width: 991px) {
+    padding: 7rem 0 0 0;
+  }
+
+  &.dark-product-showcase {
+    background: $secondary-color;
+
+    .product__showcase-watermark {
+      color: rgba($theme-white, 0.06);
+    }
+
+    .view360-hint--activate {
+
+      &:hover,
+      &:focus-visible {
+        color: $theme-white;
+        outline: none;
+      }
+
+      &:focus-visible {
+        // text-underline-offset: 0.25em;
+      }
+    }
+  }
+  &.no-product-showcase {
+    padding: 2rem 0 0 0;
+    .product__showcase-watermark{
+      line-height: 1;
+      @media screen and (min-width: 1300px) {
+        line-height: 0.5;
+      }
+    }
+  }
+  &.product__showcase--no-360{
+    padding:0;
+  }
+  &.product__showcase--static{
+    .product__showcase-static{
+    padding-bottom:3rem;
+  }
+  }
+   /* strapi extra style */
+
+  .product__showcase-frame {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Room for oversized watermark below the 360 block (absolute; out of flow) */
+    padding-bottom: clamp(8rem, 14vw, 15rem);
+  }
+
+  &--with-intro {
+    .product__showcase-intro {
+      max-width: 72rem;
+      margin-bottom: clamp(2rem, 4vw, 3.6rem);
+    }
+
+    .product__showcase-intro__title {
+      margin: 0 0 1.6rem;
+      font-family: var(--font-primary);
+      font-size: clamp(2.8rem, 4vw, 4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: $secondary-color;
+    }
+
+    .product__showcase-intro__description {
+      margin: 0;
+      max-width: 68rem;
+      font-family: var(--font-primary);
+      font-size: clamp(1.6rem, 1.6vw, 1.8rem);
+      font-weight: 400;
+      line-height: 1.5;
+      color: $primary-color;
+      letter-spacing: -0.03em;
+    }
+  }
+
+  &--static {
+    .product__showcase-static {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 90rem);
+      margin: 0 auto;
+      line-height: 0;
+    }
+
+    .product__showcase-static__image {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+
+  &--watermark-outside {
+    position: relative;
+    overflow: hidden;
+
+    .product__showcase-frame {
+      position: relative;
+      padding-bottom: clamp(2rem, 4vw, 4rem);
+    }
+
+    .product__showcase-watermark-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      width: 100%;
+      height: clamp(7rem, 11vw, 13rem);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .product__showcase-watermark {
+      bottom: 0;
+      width: max-content;
+      max-width: none;
+    }
+  }
+
+  &.support-product-showcase.product__showcase--custom-media {
+    .product__showcase-frame {
+      padding-bottom: clamp(10rem, 14vw, 15rem);
+    }
+
+    .product__showcase-custom-media {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+  }
+  /* strapi extra style */
+
+  .product__showcase-watermark {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: 0;
+    /* Horizontal centering is driven by GSAP `xPercent: -50` so scrub `x` does not override translateX(-50%). */
+    font-size: clamp(3.5rem, 16vw, 21rem);
+    font-weight: 600;
+    line-height: 1;
+    color: rgba($secondary-color, 0.05);
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+    // text-transform: uppercase;
+
+    @media screen and (min-width: 680px) {
+      font-size: clamp(5rem, 13vw, 21rem);
+    }
+
+    @media screen and (min-width: 991px) {
+      font-size: clamp(8rem, 11vw, 21rem);
+    }
+
+    @media screen and (min-width: 1300px) {
+      font-size: 21rem;
+      line-height: 0.5;
+      // line-height: 1;
+    }
+  }
+
+}
+
+.support-detail-page .product__showcase{
+    padding-top: 6rem;
+  @media screen and (min-width: 680px) {
+     padding-top: 8rem;
+  }
+  @media screen and (min-width: 991px) {
+     padding-top: 11.5rem;
+  }
+
+}

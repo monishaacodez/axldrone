@@ -1,0 +1,263 @@
+@use "../../../styles/variables" as *;
+
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 640px;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  @media screen and (min-width: 680px) {
+  height: 700px;
+  }
+  @media screen and (min-width: 991px) {
+    height: 800px;
+  }
+  @media screen and (min-width: 1200px) {
+    height: 945px;
+  }
+
+  &.parallax-active .hero-video video,
+  &.parallax-active .hero-video iframe {
+    will-change: transform;
+  }
+
+  &.parallax-active .hero-video-block {
+    will-change: transform;
+  }
+
+  .swiper{
+    width: 100%;
+    height: 100%;
+    .swiper-slide {
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      z-index: 0;
+      .hero-content {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+        backface-visibility: hidden;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+      &.swiper-slide-active{
+          opacity: 1;
+          z-index: 2;
+          .hero-content {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+          }
+      }
+    }
+  }
+ 
+  .hero-video-block{
+      height: 100%;
+       ::-moz-selection,::selection {
+    background:transparent;
+  }
+    .hero-video {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden; 
+      video,
+      .hero-image,
+      iframe {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 100vw;
+          height: 56.25vw; 
+          min-height: 640px;
+          height: 100vh;
+          min-width: 1680px;
+          object-fit: cover; 
+          border: none;
+          transform-origin: center;
+          object-position: center;
+          backface-visibility: hidden;
+          transform-style: preserve-3d;
+          @media screen and (min-width: 680px) {
+          min-height: 700px;
+          }
+          @media screen and (min-width: 991px) {
+            min-height: 800px;
+          }
+          @media screen and (min-width: 1200px) {
+            min-height: 945px;
+          }
+      }
+      &::before{
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+        //   background: linear-gradient(
+        //   180deg,
+        //   rgba(57, 169, 255, 0.4) 0%,  /* #39A9FF at 40% */
+        //   rgba(57, 169, 255, 0) 100%   /* transparent */
+        // );
+        background: linear-gradient(rgba(73, 155, 217, 0.141) 0%, rgba(7, 59, 99, 0.769) 100%);
+        z-index: 1; // Ensure it sits above the video but below the content
+      }
+    }
+  }
+  .hero-content {
+      position: absolute;
+      // left: 5%;
+      bottom: 7rem;
+      z-index: 2;
+      max-width: 80%;
+      @media screen and (min-width: 680px) {
+       max-width: 70%;
+       bottom: 15rem;
+      }
+      @media screen and (min-width: 991px) {
+       max-width: 50%;
+       }
+    .hero-title {
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: $theme-white;
+        font-size: clamp(4.5rem, 4vw, 10.3rem);
+        line-height: 1.08;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2; // max 2 lines
+        -webkit-box-orient: vertical;
+
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        @media screen and (min-width: 991px) {
+          line-height: 1.08;
+          margin-bottom: 1.7rem;
+        }
+
+        @media screen and (min-width: 1300px) {
+          font-size: 10.3rem;
+          line-height: 1.1;
+        }
+    }
+    .hero-desc{
+      font-size: clamp(1.8rem, 1vw + 1.2rem, 2rem);
+      line-height: 140%;
+      // color: $secondary-color;
+      color: rgba($theme-white, 0.6);
+      font-weight: 500;
+      max-width: 500px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      @media screen and (min-width: 1300px) {
+        font-size: 2rem;
+        line-height: 120%;
+        -webkit-line-clamp: 3;
+      }
+    }
+  }
+  .hero-cta {
+      margin-top: 2.1rem;
+      display: flex;
+      gap:1rem;
+      // flex-direction: column;
+      // flex-direction: column;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      // @media screen and (min-width: 375px) {
+      //   flex-direction: row;
+      //   flex-wrap: nowrap;
+      //  }
+       @media screen and (min-width: 680px) {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        margin-top: 4.2rem;
+       }
+      .primary-border-btn{
+        span{
+          min-height: 5.4rem;
+        }
+      }
+      .primary-filled-btn{
+        span{
+          min-height: 5.4rem;
+        }
+      }
+      .primary-border-btn.white-border{
+        span{
+          padding: 1.1rem 1.1rem;
+          @media screen and (min-width: 680px) {
+            padding: 1.5rem 1.7rem;
+           }
+        }
+      }
+
+      .primary-filled-btn.white-filled-arrow span{
+        padding: 1.1rem 3.5rem 1.1rem 1.1rem !important;
+        @media screen and (min-width: 680px) {
+          padding: 1.5rem 4.7rem 1.5rem 1.7rem !important;
+         }
+      }
+      .primary-filled-btn.white-filled-arrow span:after{
+        right: 1.1rem !important;
+        @media screen and (min-width: 680px) {
+          right: 1.7rem !important;
+         }
+      }
+  }
+  .swiper-controller{
+    display: none;
+    @media (min-width: 680px) {
+      position: absolute;
+      bottom: 15rem;
+      right: 0;
+      display: flex;
+    }
+    @media (min-width: 991px) {
+      right: 0;
+    }
+     @media (min-width: 1200px) {
+      right: auto;
+    }
+    .swiper-button-next,.swiper-button-prev {
+      border: none;
+    }
+    .swiper-button-prev:after{
+      filter: brightness(0) invert(1); 
+    }
+    .swiper-button-next:after{
+      filter: brightness(0) invert(1); 
+    }
+  }
+  .swiper-pagination {
+    position: absolute;
+    bottom: 3.2rem;
+    left: 2rem;
+    display: flex;
+     @media (min-width: 680px) {
+      display: none;
+    }
+    .swiper-pagination-bullet{
+        background: #FFFFFF80!important;
+        width: 0.6rem;
+        height: 0.6rem;
+        margin: 0 2.5px!important;
+        border-radius: 6.4rem;
+        &.swiper-pagination-bullet-active{
+            background: $theme-white!important;
+        }
+    }
+}
+}

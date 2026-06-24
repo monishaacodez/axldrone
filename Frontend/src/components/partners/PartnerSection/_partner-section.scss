@@ -1,0 +1,30 @@
+@use "../../../styles/variables" as *;
+
+.partner-section {
+  padding: 4.5rem 0 4.5rem;
+  background: $theme-white;
+ 
+  &:not(:last-child) {
+    border-bottom: 1px solid #D9DADD;
+  }
+  &:last-child {
+    padding-bottom: 5rem;
+    @media screen and (min-width: $lg) {
+      padding-bottom: 14rem;
+    }
+  }
+
+
+  @media screen and (min-width: $lg) {
+    padding: 7rem 0 7rem;
+  }
+
+  .partner-intro + .partner-logo-grid {
+    margin-top: 3rem;
+
+    @media screen and (min-width: $lg) {
+      margin-top: 5.2rem;
+    }
+  }
+}
+

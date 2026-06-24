@@ -1,0 +1,100 @@
+@use "../../../styles/variables" as *;
+
+.content-detail-gallery {
+  padding: 0 0 6rem;
+  background: $theme-white;
+
+  @media screen and (min-width: 991px) {
+    padding: 0 0 10rem;
+  }
+
+  &__layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+
+    @media screen and (min-width: 991px) {
+      gap: 2rem;
+    }
+  }
+
+  &__cell {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    background: $theme-grey;
+    isolation: isolate;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover .content-detail-gallery__image {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  &__main {
+    aspect-ratio: 16 / 9;
+  }
+
+  &__thumbs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+
+    @media screen and (min-width: 991px) {
+      gap: 2rem;
+    }
+
+    // 1 thumb — full width below main
+    &[data-thumb-count="1"] {
+      grid-template-columns: 1fr;
+
+      .content-detail-gallery__thumb {
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    // 2 thumbs — side by side (default)
+    &[data-thumb-count="2"] {
+      grid-template-columns: 1fr;
+      @media screen and (min-width: 680px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    // 3 thumbs — three columns; mobile: 2 + 1 full width
+    &[data-thumb-count="3"] {
+      grid-template-columns: 1fr;
+      @media screen and (min-width: 680px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+     
+    }
+
+    // 4+ thumbs — 2×2 grid (extra items wrap to new rows)
+    &[data-thumb-count="4"],
+    &[data-thumb-count="5"],
+    &[data-thumb-count="6"],
+    &[data-thumb-count="7"],
+    &[data-thumb-count="8"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      @media screen and (min-width: 680px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+
+  &__thumb {
+    // aspect-ratio: 16 / 9;
+    aspect-ratio: 1 / 1;
+    @media screen and (min-width: 680px) {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  &__image {
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s ease;
+  }
+}

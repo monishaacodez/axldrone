@@ -1,0 +1,37 @@
+@use "../../../styles/variables" as *;
+
+.support-grid {
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media screen and (min-width: $md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media screen and (min-width: $xl) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+  }
+
+  &__item {
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  &--empty {
+    padding: 4rem 0 6rem;
+  }
+
+  &__empty {
+    font-size: 1.6rem;
+    color: $primary-color;
+    text-align: center;
+  }
+}

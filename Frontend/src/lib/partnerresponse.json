@@ -1,0 +1,701 @@
+{
+    "data": [
+      {
+        "id": 10,
+        "documentId": "ofr9e2v8dr3m0i9xnz7cjmki",
+        "bannerTitle": "Our Partners",
+        "bannerDescription": "Discover advanced drone systems built for real-world challenges, combining intelligent automation, rugged design.",
+        "bannerImageAlt": "banner image",
+        "createdAt": "2026-05-29T10:04:39.057Z",
+        "updatedAt": "2026-05-29T10:04:39.057Z",
+        "publishedAt": "2026-05-29T10:04:39.159Z",
+        "bannerImage": {
+          "id": 333,
+          "documentId": "hxb78bcubptz9qzre7wq0cbd",
+          "name": "Rectangle 161124978 (2).jpg",
+          "alternativeText": null,
+          "caption": null,
+          "focalPoint": null,
+          "width": 793,
+          "height": 480,
+          "formats": {
+            "small": {
+              "ext": ".jpg",
+              "url": "/uploads/small_Rectangle_161124978_2_8248492cac.jpg",
+              "hash": "small_Rectangle_161124978_2_8248492cac",
+              "mime": "image/jpeg",
+              "name": "small_Rectangle 161124978 (2).jpg",
+              "path": null,
+              "size": 30.05,
+              "width": 500,
+              "height": 303,
+              "sizeInBytes": 30045
+            },
+            "medium": {
+              "ext": ".jpg",
+              "url": "/uploads/medium_Rectangle_161124978_2_8248492cac.jpg",
+              "hash": "medium_Rectangle_161124978_2_8248492cac",
+              "mime": "image/jpeg",
+              "name": "medium_Rectangle 161124978 (2).jpg",
+              "path": null,
+              "size": 58.14,
+              "width": 750,
+              "height": 454,
+              "sizeInBytes": 58138
+            },
+            "thumbnail": {
+              "ext": ".jpg",
+              "url": "/uploads/thumbnail_Rectangle_161124978_2_8248492cac.jpg",
+              "hash": "thumbnail_Rectangle_161124978_2_8248492cac",
+              "mime": "image/jpeg",
+              "name": "thumbnail_Rectangle 161124978 (2).jpg",
+              "path": null,
+              "size": 9.95,
+              "width": 245,
+              "height": 148,
+              "sizeInBytes": 9946
+            }
+          },
+          "hash": "Rectangle_161124978_2_8248492cac",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "size": 64.39,
+          "url": "/uploads/Rectangle_161124978_2_8248492cac.jpg",
+          "previewUrl": null,
+          "provider": "local",
+          "provider_metadata": null,
+          "createdAt": "2026-05-19T09:05:57.539Z",
+          "updatedAt": "2026-05-26T06:22:19.644Z",
+          "publishedAt": "2026-05-19T09:05:57.540Z"
+        },
+        "Blocks": [
+          {
+            "__component": "product.pdb-section",
+            "id": 6,
+            "variants": [
+              {
+                "id": 7,
+                "slug": "partners",
+                "label": "Technology & Academic Alliances",
+                "Blocks": [
+                  {
+                    "__component": "partner.partner-section",
+                    "id": 5,
+                    "title": "Academic",
+                    "description": "Collaborating with leading universities, research centers, and training institutions to advance drone education, foster innovation-driven research, and empower the next generation of aerospace and unmanned technology professionals.",
+                    "imageAlt": null,
+                    "image": null,
+                    "logos": [
+                      {
+                        "id": 18,
+                        "logoAlt": "fsdf",
+                        "logo": {
+                          "id": 348,
+                          "documentId": "p8fjq4725q7dt8mqnsro946e",
+                          "name": "logo1.svg",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 225,
+                          "height": 31,
+                          "formats": null,
+                          "hash": "logo1_b5e0bf0ca9",
+                          "ext": ".svg",
+                          "mime": "image/svg+xml",
+                          "size": 18.32,
+                          "url": "/uploads/logo1_b5e0bf0ca9.svg",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-29T09:15:17.808Z",
+                          "updatedAt": "2026-05-29T09:15:17.808Z",
+                          "publishedAt": "2026-05-29T09:15:17.808Z"
+                        }
+                      },
+                      {
+                        "id": 19,
+                        "logoAlt": "asdasd",
+                        "logo": {
+                          "id": 348,
+                          "documentId": "p8fjq4725q7dt8mqnsro946e",
+                          "name": "logo1.svg",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 225,
+                          "height": 31,
+                          "formats": null,
+                          "hash": "logo1_b5e0bf0ca9",
+                          "ext": ".svg",
+                          "mime": "image/svg+xml",
+                          "size": 18.32,
+                          "url": "/uploads/logo1_b5e0bf0ca9.svg",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-29T09:15:17.808Z",
+                          "updatedAt": "2026-05-29T09:15:17.808Z",
+                          "publishedAt": "2026-05-29T09:15:17.808Z"
+                        }
+                      },
+                      {
+                        "id": 20,
+                        "logoAlt": "dasdas",
+                        "logo": {
+                          "id": 292,
+                          "documentId": "g8bp6mwzn5rt4ro73ebe5v6v",
+                          "name": "Frame (2).svg",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 58,
+                          "height": 58,
+                          "formats": null,
+                          "hash": "Frame_2_4b8ba7952b",
+                          "ext": ".svg",
+                          "mime": "image/svg+xml",
+                          "size": 4.93,
+                          "url": "/uploads/Frame_2_4b8ba7952b.svg",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-19T05:42:11.843Z",
+                          "updatedAt": "2026-05-21T06:14:25.723Z",
+                          "publishedAt": "2026-05-19T05:42:11.843Z"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "__component": "partner.partner-section",
+                    "id": 6,
+                    "title": "Technology",
+                    "description": "Partnering with industry leaders and technology pioneers to build smarter, safer, and more capable drone ecosystems.",
+                    "imageAlt": null,
+                    "image": null,
+                    "logos": [
+                      {
+                        "id": 21,
+                        "logoAlt": "sadfas",
+                        "logo": {
+                          "id": 348,
+                          "documentId": "p8fjq4725q7dt8mqnsro946e",
+                          "name": "logo1.svg",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 225,
+                          "height": 31,
+                          "formats": null,
+                          "hash": "logo1_b5e0bf0ca9",
+                          "ext": ".svg",
+                          "mime": "image/svg+xml",
+                          "size": 18.32,
+                          "url": "/uploads/logo1_b5e0bf0ca9.svg",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-29T09:15:17.808Z",
+                          "updatedAt": "2026-05-29T09:15:17.808Z",
+                          "publishedAt": "2026-05-29T09:15:17.808Z"
+                        }
+                      },
+                      {
+                        "id": 22,
+                        "logoAlt": "dasd",
+                        "logo": {
+                          "id": 329,
+                          "documentId": "ic0wpvaxe3iersm80wtnmh86",
+                          "name": "Frame (16).svg",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 58,
+                          "height": 58,
+                          "formats": null,
+                          "hash": "Frame_16_bf5dd17818",
+                          "ext": ".svg",
+                          "mime": "image/svg+xml",
+                          "size": 7.21,
+                          "url": "/uploads/Frame_16_bf5dd17818.svg",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-19T09:00:48.888Z",
+                          "updatedAt": "2026-05-20T12:04:50.281Z",
+                          "publishedAt": "2026-05-19T09:00:48.888Z"
+                        }
+                      },
+                      {
+                        "id": 23,
+                        "logoAlt": "dasd",
+                        "logo": {
+                          "id": 292,
+                          "documentId": "g8bp6mwzn5rt4ro73ebe5v6v",
+                          "name": "Frame (2).svg",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 58,
+                          "height": 58,
+                          "formats": null,
+                          "hash": "Frame_2_4b8ba7952b",
+                          "ext": ".svg",
+                          "mime": "image/svg+xml",
+                          "size": 4.93,
+                          "url": "/uploads/Frame_2_4b8ba7952b.svg",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-19T05:42:11.843Z",
+                          "updatedAt": "2026-05-21T06:14:25.723Z",
+                          "publishedAt": "2026-05-19T05:42:11.843Z"
+                        }
+                      },
+                      {
+                        "id": 24,
+                        "logoAlt": "dasdas",
+                        "logo": {
+                          "id": 291,
+                          "documentId": "jtchr6gr0h2u50jv6uybmwpv",
+                          "name": "Frame (2).png",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 58,
+                          "height": 58,
+                          "formats": null,
+                          "hash": "Frame_2_947e4d7dc4",
+                          "ext": ".png",
+                          "mime": "image/png",
+                          "size": 0.47,
+                          "url": "/uploads/Frame_2_947e4d7dc4.png",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-19T05:32:25.860Z",
+                          "updatedAt": "2026-05-19T05:32:25.860Z",
+                          "publishedAt": "2026-05-19T05:32:25.860Z"
+                        }
+                      },
+                      {
+                        "id": 25,
+                        "logoAlt": null,
+                        "logo": {
+                          "id": 290,
+                          "documentId": "ciak6l9dodqdfc7764qfuvim",
+                          "name": "Frame (3).png",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 58,
+                          "height": 58,
+                          "formats": null,
+                          "hash": "Frame_3_b184acb9b0",
+                          "ext": ".png",
+                          "mime": "image/png",
+                          "size": 0.63,
+                          "url": "/uploads/Frame_3_b184acb9b0.png",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-19T05:32:25.786Z",
+                          "updatedAt": "2026-05-19T05:32:25.786Z",
+                          "publishedAt": "2026-05-19T05:32:25.786Z"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": 8,
+                "slug": "resellers",
+                "label": "Resellers",
+                "Blocks": [
+                  {
+                    "__component": "partner.partner-section",
+                    "id": 7,
+                    "title": "axl 30",
+                    "description": "axl30 Drone Kit is a Carbon Fiber FPV Quadcopter Airframe that provides durability and lightweight performance for agile flight.",
+                    "imageAlt": "sadas",
+                    "image": {
+                      "id": 333,
+                      "documentId": "hxb78bcubptz9qzre7wq0cbd",
+                      "name": "Rectangle 161124978 (2).jpg",
+                      "alternativeText": null,
+                      "caption": null,
+                      "focalPoint": null,
+                      "width": 793,
+                      "height": 480,
+                      "formats": {
+                        "small": {
+                          "ext": ".jpg",
+                          "url": "/uploads/small_Rectangle_161124978_2_8248492cac.jpg",
+                          "hash": "small_Rectangle_161124978_2_8248492cac",
+                          "mime": "image/jpeg",
+                          "name": "small_Rectangle 161124978 (2).jpg",
+                          "path": null,
+                          "size": 30.05,
+                          "width": 500,
+                          "height": 303,
+                          "sizeInBytes": 30045
+                        },
+                        "medium": {
+                          "ext": ".jpg",
+                          "url": "/uploads/medium_Rectangle_161124978_2_8248492cac.jpg",
+                          "hash": "medium_Rectangle_161124978_2_8248492cac",
+                          "mime": "image/jpeg",
+                          "name": "medium_Rectangle 161124978 (2).jpg",
+                          "path": null,
+                          "size": 58.14,
+                          "width": 750,
+                          "height": 454,
+                          "sizeInBytes": 58138
+                        },
+                        "thumbnail": {
+                          "ext": ".jpg",
+                          "url": "/uploads/thumbnail_Rectangle_161124978_2_8248492cac.jpg",
+                          "hash": "thumbnail_Rectangle_161124978_2_8248492cac",
+                          "mime": "image/jpeg",
+                          "name": "thumbnail_Rectangle 161124978 (2).jpg",
+                          "path": null,
+                          "size": 9.95,
+                          "width": 245,
+                          "height": 148,
+                          "sizeInBytes": 9946
+                        }
+                      },
+                      "hash": "Rectangle_161124978_2_8248492cac",
+                      "ext": ".jpg",
+                      "mime": "image/jpeg",
+                      "size": 64.39,
+                      "url": "/uploads/Rectangle_161124978_2_8248492cac.jpg",
+                      "previewUrl": null,
+                      "provider": "local",
+                      "provider_metadata": null,
+                      "createdAt": "2026-05-19T09:05:57.539Z",
+                      "updatedAt": "2026-05-26T06:22:19.644Z",
+                      "publishedAt": "2026-05-19T09:05:57.540Z"
+                    },
+                    "logos": [
+                      {
+                        "id": 26,
+                        "logoAlt": "dasd",
+                        "logo": {
+                          "id": 287,
+                          "documentId": "seakw5ohmy2n0aahbb9q61dz",
+                          "name": "Frame (7).svg",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 58,
+                          "height": 58,
+                          "formats": null,
+                          "hash": "Frame_7_c3de005614",
+                          "ext": ".svg",
+                          "mime": "image/svg+xml",
+                          "size": 1.47,
+                          "url": "/uploads/Frame_7_c3de005614.svg",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-19T05:32:25.737Z",
+                          "updatedAt": "2026-05-19T05:32:53.183Z",
+                          "publishedAt": "2026-05-19T05:32:25.737Z"
+                        }
+                      },
+                      {
+                        "id": 27,
+                        "logoAlt": "dasd",
+                        "logo": {
+                          "id": 288,
+                          "documentId": "in3lnts5u8mrmz28zhtef6u7",
+                          "name": "Frame (4).svg",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 58,
+                          "height": 58,
+                          "formats": null,
+                          "hash": "Frame_4_e7cc199e86",
+                          "ext": ".svg",
+                          "mime": "image/svg+xml",
+                          "size": 2.67,
+                          "url": "/uploads/Frame_4_e7cc199e86.svg",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-19T05:32:25.747Z",
+                          "updatedAt": "2026-05-19T05:32:25.747Z",
+                          "publishedAt": "2026-05-19T05:32:25.747Z"
+                        }
+                      },
+                      {
+                        "id": 28,
+                        "logoAlt": "dasda",
+                        "logo": {
+                          "id": 329,
+                          "documentId": "ic0wpvaxe3iersm80wtnmh86",
+                          "name": "Frame (16).svg",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 58,
+                          "height": 58,
+                          "formats": null,
+                          "hash": "Frame_16_bf5dd17818",
+                          "ext": ".svg",
+                          "mime": "image/svg+xml",
+                          "size": 7.21,
+                          "url": "/uploads/Frame_16_bf5dd17818.svg",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-19T09:00:48.888Z",
+                          "updatedAt": "2026-05-20T12:04:50.281Z",
+                          "publishedAt": "2026-05-19T09:00:48.888Z"
+                        }
+                      },
+                      {
+                        "id": 29,
+                        "logoAlt": "asdasd",
+                        "logo": {
+                          "id": 292,
+                          "documentId": "g8bp6mwzn5rt4ro73ebe5v6v",
+                          "name": "Frame (2).svg",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 58,
+                          "height": 58,
+                          "formats": null,
+                          "hash": "Frame_2_4b8ba7952b",
+                          "ext": ".svg",
+                          "mime": "image/svg+xml",
+                          "size": 4.93,
+                          "url": "/uploads/Frame_2_4b8ba7952b.svg",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-19T05:42:11.843Z",
+                          "updatedAt": "2026-05-21T06:14:25.723Z",
+                          "publishedAt": "2026-05-19T05:42:11.843Z"
+                        }
+                      },
+                      {
+                        "id": 30,
+                        "logoAlt": "dasdas",
+                        "logo": {
+                          "id": 291,
+                          "documentId": "jtchr6gr0h2u50jv6uybmwpv",
+                          "name": "Frame (2).png",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 58,
+                          "height": 58,
+                          "formats": null,
+                          "hash": "Frame_2_947e4d7dc4",
+                          "ext": ".png",
+                          "mime": "image/png",
+                          "size": 0.47,
+                          "url": "/uploads/Frame_2_947e4d7dc4.png",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-19T05:32:25.860Z",
+                          "updatedAt": "2026-05-19T05:32:25.860Z",
+                          "publishedAt": "2026-05-19T05:32:25.860Z"
+                        }
+                      },
+                      {
+                        "id": 31,
+                        "logoAlt": "dasda",
+                        "logo": {
+                          "id": 290,
+                          "documentId": "ciak6l9dodqdfc7764qfuvim",
+                          "name": "Frame (3).png",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 58,
+                          "height": 58,
+                          "formats": null,
+                          "hash": "Frame_3_b184acb9b0",
+                          "ext": ".png",
+                          "mime": "image/png",
+                          "size": 0.63,
+                          "url": "/uploads/Frame_3_b184acb9b0.png",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-19T05:32:25.786Z",
+                          "updatedAt": "2026-05-19T05:32:25.786Z",
+                          "publishedAt": "2026-05-19T05:32:25.786Z"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "__component": "partner.partner-section",
+                    "id": 8,
+                    "title": "axl Orbit",
+                    "description": "adfioning. Designed for UAVs, defense, and surveillance, it provides seamless integration with massive critical application",
+                    "imageAlt": "adasdas",
+                    "image": {
+                      "id": 318,
+                      "documentId": "aefqgvgmv4626arsoajgmcnj",
+                      "name": "Rectangle 161124978 (1).jpg",
+                      "alternativeText": null,
+                      "caption": null,
+                      "focalPoint": null,
+                      "width": 793,
+                      "height": 480,
+                      "formats": {
+                        "small": {
+                          "ext": ".jpg",
+                          "url": "/uploads/small_Rectangle_161124978_1_f4260844c1.jpg",
+                          "hash": "small_Rectangle_161124978_1_f4260844c1",
+                          "mime": "image/jpeg",
+                          "name": "small_Rectangle 161124978 (1).jpg",
+                          "path": null,
+                          "size": 17.16,
+                          "width": 500,
+                          "height": 303,
+                          "sizeInBytes": 17164
+                        },
+                        "medium": {
+                          "ext": ".jpg",
+                          "url": "/uploads/medium_Rectangle_161124978_1_f4260844c1.jpg",
+                          "hash": "medium_Rectangle_161124978_1_f4260844c1",
+                          "mime": "image/jpeg",
+                          "name": "medium_Rectangle 161124978 (1).jpg",
+                          "path": null,
+                          "size": 31.79,
+                          "width": 750,
+                          "height": 454,
+                          "sizeInBytes": 31790
+                        },
+                        "thumbnail": {
+                          "ext": ".jpg",
+                          "url": "/uploads/thumbnail_Rectangle_161124978_1_f4260844c1.jpg",
+                          "hash": "thumbnail_Rectangle_161124978_1_f4260844c1",
+                          "mime": "image/jpeg",
+                          "name": "thumbnail_Rectangle 161124978 (1).jpg",
+                          "path": null,
+                          "size": 5.91,
+                          "width": 245,
+                          "height": 148,
+                          "sizeInBytes": 5909
+                        }
+                      },
+                      "hash": "Rectangle_161124978_1_f4260844c1",
+                      "ext": ".jpg",
+                      "mime": "image/jpeg",
+                      "size": 34.52,
+                      "url": "/uploads/Rectangle_161124978_1_f4260844c1.jpg",
+                      "previewUrl": null,
+                      "provider": "local",
+                      "provider_metadata": null,
+                      "createdAt": "2026-05-19T08:25:21.689Z",
+                      "updatedAt": "2026-05-19T08:25:21.689Z",
+                      "publishedAt": "2026-05-19T08:25:21.689Z"
+                    },
+                    "logos": [
+                      {
+                        "id": 32,
+                        "logoAlt": "dasdasd",
+                        "logo": {
+                          "id": 348,
+                          "documentId": "p8fjq4725q7dt8mqnsro946e",
+                          "name": "logo1.svg",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 225,
+                          "height": 31,
+                          "formats": null,
+                          "hash": "logo1_b5e0bf0ca9",
+                          "ext": ".svg",
+                          "mime": "image/svg+xml",
+                          "size": 18.32,
+                          "url": "/uploads/logo1_b5e0bf0ca9.svg",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-29T09:15:17.808Z",
+                          "updatedAt": "2026-05-29T09:15:17.808Z",
+                          "publishedAt": "2026-05-29T09:15:17.808Z"
+                        }
+                      },
+                      {
+                        "id": 33,
+                        "logoAlt": "sdasd",
+                        "logo": {
+                          "id": 348,
+                          "documentId": "p8fjq4725q7dt8mqnsro946e",
+                          "name": "logo1.svg",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 225,
+                          "height": 31,
+                          "formats": null,
+                          "hash": "logo1_b5e0bf0ca9",
+                          "ext": ".svg",
+                          "mime": "image/svg+xml",
+                          "size": 18.32,
+                          "url": "/uploads/logo1_b5e0bf0ca9.svg",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-29T09:15:17.808Z",
+                          "updatedAt": "2026-05-29T09:15:17.808Z",
+                          "publishedAt": "2026-05-29T09:15:17.808Z"
+                        }
+                      },
+                      {
+                        "id": 34,
+                        "logoAlt": "dasdasda",
+                        "logo": {
+                          "id": 348,
+                          "documentId": "p8fjq4725q7dt8mqnsro946e",
+                          "name": "logo1.svg",
+                          "alternativeText": null,
+                          "caption": null,
+                          "focalPoint": null,
+                          "width": 225,
+                          "height": 31,
+                          "formats": null,
+                          "hash": "logo1_b5e0bf0ca9",
+                          "ext": ".svg",
+                          "mime": "image/svg+xml",
+                          "size": 18.32,
+                          "url": "/uploads/logo1_b5e0bf0ca9.svg",
+                          "previewUrl": null,
+                          "provider": "local",
+                          "provider_metadata": null,
+                          "createdAt": "2026-05-29T09:15:17.808Z",
+                          "updatedAt": "2026-05-29T09:15:17.808Z",
+                          "publishedAt": "2026-05-29T09:15:17.808Z"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "meta": {
+      "pagination": {
+        "page": 1,
+        "pageSize": 25,
+        "pageCount": 1,
+        "total": 1
+      }
+    }
+  }

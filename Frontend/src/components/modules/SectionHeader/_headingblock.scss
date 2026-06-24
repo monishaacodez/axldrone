@@ -1,0 +1,106 @@
+@use "../../../styles/variables" as *;
+
+.heading-block {
+    padding-bottom: 2.5rem;
+    @media screen and (min-width: 991px) {
+        padding-bottom: 4.2rem;
+    }
+    .heading-wrapper .heading-item{
+        display: flex;
+        max-width: 90%;
+        flex-direction: column;
+        gap: 2.5rem;
+        @media screen and (min-width: 680px) {
+            max-width: 64rem;
+        }
+        @media screen and (min-width: 1080px) {
+            max-width: 74rem;
+        }
+    }
+    h2{
+        // line-height: 1.1;
+        line-height: 120%;
+        @media screen and (min-width: 1300px) {
+            // line-height: 90%;
+            line-height: 120%;
+        }
+    }
+    .sub-head {
+        font-weight: 500;
+        font-size: clamp(1.8rem, 2vw, 2.3rem);
+        color: $primary-color;
+        line-height: 1.2;
+        letter-spacing: -0.05em;
+        @media screen and (min-width: 1300px) {
+            font-size: 2.3rem;
+            line-height: 120%;
+        }
+    }
+    .heading-desc{
+        line-height: 160%;
+        font-weight: 500;
+        letter-spacing: -0.05em;
+        font-size: clamp(1.6rem, 1vw, 1.8rem);
+        @media screen and (min-width: 1300px) {
+            line-height: 160%;
+            font-size: 1.8rem;
+        }
+        .highlight {
+            color: $theme-orange;
+        }
+    }
+    
+    .heading-actions {
+        .common-btn-blk {
+            justify-content: flex-start;
+        }
+    }
+    .action-link {
+        color: $theme-orange;
+        font-weight: 600;
+        font-size: 1.8rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        transition: all 0.3s ease;
+        &:hover {
+            gap: 1.2rem;
+            text-decoration: none;
+        }
+    }
+    .heading-title,
+    .heading-desc,
+    .heading-actions {
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    }
+
+    &.center-align .heading-item{
+        align-items: center;
+        justify-content: center;
+        max-width: 81.6rem;
+        margin: 0 auto;
+        h2, h1 {
+            text-align: center;
+        }
+        .sub-head, .min-head ,.heading-desc{
+            text-align: center;
+        }
+        .heading-actions .common-btn-blk {
+            justify-content: center;
+        }
+    }
+    &.left-align {
+        align-items: flex-start;
+        justify-content: flex-start;
+        margin: 0;
+        h2, h1 {
+            text-align: left;
+        }
+        .sub-head, .min-head {
+            text-align: left;
+        }
+    }
+}

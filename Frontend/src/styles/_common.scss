@@ -1,0 +1,166 @@
+@use "../styles/variables" as *;
+
+/* swiper buttons */
+.swiper-controller{
+    display: flex;
+    gap:1rem;
+    justify-content: center;
+    align-items: flex-end;
+    padding-right: 0;
+    @media screen and (min-width: 680px) {
+        padding-right: 5rem;
+        justify-content: flex-end;
+    }
+    @media screen and (min-width: 1300px) {
+        padding-right: 0;
+         justify-content: flex-end;
+    }
+}
+.swiper-button-next,.swiper-button-prev {
+    // border: none;
+    // background-color: $theme-orange;
+    border: 1px solid #D4D4D4;
+    border-color: #D4D4D4;
+    background-color: #FFFFFF4D;
+    outline: none;
+    width: 3rem!important;
+    height: 3rem!important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.7s ease all;
+    position: relative!important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    margin-top: 0 !important;
+    &::after{
+        transition: 0.7s ease all;
+        //  filter: brightness(0) invert(1); 
+        filter: unset;
+    }
+    @media screen and (min-width: 680px) {
+       width: 4rem!important;
+      height: 4rem!important;
+    }
+    @media screen and (min-width: 1200px) {
+      width: 4.8rem!important;
+      height: 4.8rem!important;
+    }
+    svg,.swiper-navigation-icon{
+      display: none;
+    }
+}
+.swiper-button-prev:after{
+    content: ""!important;
+    background-image: url('/images/home/prev.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    transition: 0.7s ease all;
+    @media screen and (min-width: 680px) {
+       width: 2rem;
+      height: 2rem;
+    }
+    @media screen and (min-width: 1200px) {
+       width: 2.6rem;
+      height: 2.6rem;
+    }
+}
+.swiper-button-next:after{
+    content: ""!important;
+    background-image: url('/images/home/next.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    transition: 0.7s ease all;
+    @media screen and (min-width: 680px) {
+       width: 2rem;
+      height: 2rem;
+    }
+    @media screen and (min-width: 1200px) {
+       width: 2.6rem;
+      height: 2.6rem;
+    }
+}
+.swiper-button-next,.swiper-button-prev {
+    &:hover{
+        // border: 1px solid #D4D4D4;
+        // background-color: #FFFFFF4D;
+        border: none;
+        background-color: $theme-orange;
+        border-color:transparent;
+        opacity: 1;
+        transition: 0.7s ease all;
+        &::after{
+            // filter: unset;
+            filter: brightness(0) invert(1); 
+            transition: 0.7s ease all;
+        }
+    }
+}
+.swiper-button-prev.swiper-button-disabled ,.swiper-button-next.swiper-button-disabled{
+    border: 1px solid #D4D4D4;
+    border-color: #D4D4D4;
+    background-color: #FFFFFF4D;
+    // border: none;
+    // background-color: $theme-orange;
+    opacity: 1!important;
+    transition: 0.7s ease all;
+    &::after{
+        filter: unset;
+        // filter: brightness(0) invert(1); 
+        transition: 0.7s ease all;
+    }
+}
+.swiper-pagination {
+    .swiper-pagination-bullet{
+        background: rgba(#8C8C8C,0.2)!important;
+        width: 0.9rem;
+        height: 0.9rem;
+        margin: 0 6px!important;
+        // border-radius: unset;
+        border-radius: 6.4rem;
+        &.swiper-pagination-bullet-active{
+            background: rgba(#8C8C8C,0.7)!important;
+        }
+         @media screen and (min-width: 991px) {
+           margin: 0 12.5px!important;
+      }
+    }
+}
+// .product-gradient{
+//     position: relative;
+//     background: $secondary-color;
+//     overflow: hidden;
+
+//     &::after{
+//         content: "";
+//         aspect-ratio: 1.2;
+//         filter: blur(27.4rem);
+//         pointer-events: none;
+//         z-index: 1;
+//         background: #fff3;
+//         border-radius: 50%;
+//         width: 50%;
+//         position: absolute;
+//         top: 0;
+//         height: 34%;
+//         right: -12%;
+//         display: none;
+//     }
+    
+//     .icon-features,.icon-features.dark-icon-features {
+//        background: transparent;
+//     }
+//     .splitextcreative, .split-reveal-sec.dark-split-reveal {
+//         background: transparent;
+//     }
+// }
+
+
+

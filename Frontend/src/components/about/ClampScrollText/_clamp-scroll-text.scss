@@ -1,0 +1,100 @@
+@use "../../../styles/variables" as *;
+
+.clamp-scroll-text__wrap {
+  position: relative;
+
+  &--scrollable::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5rem;
+    background: linear-gradient(
+      to top,
+      $theme-white 15%,
+      rgba($theme-white, 0.85) 45%,
+      transparent 100%
+    );
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  &--at-bottom::after {
+    opacity: 0;
+  }
+}
+
+.clamp-scroll-text__body {
+  margin: 0;
+  max-height: calc(var(--clamp-scroll-lines, 9) * 1.5 * 1em);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  &:focus-visible {
+    outline: 1px solid rgba($secondary-color, 0.2);
+    outline-offset: 4px;
+  }
+}
+
+.clamp-scroll-text__hint {
+  position: absolute;
+  right: 0;
+  bottom: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.25s ease;
+
+  .clamp-scroll-text__wrap--at-bottom & {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.clamp-scroll-text__dot {
+  display: block;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: rgba($secondary-color, 0.35);
+
+  &--mid {
+    width: 0.45rem;
+    height: 0.45rem;
+    background: rgba($secondary-color, 0.55);
+    animation: clamp-scroll-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes clamp-scroll-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(0.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clamp-scroll-text__dot--mid {
+    animation: none;
+  }
+}

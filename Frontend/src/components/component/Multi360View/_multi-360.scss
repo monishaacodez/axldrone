@@ -1,0 +1,41 @@
+@use "../../../styles/variables" as *;
+
+/* Full dark section shell (split + tabs + showcase) — matches Drone Kit / image 1 */
+.multi-360-view {
+  background: $secondary-color;
+
+  .product-showcase-section__after-split {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0 1rem 1.6rem;
+    box-sizing: border-box;
+
+    @media screen and (min-width: 991px) {
+      padding-bottom: 2rem;
+    }
+  }
+
+  .multi-360-view__tabs-wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .multi-360-view__tabs {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .multi-360-view__showcase.product__showcase {
+    padding-top: 0;
+  }
+
+  .multi-360-view__showcase.product__showcase--custom-media {
+    .product__showcase-custom-media {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+  }
+}

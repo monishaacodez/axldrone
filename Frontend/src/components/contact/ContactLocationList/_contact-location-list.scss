@@ -1,0 +1,78 @@
+@use "../../../styles/variables" as *;
+
+.contact-location-list {
+  background: #1E1D24;
+  color: #FFFFFF;
+  padding: 6.6rem 0;
+  .locations-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem 2rem;
+  }
+
+  .loc-card {
+    padding: 1.8rem 0;
+    .loc-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.4rem;
+      position: relative;
+      padding-top: 2.2rem;
+      &::before {
+        content: "";
+        position: absolute;
+        top:0;
+        left: 0;
+        width: 5rem;
+        height: 2px;
+        background: #F75506;
+        display: inline-block;
+      }
+      h4 {
+        margin: 0;
+        font-size: 2rem;
+        line-height: 1.4;
+        letter-spacing: -0.05em;
+        font-weight: 500;
+        color: #FFFFFF;
+      }
+    }
+
+    .loc-body {
+      p {
+        margin: 0 ;
+        color: #FFFFFF;
+        opacity: 0.5;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 1.6;
+        letter-spacing: -5%;
+      }
+    }
+  }
+
+  @media (max-width: 998px) {
+    .locations-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    padding: 4rem 0;
+    .loc-card{
+        padding:0;
+        .loc-head{
+            padding-top: 1.5rem;
+            margin-bottom: 2rem;
+            h4{
+                font-size: 1.8rem;
+            }
+        }
+    }
+    .locations-grid {
+      grid-template-columns: 1fr;
+    }
+    .contact-location-inner { padding: 0 1.2rem; }
+  }
+}

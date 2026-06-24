@@ -1,0 +1,198 @@
+@use "../../../styles/variables" as *;
+
+.listing-slider {
+  padding: 5rem 0 5rem;
+  // background: $theme-blue;
+  background: #EDF0F3;
+
+  @media screen and (min-width: 991px) {
+    padding: 8rem 0 8rem;
+  }
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    margin-bottom: 3rem;
+
+    @media screen and (min-width: 991px) {
+      margin-bottom: 4rem;
+    }
+    @media screen and (min-width: 1300px) {
+      margin-bottom: 5.1rem;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    flex-shrink: 0;
+    font-size: clamp(2.4rem, 2.5vw, 3rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: $secondary-color;
+    @media screen and (min-width: 1300px) {
+      font-size: 3rem;
+    }
+  }
+
+  &__progress {
+    flex: 1;
+    height: 2px;
+    min-width: 4rem;
+    // border-radius: 1px;
+    overflow: hidden;
+    background: #D4D4D466;
+  }
+
+  &__progress-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: $theme-orange;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.35s ease;
+    will-change: transform;
+  }
+
+  &__wrapper {
+    position: relative;
+    // overflow: hidden;
+  }
+
+  &__swiper {
+    overflow: visible;
+    padding-bottom: 0.4rem;
+  }
+
+  &__slide {
+    height: auto;
+    min-width: 0;
+    display: flex;
+    box-sizing: border-box;
+    overflow: hidden;
+    // opacity: 0.65;
+    transition: opacity 0.35s ease;
+    contain: layout style;
+
+    &.swiper-slide-active,
+    &.swiper-slide-next {
+      opacity: 1;
+    }
+
+    @media screen and (max-width: 767px) {
+      &.swiper-slide-next {
+        // opacity: 0.65;
+      }
+    }
+
+    .listing-card {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      overflow: hidden;
+      // border-radius: 0.4rem;
+
+      &:hover,
+      &:focus-visible {
+        transform: none;
+        box-shadow: none;
+
+        .listing-card__image {
+          transform: scale(1.03);
+        }
+      }
+    }
+
+    .listing-card__inner {
+      width: 100%;
+    }
+  }
+
+  &__nav {
+    display: none;
+    margin-top: 3.5rem;
+
+    &.swiper-controller {
+      justify-content: center;
+      padding-right: 0;
+      gap: 1rem;
+    }
+
+    @media screen and (min-width: 991px) {
+      margin-top: 4.5rem;
+    }
+
+    .listing-slider--nav-mobile & {
+      @media screen and (max-width: 1380px) {
+        display: flex;
+      }
+    }
+
+    .listing-slider--nav-desktop & {
+      @media screen and (min-width: 1381px) {
+        display: flex;
+      }
+    }
+
+    [class*="listing-slider-prev-"] {
+      border: 1px solid #d4d4d4 !important;
+      background-color: $theme-white !important;
+      opacity: 1 !important;
+
+      &::after {
+        filter: unset !important;
+      }
+
+      // &:hover:not(.swiper-button-disabled) {
+      //   background-color: $theme-white !important;
+      //   border-color: #d4d4d4 !important;
+
+      //   &::after {
+      //     filter: unset !important;
+      //   }
+      // }
+      &:hover{
+        // background-color: $theme-white !important;
+        background-color: $theme-orange !important;
+        // border-color: #d4d4d4 !important;
+        border: none !important;
+
+        // &::after {
+        //   filter: unset !important;
+        // }
+        &::after {
+          filter: brightness(0) invert(1) !important;
+        }
+      }
+    }
+
+    [class*="listing-slider-next-"] {
+      // border: none !important;
+      // background-color: $theme-orange !important;
+      background-color: $theme-white !important;
+      opacity: 1 !important;
+
+      // &::after {
+      //   filter: brightness(0) invert(1) !important;
+      // }
+
+      // &:hover:not(.swiper-button-disabled) {
+      //   background-color: $theme-orange !important;
+      //   border: none !important;
+
+      //   &::after {
+      //     filter: brightness(0) invert(1) !important;
+      //   }
+      // }
+      &:hover{
+        background-color: $theme-orange !important;
+        border: none !important;
+
+        &::after {
+          filter: brightness(0) invert(1) !important;
+        }
+      }
+    }
+  }
+}

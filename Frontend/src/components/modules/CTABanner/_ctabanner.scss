@@ -1,0 +1,122 @@
+@use "../../../styles/variables" as *;
+
+.cta-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34rem;
+  padding: 9rem 0;
+  background: $secondary-color;
+  color: $theme-white;
+
+  @media screen and (min-width: 991px) {
+    min-height: 42.9rem;
+    padding: 5.6rem 0;
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: min(48vw, 47.5rem);
+    height: min(90vw, 42.1rem);
+    pointer-events: none;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  
+  &::before {
+    left: -8%;
+    background-image: url("/images/comp/cta-logo1.png");
+    top:22rem;
+    @media screen and (min-width: 991px) {
+      right: -8%;
+      top:7rem;
+    }
+  }
+  
+  &::after {
+    background-image: url("/images/comp/cta-logo2.png");
+    top: -15rem;
+    right: -20%;
+    @media screen and (min-width: 991px) {
+      right: -16%;
+      top:-7rem;
+    }
+    @media screen and (min-width: 1600px) {
+      right: -10%;
+    }
+  }
+
+
+.cta-banner__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2.8rem;
+  width: 100%;
+}
+
+.cta-banner__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  max-width: 72rem;
+}
+
+.cta-banner__title {
+  margin: 0;
+  font-weight: 600;
+  color: $theme-white;
+  font-size: clamp(3.8rem, 4vw, 4.8rem);
+	line-height: 1.15;
+
+	@media screen and (min-width: 1300px) {
+		font-size: 4.8rem;
+		line-height: 120%;
+	}
+}
+
+
+.cta-banner__description {
+  margin: 0;
+  max-width: 48rem;
+  font-weight: 400;
+  color: #FFFFFF78;
+  font-size: clamp(1.6rem, 1vw, 1.8rem);
+	line-height: 1.5;
+	letter-spacing: -0.05em;
+	@media screen and (min-width: 1300px) {
+		line-height: 1.6;
+		font-size: 1.8rem;
+	}
+}
+
+.cta-banner .cta-banner__actions.common-btn-blk {
+  justify-content: center;
+}
+
+/* Ghost CTA: sharp corners, orange border + label; hover fill matches Figma energy. */
+.cta-banner__actions {
+  .primary-border-btn.orange-border.arrow-btn-blk {
+    span {
+      border-radius: 0;
+      background-color: transparent;
+      padding: 1.6rem 5.2rem 1.6rem 2rem !important;
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+
+    &:hover span {
+      border-radius: 0;
+    }
+  }
+}
+}

@@ -1,0 +1,149 @@
+@use "../../../styles/variables" as *;
+
+.support-download-panel {
+  padding: 19.22px 0;
+  height: 100%;
+  box-sizing: border-box;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: right;
+    height: 100%;
+    min-height: 100%;
+    padding: clamp(2.4rem, 4vw, 4.8rem) 90.6px clamp(2.4rem, 4vw, 4.8rem) 0;
+    background: #1e1d24;
+    box-sizing: border-box;
+  }
+
+  &__brand {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  &__logo {
+    width: 18.6rem;
+    height: 2.9rem;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  &__heading,
+  .support-download-modal-title {
+    width: 100%;
+    max-width: 26.6rem;
+    margin-left: auto;
+    margin-top: 12rem;
+    margin-bottom: 1.6rem;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-style: normal;
+    font-size: 4.8rem;
+    line-height: 0.9;
+    text-align: right;
+    color: $theme-white;
+    letter-spacing: 0;
+
+    // Scrollable with hidden scrollbar when more than 3 lines
+    max-height: 15rem;
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__text {
+    width: 100%;
+    max-width: 44rem;
+    margin-left: auto;
+    margin-right: 0;
+    margin-bottom: auto;
+    padding-top: 2.6rem;
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-style: normal;
+    font-size: 1.8rem;
+    line-height: 1.5;
+    leading-trim: none;
+    text-edge: cap alphabetic;
+    text-align: right;
+    color: rgba($theme-white, 0.72);
+    letter-spacing: 0;
+
+    // Scrollable with hidden scrollbar when more than 3 lines
+    max-height: 15rem;
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__accent {
+    display: block;
+    align-self: flex-end;
+    width: 95%;
+    height: 2px;
+    margin-top: clamp(2.4rem, 4vh, 4rem);
+    margin-left: auto;
+    margin-right: 0;
+    background: $theme-orange;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .support-download-panel__accent {
+    width: 32.4rem;
+  }
+}
+
+@media screen and (max-width: $lg) {
+  .support-download-panel {
+    padding: 0;
+    height: auto;
+
+    &__inner {
+      align-items: center;
+      text-align: center;
+      min-height: auto;
+      height: auto;
+      padding: 2.4rem 2rem 2rem;
+    }
+
+    &__brand {
+      justify-content: center;
+    }
+
+    &__heading,
+    #support-download-modal-title {
+      margin-top: 2rem;
+      margin-left: 0;
+      margin-right: 0;
+      max-width: 100%;
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    &__text {
+      margin-left: 0;
+      margin-right: 0;
+      max-width: 100%;
+      text-align: center;
+      font-size: 1.6rem;
+    }
+
+    &__accent {
+      align-self: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}

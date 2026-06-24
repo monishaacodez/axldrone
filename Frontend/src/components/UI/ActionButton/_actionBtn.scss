@@ -1,0 +1,325 @@
+@use "../../../styles/variables" as *;
+
+.common-btn-blk {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.primary-border-btn {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: center;
+  // max-width: 26rem;
+   max-width: fit-content;
+  width: fit-content;
+  flex-shrink: 1;
+
+  span {
+    position: relative;
+    display: inline-block;
+    font-size: 1.6rem;
+    line-height: 150%;
+    font-weight: 600;
+    width: 100%;
+    padding: 0.7rem 1.7rem;
+    min-height: 4rem;
+    color: $secondary-color;
+    letter-spacing: normal;
+    border: 1px solid #D9DADD;
+    // z-index: 2;
+    z-index: 2;
+    transition: color 0.3s ease;
+    // white-space: nowrap;
+
+     white-space: normal; // allow wrap
+  word-break: break-word;
+  overflow-wrap: anywhere;
+
+  display: inline-flex;
+  align-items: center;
+
+  // min-height: 5.4rem;
+  min-height: 4rem;
+  max-width: 100%;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #D9DADD;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+
+    z-index: 1;
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+    transform-origin: left; // expand to left
+  }
+
+  &:hover span {
+    color: $secondary-color;
+  }
+
+  &.arrow-btn-blk {
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: $theme-orange;
+      padding: 1.5rem 4.7rem 1.5rem 1.7rem !important;
+      transition: all 0.3s ease;
+    }
+     &::before {
+        background-color: $theme-orange;
+      }
+      &:hover span {
+        color: $theme-orange;
+        background-color: transparent;
+      }
+
+    span::after {
+      content: "";
+      position: absolute;
+      right: 1.7rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: url("/images/home/arrow1.svg") no-repeat center;
+      transition: transform 0.3s ease;
+      position: absolute;
+      width: 2rem;
+      height: 2rem;
+      background-size: contain;
+    }
+
+    &:hover span::after {
+      transform: translateY(-50%) translateX(4px); // smooth arrow move
+    }
+  }
+
+  &.orange-border {
+    span {
+      color: $theme-orange;
+      border-color: $theme-orange;
+    }
+
+
+    &::before {
+      background-color: $theme-orange;
+    }
+
+    &:hover span {
+      color: $theme-white;
+    }
+
+    &.arrow-btn-blk:hover {
+      span::after {
+        filter: brightness(0) invert(1);
+      }
+    }
+  }
+
+  &.white-border {
+    span {
+      color: $theme-white;
+      border-color: $theme-white;
+    }
+
+    &::before {
+      background-color: $theme-white;
+    }
+
+    &:hover span {
+      color: $theme-orange;
+    }
+  }
+}
+
+.primary-filled-btn {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: center;
+
+  span {
+    position: relative;
+    display: inline-block;
+    padding: 0.7rem 1.7rem;
+    min-height: 4rem;
+    font-size: 1.6rem;
+    line-height: 150%;
+    font-weight: 600;
+    color: $theme-white;
+    letter-spacing: normal;
+    border: 1px solid $theme-orange;
+    z-index: 2;
+    transition: color 0.3s ease;
+     white-space: normal; // allow wrap
+    word-break: break-word;
+    overflow-wrap: anywhere;
+
+    display: inline-flex;
+    align-items: center;
+
+    // min-height: 5.4rem;
+    min-height: 4rem;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background-color: $theme-orange;
+    transition: transform 0.4s ease;
+    z-index: 2;
+    transform: translateX(0); // visible
+  }
+
+  &:hover::before {
+    transform: translateX(100%);
+  }
+
+  &:hover span {
+    color: $theme-orange;
+  }
+
+  &.white-filled {
+    span {
+      color: $theme-orange;
+      border-color: $theme-white;
+    }
+
+    &::before {
+      background-color: $theme-white;
+    }
+
+    &:hover span {
+      color: $theme-orange;
+      border-color: $theme-orange;
+    }
+  }
+
+  &.white-filled-arrow {
+    span {
+      color: $theme-orange;
+      border-color: $theme-white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: $theme-orange;
+      padding: 1.5rem 4.7rem 1.5rem 1.7rem !important;
+    }
+
+    span::after {
+      content: "";
+      position: absolute;
+      right: 1.7rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: url("/images/home/arrow1.svg") no-repeat center;
+      transition: transform 0.3s ease;
+      position: absolute;
+      width: 2rem;
+      height: 2rem;
+      background-size: contain;
+    }
+
+    &::before {
+      background-color: $theme-white;
+    }
+
+    &:hover span {
+      color: $theme-orange;
+      border-color: $theme-orange;
+    }
+
+    &:hover span::after {
+      transform: translateY(-50%) translateX(4px); // smooth arrow move
+    }
+  }
+}
+
+.primary-action-link {
+  color: $theme-orange;
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(1.6rem, 1vw, 1.8rem);
+  line-height: 1.5;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: normal;
+
+  @media screen and (min-width: 1300px) {
+    line-height: 160%;
+    font-size: 1.8rem;
+  }
+
+  &:visited,
+  &:focus {
+    color: $theme-orange;
+  }
+
+  &::after {
+    content: "";
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    margin-left: 6px;
+
+    background-image: url("/images/home/arrow2.svg"); // 👈 your image path
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    transition: transform 0.3s ease;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    text-decoration: none;
+
+    &::after {
+      transform: translateX(6px);
+    }
+  }
+
+  &.white-link {
+    color: $theme-white;
+
+    &:visited,
+    &:focus {
+      color: $theme-white;
+    }
+
+    &::after {
+      content: "";
+      filter: brightness(0) invert(1);
+    }
+  }
+
+  &.dark-link {
+    color: #030303;
+
+    &:visited,
+    &:focus {
+      color: #030303;
+    }
+
+    &::after {
+      content: "";
+      filter: brightness(0) saturate(100%);
+    }
+  }
+
+}

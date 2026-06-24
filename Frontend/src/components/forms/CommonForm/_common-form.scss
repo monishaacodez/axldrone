@@ -1,0 +1,308 @@
+@use "../../../styles/variables" as *;
+
+.common-form-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(30, 29, 36, 0.58);
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.common-form-shell {
+  position: relative;
+  width: min(100%, 76rem);
+  max-height: min(90vh, 92rem);
+  overflow: auto;
+  background: #F0F5F9;
+  padding: 4.6rem 5rem;
+}
+
+// .common-form-shell.inquiry {
+//   width: min(100%, 52rem);
+// }
+
+.common-form-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 0;
+  background: transparent;
+  color: #6b7280;
+  font-size: 3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.common-form-header {
+  margin-bottom: 3rem;
+
+  .common-form-kicker {
+    margin: 0 0 0.4rem;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 28px;
+    letter-spacing: 0%;
+    color: #525966;
+  }
+
+  h2 {
+    margin: 0;
+    color: #1E1D24;
+    font-size: 2rem;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+  }
+}
+
+.common-form {
+  display: block;
+}
+
+.common-form-fields {
+  display: grid;
+  gap: 2rem;
+}
+
+.common-form-row {
+  input,
+  select,
+  textarea {
+    width: 100%;
+    background: #ffffff;
+    color: #525966;
+    font-size: 1.6rem;
+    line-height: 2rem;
+    font-weight: 400;
+    outline: none;
+    box-shadow: none;
+    border: none;
+    padding: 1.4rem 1.5rem;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    height: 4.9rem;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #525966;
+    opacity: 1;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    box-shadow: inset 0 0 0 1px rgba(241, 88, 34, 0.72);
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 5L7 9L11 5' stroke='%23525966' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 2rem center;
+    padding-right: 2rem;
+  }
+
+  textarea {
+    min-height: 14rem;
+    resize: vertical;
+  }
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+}
+
+.resume-upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #F75506;
+  font-size: 1.8rem;
+  line-height: 1.6;
+  font-weight: 500;
+  cursor: pointer;
+  span{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    &::after{
+        content: "";
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background-image: url("../../../../public/images/career/upload.svg");
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
+  }
+  input {
+    display: none;
+  }
+}
+
+.resume-name {
+  color: #525966;
+  font-size: 1.3rem;
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: #525966;
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 2;
+  margin-top: 0.6rem;
+  input {
+    margin-top: 0.6rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    accent-color: #f15822;
+    flex-shrink: 0;
+    border-radius: 0px;
+    border: 1px solid #767676;
+  }
+  span {
+    max-width: 46rem;
+  }
+}
+
+.captcha-box {
+  width: 23rem;
+  min-height: 7.7rem;
+  background: #ffffff;
+  border: 1px solid rgba(196, 204, 214, 0.45);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.1rem 1.2rem 1rem;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+.captcha-check {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #1e1d24;
+  font-size: 1.2rem;
+}
+
+.captcha-square {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #c9ccd4;
+  background: #fff;
+  display: inline-block;
+}
+
+.captcha-brand {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  color: #6b7280;
+  font-size: 0.9rem;
+  line-height: 1.1;
+
+  .captcha-mark {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4285f4 0 50%, #ea4335 50% 100%);
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0.45rem;
+      border-radius: 50%;
+      background: #fff;
+    }
+  }
+
+  .captcha-text {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+}
+
+.common-form .primary-border-btn{
+    border: none;
+    padding: 0;
+    background: #FFFFFF;
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+}
+
+.common-form-status {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.5;
+
+  &.success {
+    color: #0f766e;
+  }
+
+  &.error {
+    color: #b42318;
+  }
+}
+
+@media (max-width: 767px) {
+  .common-form-overlay {
+    padding: 1.2rem;
+  }
+  .common-form-shell {
+    padding: 3.5rem 3rem;
+  }
+  .common-form-header{
+    margin-bottom: 2rem;
+    .common-form-kicker{
+        font-size: 15px;
+        line-height: 24px;
+    }
+    h2{
+        font-size: 1.8rem;
+    }
+  }
+  .captcha-box {
+    width: 100%;
+    max-width: 23rem;
+  }
+  .common-form-row {
+        input,
+        select,
+        textarea {
+                font-size: 1.5rem;
+                padding: 1.4rem 1.5rem;
+            }
+   }
+   .common-form-fields{
+    gap: 1.5rem;
+   }
+   .resume-upload{
+    font-size: 1.6rem;
+    line-height: 1.4;
+   }
+
+   .consent-row{
+        line-height: 1.5;
+        input{
+            margin-top: 0.3rem;
+        }
+   } 
+
+}

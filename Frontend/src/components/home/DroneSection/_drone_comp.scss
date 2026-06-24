@@ -1,0 +1,107 @@
+@use "../../../styles/variables" as *;
+
+.DroneComponents {
+  padding: 7rem 0 9rem 0;
+  position: relative;
+  background-color: $theme-blue;
+  @media (min-width: 991px) {
+    padding: 14rem 0 14rem 0;
+  }
+
+  .DroneComp-wrapper {
+    position: relative;
+    padding-top: 3rem;
+
+    .swiper-controller {
+      position: absolute;
+      bottom: -6rem;
+      @media screen and (min-width: 768px) {
+        right: 0;
+        top: -9.6rem;
+        bottom: auto;
+        width: auto;
+        max-width: fit-content;
+      }
+    }
+  }
+
+  .swiper {
+    overflow: visible;
+  }
+}
+
+.DroneComp-card {
+  position: relative;
+  overflow: visible;
+  ::-moz-selection,::selection {
+    background:transparent;
+  }
+  .image-layer {
+    height: 27rem;
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+    transition: 0.7s ease all;
+
+    @media screen and (min-width: 680px) {
+      height: 35rem;
+    }
+    @media screen and (min-width: 768px) {
+      height: 44.8rem;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: $theme-white;
+      z-index: -1;
+    }
+    &:hover img{
+      transform: scale(1.05);
+      transition: 0.7s ease all;
+    }
+  }
+
+  .bg-img {
+    object-fit: cover;
+     transition: 0.7s ease all;
+  }
+
+  .comp-title {
+    color: $secondary-color;
+    font-weight: 500;
+    font-size: clamp(1.8rem, 1vw + 1.2rem, 2rem);
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+    letter-spacing: -0.05em;
+    @media screen and (min-width: 1300px) {
+      font-size: 2rem;
+      line-height: 130%;
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  .comp-desc {
+    color: $secondary-color;
+    font-size: clamp(1.6rem, 1vw, 1.8rem);
+    line-height: 1.5;
+    letter-spacing: -0.05em;
+
+    @media screen and (min-width: 1300px) {
+      line-height: 1.6;
+      font-size: 1.8rem;
+    }
+  }
+
+  .Dronecomp-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .overlay {
+    position: relative;
+  }
+}
+

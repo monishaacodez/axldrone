@@ -1,0 +1,99 @@
+@use "../../../styles/variables" as *;
+@import "react-toastify/dist/ReactToastify.css";
+
+.axl-toast-container {
+  --toastify-toast-width: min(42rem, calc(100vw - 3.2rem));
+  --toastify-toast-min-height: auto;
+  --toastify-font-family: var(--font-primary);
+  z-index: 100050;
+  padding: 1.6rem;
+  pointer-events: none;
+
+  .axl-toast {
+    pointer-events: auto;
+    margin-bottom: 1rem;
+    padding: 1.4rem 1.6rem 1.4rem 1.8rem;
+    border-radius: 0.4rem;
+    border: 1px solid rgba($theme-dark, 0.08);
+    box-shadow: 0 1.2rem 3.2rem rgba($theme-dark, 0.12);
+    font-family: var(--font-primary);
+    font-size: 1.4rem;
+    line-height: 1.5;
+    color: $theme-white;
+    background: $secondary-color;
+    min-height: unset;
+
+    &.Toastify__toast--error {
+      border-left: 0.4rem solid $theme-orange;
+      background: $secondary-color;
+      color: $theme-white;
+    }
+
+    &.Toastify__toast--success {
+      border-left: 0.4rem solid #2e9b5f;
+      background: $secondary-color;
+      color: $theme-white;
+    }
+
+    &.Toastify__toast--info {
+      border-left: 0.4rem solid $theme-silver;
+      background: $secondary-color;
+      color: $theme-white;
+    }
+  }
+
+  .axl-toast-body {
+    padding: 0;
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  .axl-toast-progress {
+    height: 0.3rem;
+    background: rgba($theme-white, 0.25);
+
+    &.Toastify__progress-bar--error {
+      background: $theme-orange;
+    }
+
+    &.Toastify__progress-bar--success {
+      background: #2e9b5f;
+    }
+
+    &.Toastify__progress-bar--info {
+      background: $theme-silver;
+    }
+  }
+
+  .axl-toast-close {
+    align-self: flex-start;
+    flex-shrink: 0;
+    margin-left: 1.2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: rgba($theme-white, 0.75);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      color: $theme-white;
+    }
+  }
+}
+
+@media (max-width: $md) {
+  .axl-toast-container {
+    padding: 1.2rem;
+    width: 100%;
+    left: 0;
+    right: 0;
+
+    .axl-toast {
+      font-size: 1.3rem;
+    }
+  }
+}

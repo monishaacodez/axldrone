@@ -1,0 +1,64 @@
+@use "../../../styles/variables" as *;
+
+.icon-features {
+  padding: 5rem 0 2rem;
+  background: $theme-white;
+  position: relative;
+
+  @media screen and (min-width: 991px) {
+    padding: 7rem 0 4.4rem;
+  }
+
+  &.dark-icon-features {
+    background: $secondary-color;
+    .icon-features__title {
+      color: #A5AAB3;
+    }
+  }
+  
+
+  &__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.4rem 1.8rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: relative;
+    z-index: 1;
+
+    @media screen and (min-width: 640px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media screen and (min-width: 991px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6rem 2.2rem;
+    }
+  }
+
+  &__card {
+    margin: 0;
+    // padding: 0.2rem 0.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.2rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(1.4rem, 1.05vw, 1.8rem);
+    font-weight: 400;
+    line-height: 1.35;
+    color: $theme-black;
+    max-width: 18rem;
+  }
+
+  &__icon {
+    width: 5.8rem;
+    height: 5.8rem;
+    object-fit: contain;
+    display: block;
+  }
+}

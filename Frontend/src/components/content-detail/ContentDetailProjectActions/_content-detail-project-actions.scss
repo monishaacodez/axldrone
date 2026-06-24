@@ -1,0 +1,38 @@
+@use "../../../styles/variables" as *;
+
+.content-detail-project-actions {
+  padding: 0 0 6rem;
+  background: $theme-white;
+
+  @media screen and (min-width: 991px) {
+    padding: 0 0 10rem;
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3rem;
+
+    @media screen and (min-width: 768px) {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4rem;
+    }
+  }
+
+  .content-detail-share {
+    flex: 0 0 auto;
+  }
+
+  .content-detail-download {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 41rem;
+
+    @media screen and (min-width: 768px) {
+      margin-left: auto;
+    }
+  }
+}

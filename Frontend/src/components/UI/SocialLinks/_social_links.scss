@@ -1,0 +1,36 @@
+@use "../../../styles/variables" as *;
+.social-links {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  @media screen and (min-width: 580px) {
+      justify-content: flex-start;
+  }
+
+  a {
+    width: 3.2rem;
+    height: 3.2rem;
+    background: #373636; // dark circle
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+
+    img{
+      max-width: 16px;
+      max-height: 16px;
+      object-fit: contain;
+      fill: #fff; // icon color
+      transition: 0.3s;
+    }
+
+    &:hover {
+      background: $theme-orange; // 🟧 orange
+
+      svg {
+        fill: #fff; // keep white or change if needed
+      }
+    }
+  }
+}

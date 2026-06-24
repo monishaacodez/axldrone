@@ -1,0 +1,59 @@
+.imageBanner {
+  padding: 0;
+
+  .imageBannerWrapper {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 1440 / 551;
+
+    @media (max-width: 991px) {
+      aspect-ratio: 16 / 9;
+      max-height: unset;
+    }
+
+    @media (max-width: 680px) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  &--parallax {
+    .imageBanner__parallax {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -15%;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+  }
+
+  .bannerImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    transform: scale(1.04);
+    animation: image-banner-slow-move 36s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+
+@keyframes image-banner-slow-move {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: scale(1.08) translate3d(-1.25%, -0.75%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imageBanner .bannerImage {
+    animation: none;
+    transform: none;
+  }
+}

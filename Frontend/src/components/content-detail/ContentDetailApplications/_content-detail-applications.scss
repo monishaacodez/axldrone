@@ -1,0 +1,154 @@
+@use "../../../styles/variables" as *;
+
+.content-detail-applications {
+  padding: 0 0 6rem;
+  background: $theme-white;
+
+  @media screen and (min-width: 991px) {
+    padding: 0 0 10rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media screen and (min-width: 680px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.8rem;
+    }
+
+    @media screen and (min-width: 991px) {
+      gap: 2rem;
+    }
+  }
+
+  &__item {
+    min-width: 0;
+  }
+
+  &__card {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    isolation: isolate;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover,
+      &:focus-within {
+        .content-detail-applications__image {
+          transform: scale(1.05);
+        }
+
+        .content-detail-applications__overlay {
+          background: linear-gradient(
+            0deg,
+            rgba(3, 3, 3, 0.95) 0%,
+            rgba(3, 3, 3, 0.35) 55%,
+            rgba(3, 3, 3, 0.1) 100%
+          );
+        }
+      }
+    }
+  }
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    display: grid;
+
+    &[data-image-count="1"] {
+      grid-template-columns: 1fr;
+    }
+
+    &[data-image-count="2"] {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &[data-image-count="3"] {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+
+      .content-detail-applications__media-cell:first-child {
+        grid-row: span 2;
+      }
+    }
+
+    &[data-image-count="4"] {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+    }
+  }
+
+  &__media-cell {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  &__image {
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s ease;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      0deg,
+      rgba(3, 3, 3, 0.9) 0%,
+      rgba(3, 3, 3, 0) 100%
+    );
+    transition: background 0.4s ease;
+  }
+
+  &__copy {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 2rem 2rem 2.4rem;
+
+    @media screen and (min-width: 991px) {
+      padding: 2.4rem 2.4rem 3rem;
+    }
+  }
+
+  &__card-title {
+    margin: 0 0 1rem;
+    font-size: clamp(2.4rem, 1.6vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: $theme-white;
+    @media screen and (min-width: 1300px) {
+      font-size: 3rem;
+      line-height: 140%;
+      margin: 0 0 0.8rem;
+    }
+  }
+
+  &__card-subtitle {
+    margin: 0;
+    font-size: clamp(1.5rem, 1vw, 1.6rem);
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: -0.05em;
+    color: rgba($theme-white, 0.85)!important;
+    webkit-line-clamp: 2;
+    webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    text-overflow: ellipsis;
+    @media screen and (min-width: 1300px) {
+      font-size: 1.6rem;
+      line-height: 150%;
+    }
+  }
+}

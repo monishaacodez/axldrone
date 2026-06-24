@@ -1,0 +1,136 @@
+@use "../../../styles/variables" as *;
+
+@keyframes whatsapp-float-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 2rem;
+  bottom: 5.7rem;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem 1.1rem 1.8rem;
+  border-radius: 999px;
+  background: $secondary-color;
+  color: $theme-white!important;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: visible;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: $secondary-color;
+    border :1px solid $theme-white;
+    animation: whatsapp-float-pulse 2.4s ease-out infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  &::after {
+    animation-delay: 1.2s;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+    color: $theme-white!important;
+    text-decoration: none!important;
+  }
+  &:visited, &:focus {
+    color: $theme-white!important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $theme-orange;
+    outline-offset: 3px;
+  }
+
+  &__text {
+    position: relative;
+    z-index: 1;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    font-size: clamp(1.6rem, 1vw, 1.8rem);
+    color: $theme-white!important;
+    letter-spacing: -0.05em;
+    @media screen and (min-width: 1300px) {
+      line-height: 1.2;
+      font-size: 1.8rem;
+    }
+  }
+
+  &__icon {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  &__icon-img {
+    display: block;
+    width: 2.8rem;
+    height: 2.8rem;
+    max-width: none;
+    min-width: 2.8rem;
+    min-height: 2.8rem;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  @media screen and (max-width: $md) {
+    right: 1.2rem;
+    bottom: 1.6rem;
+    gap: 0;
+    padding: 1rem;
+
+    &__text {
+      display: none;
+    }
+
+    &__icon {
+      width: 2.8rem;
+      height: 2.8rem;
+    }
+
+    &__icon-img {
+      width: 2.8rem;
+      height: 2.8rem;
+      min-width: 2.8rem;
+      min-height: 2.8rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float::before,
+  .whatsapp-float::after {
+    animation: none;
+  }
+}

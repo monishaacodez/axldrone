@@ -1,0 +1,190 @@
+@use "../../../styles/variables" as *;
+.faq-block {
+  padding: 7rem 0 2.5rem 0;
+  @media (min-width: 991px) {
+   padding: 14rem 0 10rem 0;
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6rem;
+    align-items: flex-start;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+  .faq-head-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+        gap: 2rem;
+    .heading-wrap{
+        h2 {
+        font-weight: 600;
+        color: $secondary-color;
+        margin-bottom: 2.4rem;
+        }
+        p {
+            color: $primary-color;
+            max-width: 29rem;
+            font-size: 1.6rem;
+            line-height: 150%;
+            letter-spacing: -0.05em;
+             @media screen and (min-width: 680px) {
+                 font-size: clamp(1.5rem, 0.8vw + 0.5rem, 1.6rem);
+            }
+            @media screen and (min-width: 1300px) {
+                font-size: 1.6rem;
+                line-height: 150%;
+            }
+        }
+    }
+    .contact-blk{
+        max-width: 29rem;
+        .cnct-head{
+            font-size: 2rem;
+            line-height: 1.2;
+            color: $secondary-color;
+            letter-spacing: -0.05em;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            @media screen and (min-width: 680px) {
+                font-size: clamp(1.8rem, 1vw + 1.2rem, 2rem);
+                margin-bottom: 0.3rem;
+            }
+            @media screen and (min-width: 1300px) {
+                font-size: 2rem;
+                line-height: 150%;
+            }
+        }
+        .cnct-desc{
+            color: $primary-color;
+            line-height: 1.6;
+            font-size: 1.6rem;
+            line-height: 1.5;
+            letter-spacing: -0.05em;
+            margin-bottom: 2rem;
+            @media screen and (min-width: 680px) {
+                 font-size: clamp(1.5rem, 0.8vw + 0.5rem, 1.6rem);
+            }
+            @media screen and (min-width: 1300px) {
+                font-size: 1.6rem;
+                line-height: 150%;
+                margin-bottom: 3.4rem;
+            }
+        }
+        
+    }
+  
+    .faq-bottom {
+      margin-top: auto;
+
+      h4 {
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .contact-btn {
+        display: inline-block;
+        padding: 0.8rem 1.6rem;
+        border: 1px solid #ff6a00;
+        color: #ff6a00;
+        font-size: 1.4rem;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: #ff6a00;
+          color: #fff;
+        }
+      }
+    }
+  }
+  .faq-item-block {
+    width: 100%;
+    min-width: auto;
+     @media screen and (min-width: 1300px) {
+        min-width: 55rem;
+      }
+  }
+  .faq-item {
+    border-bottom: 1px solid #E6E6E6;
+    padding: 2rem 0;
+    transition: all 0.3s ease;
+    position: relative;
+    &:first-child{
+        border-top: 1px solid #E6E6E6;
+    }
+    .faq-question {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-size: clamp(1.6rem, 1vw, 1.8rem);
+        color: $secondary-color;
+        line-height: 1.5;
+        font-weight: 500;
+        max-width: 90%;
+        letter-spacing: normal;
+        @media screen and (min-width: 1300px) {
+            line-height: 150%;
+            font-size: 1.8rem;
+             max-width: 90%;
+        }
+    }
+    .icon {
+        width: 2.4rem;
+        height: 2.4rem;
+
+        background-image: url("/images/home/arrow3.svg"); // 👈 your arrow path
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        position: absolute;
+        right: 0;
+
+        transition: transform 0.3s ease;
+    }
+    .faq-answer {
+        // max-height: 0;
+        height: 0;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        max-width: 90%;
+        letter-spacing: -0.05em;
+        @media screen and (min-width: 1300px) {
+            max-width: 90%;
+        }
+         p {
+            color: $primary-color;
+            font-size: 1.6rem;
+            line-height: 140%;
+            letter-spacing: -0.05em;
+             @media screen and (min-width: 680px) {
+                 font-size: clamp(1.6rem, 1vw, 1.8rem);
+            }
+            @media screen and (min-width: 1300px) {
+                font-size: 1.8rem;
+                line-height: 140%;
+            }
+        }
+    }
+    &.active {
+      .faq-answer {
+        // max-height: 200px;
+        margin-top: 0.8rem;
+      }
+
+      .icon {
+        transform: rotate(180deg); // 👈 arrow rotates when open
+        }
+    }
+  }
+}

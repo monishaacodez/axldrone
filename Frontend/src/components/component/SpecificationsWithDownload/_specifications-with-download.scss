@@ -1,0 +1,51 @@
+@use "../../../styles/variables" as *;
+
+.specs-with-download {
+  background: $theme-white;
+}
+
+.specs-with-download__main-header {
+  padding-top: 2.5rem;
+
+  @media screen and (min-width: 991px) {
+    padding-top: 6rem;
+  }
+
+  .heading-desc {
+    margin-inline: auto;
+    text-align: center;
+    color: $primary-color;
+  }
+}
+
+.specs-with-download .spec_sheet {
+  padding-top: 2rem;
+
+  @media screen and (min-width: 991px) {
+    padding-top: 3rem;
+  }
+}
+
+/* Original recommended block layout (heading + embedded spec sheet). */
+.specs-with-download__recommended {
+  .spec_sheet--recommended {
+    padding-top: 0;
+    padding-bottom: 2.5rem;
+
+    @media screen and (min-width: 991px) {
+      padding-bottom: 4rem;
+    }
+  }
+
+  .spec_sheet--recommended .spec_sheet__group:first-child:last-child {
+    margin-top: 0;
+  }
+}
+
+.specs-with-download__recommended-header {
+  padding-top: 1rem;
+
+  @media screen and (min-width: 991px) {
+    padding-top: 2rem;
+  }
+}
